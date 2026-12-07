@@ -1,5 +1,8 @@
-
 # Charcha — Social Networking & Microblogging Platform
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Charcha-386760)](https://charcha-social-network.onrender.com)
+![Tests](https://img.shields.io/badge/Tests-107_Passed-brightgreen)
+![Database](https://img.shields.io/badge/Database-PostgreSQL-blue)
 
 Charcha is a responsive, full-stack social networking and
 microblogging application built with Django. It enables users
@@ -345,12 +348,29 @@ configuration on the selected hosting platform.
 - Continuous integration and deployment.
 - Production load testing.
 
+
 ## Deployment Status
 
-Local development, application testing, and initial
-production preparation are complete.
+The application is successfully deployed and publicly accessible.
 
-Public deployment: Pending.
+- **Live Website:** [Charcha](https://charcha-social-network.onrender.com)
+- **Application Hosting:** Render
+- **Production Database:** Neon PostgreSQL
+- **Cloud Media Storage:** Neon S3-compatible Object Storage
+- **Production Server:** Gunicorn
+- **Static File Management:** WhiteNoise
+
+### Deployment Verification
+
+- 107 automated regression tests passed.
+- Production database connectivity verified.
+- Persistent cloud image storage verified.
+- Data persistence after redeployment verified.
+- Live functionality testing completed.
+- HTTPS, HSTS, CSRF and secure session cookies verified.
+
+Note: The free Render instance may experience an initial
+loading delay after periods of inactivity.
 
 ## Developer
 
