@@ -52,20 +52,33 @@ DEBUG = os.getenv(
 ).strip().lower() == 'true'
 
 
+
+RENDER_HOSTNAME = os.getenv(
+    'RENDER_EXTERNAL_HOSTNAME', ''
+).strip()
+
 ALLOWED_HOSTS = env_list(
     'DJANGO_ALLOWED_HOSTS',
     'localhost,127.0.0.1' if DEBUG else ''
 )
+
+if RENDER_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_HOSTNAME)
 
 if not DEBUG and not ALLOWED_HOSTS:
     raise ImproperlyConfigured(
         'DJANGO_ALLOWED_HOSTS is required in production.'
     )
 
-
 CSRF_TRUSTED_ORIGINS = env_list(
     'DJANGO_CSRF_TRUSTED_ORIGINS'
 )
+
+if RENDER_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f'https://{RENDER_HOSTNAME}'
+    )
+
 
 
 # ==========================================
@@ -208,6 +221,7 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
+
 STORAGES = {
     'default': {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
@@ -217,6 +231,22 @@ STORAGES = {
     },
 }
 
+if not DEBUG:
+    STORAGES['default'] = {
+        'BACKEND': 'storages.backends.s3.S3Storage',
+        'OPTIONS': {
+            'access_key': os.environ['AWS_ACCESS_KEY_ID'],
+            'secret_key': os.environ['AWS_SECRET_ACCESS_KEY'],
+            'bucket_name': os.environ['AWS_STORAGE_BUCKET_NAME'],
+            'endpoint_url': os.environ['AWS_ENDPOINT_URL_S3'],
+            'region_name': os.environ['AWS_REGION'],
+            'addressing_style': 'path',
+            'signature_version': 's3v4',
+            'default_acl': None,
+            'file_overwrite': False,
+            'querystring_auth': True,
+        },
+    }
 
 # ==========================================
 # MEDIA FILES
@@ -279,6 +309,11 @@ CSRF_COOKIE_SAMESITE = 'Lax'
 if not DEBUG:
 
     SECURE_SSL_REDIRECT = True
+    
+    if RENDER_HOSTNAME:
+        SECURE_PROXY_SSL_HEADER = (
+            'HTTP_X_FORWARDED_PROTO', 'https'
+        )
 
     SESSION_COOKIE_SECURE = True
 
