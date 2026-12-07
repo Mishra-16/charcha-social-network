@@ -1,0 +1,167 @@
+<div class="comment-item border rounded p-2 mb-2"
+     id="comment-{{ comment.id }}">
+
+    <!-- Comment Author -->
+
+    <div class="d-flex flex-wrap justify-content-between gap-1">
+
+        
+            <a href="{% url 'user_profile' comment.user.username %}"
+            class="fw-bold text-body text-decoration-none text-break">
+
+                @{{ comment.user.username }}
+
+            </a>
+
+        
+            <small class="text-muted">
+
+                <time datetime="{{ comment.created_at|date:'c' }}"
+                    title="{{ comment.created_at|date:'F j, Y, g:i A' }}">
+
+                    {% with elapsed=comment.created_at|timesince %}
+
+                        {% if elapsed == "0 minutes" %}
+                            Just now
+                        {% else %}
+                            {{ elapsed }} ago
+                        {% endif %}
+
+                    {% endwith %}
+
+                </time>
+
+
+                {% if comment.edited_at %}
+
+                    <span class="text-warning"
+                        title="Edited on {{ comment.edited_at|date:'F j, Y, g:i A' }}">
+
+                        · Edited
+
+                    </span>
+
+                {% endif %}
+
+
+            </small>
+
+    </div>
+
+    <!-- Comment Content -->
+
+    <p class="comment-text text-break mt-2 mb-2">
+        {{ comment.text }}
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <!-- Reply Form -->
+
+        <details class="mb-2">
+
+            <summary class="text-primary small">
+                Reply
+            </summary>
+
+            <form method="POST"
+                  action="{% url 'comment_reply' comment.tweet_id comment.id %}"
+                  class="comment-form mt-2"
+                  data-action="reply">
+
+                {% csrf_token %}
+
+                <textarea name="text"
+                          class="form-control mb-2"
+                          rows="2"
+                          maxlength="500"
+                          placeholder="Write a reply..."
+                          aria-label="Write a reply"
+                          required></textarea>
+
+                <button type="submit"
+                        class="btn btn-primary btn-sm">
+                    Post Reply
+                </button>
+
+            </form>
+
+        </details>
+
+        <!-- Owner Permissions -->
+
+        {% if comment.user == user %}
+
+            <div class="d-flex flex-wrap gap-2 mb-2">
+
+                <!-- Edit Comment -->
+
+                <details>
+
+                    <summary class="text-warning small">
+                        Edit
+                    </summary>
+
+                    <form method="POST"
+                          action="{% url 'comment_edit' comment.id %}"
+                          class="comment-form mt-2"
+                          data-action="edit">
+
+                        {% csrf_token %}
+
+                        <textarea name="text"
+                                  class="form-control mb-2"
+                                  rows="2"
+                                  maxlength="500"
+                                  aria-label="Edit comment"
+                                  required>{{ comment.text }}</textarea>
+
+                        <button type="submit"
+                                class="btn btn-warning btn-sm">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                </details>
+
+                <!-- Delete Comment -->
+
+                <form method="POST"
+                      action="{% url 'comment_delete' comment.id %}"
+                      class="comment-form m-0"
+                      data-action="delete">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-outline-danger btn-sm"
+                            onclick="return confirm('Delete this comment and all its replies?')">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    <!-- Nested Replies -->
+
+    {% if comment.thread_replies %}
+
+        <div class="comment-replies border-start mt-3">
+
+            {% for reply in comment.thread_replies %}
+
+                {% include "comment_item.html" with comment=reply %}
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</div>

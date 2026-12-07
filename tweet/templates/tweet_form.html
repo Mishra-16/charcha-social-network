@@ -1,0 +1,780 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    {% if form.instance.pk %}
+        Edit Tweet | Charcha
+    {% else %}
+        Create Tweet | Charcha
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* Ocean Mist Tweet Composer */
+
+    .ocean-composer {
+        width: 100%;
+        max-width: 760px;
+        margin-inline: auto;
+    }
+
+    .composer-panel {
+        padding: 32px;
+        border-radius: 30px;
+    }
+
+
+    /* Composer Heading */
+
+    .composer-eyebrow {
+        color: var(--ocean-muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 12px;
+    }
+
+    .composer-heading {
+        color: var(--ocean-dark);
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 700;
+        letter-spacing: -1.5px;
+        margin-bottom: 10px;
+    }
+
+    .composer-subtitle {
+        color: var(--ocean-muted);
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+    }
+
+    .composer-divider {
+        border-color: var(--glass-border);
+        opacity: 1;
+        margin: 22px 0;
+    }
+
+
+    /* Author Information */
+
+    .composer-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .composer-avatar {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        object-fit: cover;
+
+        border-radius: 50%;
+        border: 3px solid white;
+
+        background: linear-gradient(
+            145deg,
+            #F1F8F7,
+            #A7C9C3
+        );
+
+        box-shadow:
+            0 4px 14px rgba(38, 86, 78, 0.14);
+    }
+
+    .composer-default-avatar {
+        display: grid;
+        place-items: center;
+        color: var(--ocean-dark);
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .composer-author-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .composer-author-name {
+        color: var(--ocean-dark);
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .composer-author-username {
+        color: var(--ocean-muted);
+        font-size: 13px;
+    }
+
+
+    /* Form Labels */
+
+    .composer-panel .form-label {
+        color: var(--ocean-dark);
+        font-size: 14px;
+        font-weight: 650;
+        margin-bottom: 10px;
+    }
+
+
+    /* Tweet Writing Area */
+
+    .composer-panel textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 180px;
+
+        padding: 18px;
+
+        color: var(--ocean-dark);
+        background: rgba(255, 255, 255, 0.62);
+
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+
+        font-size: 16px;
+        line-height: 1.8;
+
+        resize: vertical;
+
+        transition:
+            background 0.22s ease,
+            border-color 0.22s ease,
+            box-shadow 0.22s ease;
+    }
+
+    .composer-panel textarea:focus {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: var(--ocean-primary);
+
+        outline: 2px solid var(--ocean-primary);
+        outline-offset: 2px;
+
+        box-shadow:
+            0 0 0 4px rgba(141, 180, 175, 0.22);
+    }
+
+    .composer-panel textarea::placeholder {
+        color: var(--ocean-muted);
+        opacity: 0.85;
+    }
+
+
+    /* Live Character Counter */
+
+    .composer-counter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 12px;
+    }
+
+    #characterCounter {
+        padding: 5px 12px;
+
+        background: var(--glass-surface);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+
+        font-variant-numeric: tabular-nums;
+    }
+
+    #characterCounter.text-warning {
+        color: #80651F !important;
+    }
+
+    .composer-progress {
+        height: 6px;
+        margin-top: 10px;
+
+        background: rgba(141, 180, 175, 0.22);
+
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    #characterProgress {
+        border-radius: 20px;
+        transition: width 0.2s ease;
+    }
+
+    #characterProgress.bg-primary {
+        background-color: var(--ocean-primary) !important;
+    }
+
+    #characterWarning {
+        padding: 8px 12px;
+        background: rgba(185, 74, 90, 0.08);
+        border-radius: 10px;
+    }
+
+
+    /* Image Upload Panel */
+
+    .composer-upload {
+        margin-top: 25px;
+        margin-bottom: 25px;
+        padding: 20px;
+
+        background: rgba(244, 252, 250, 0.40);
+        border: 1px dashed var(--ocean-mist);
+        border-radius: 18px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .composer-upload-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .composer-upload-icon {
+        width: 46px;
+        height: 46px;
+
+        display: grid;
+        place-items: center;
+
+        flex-shrink: 0;
+
+        color: var(--ocean-primary);
+        background: var(--glass-strong);
+
+        border: 1px solid white;
+        border-radius: 14px;
+
+        box-shadow:
+            0 4px 12px rgba(38, 86, 78, 0.10);
+    }
+
+    .composer-upload-title {
+        color: var(--ocean-dark);
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 3px;
+    }
+
+    .composer-upload-description {
+        color: var(--ocean-muted);
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+
+    .composer-upload input[type="file"] {
+        display: block;
+        width: 100%;
+        min-width: 0;
+
+        padding: 9px;
+
+        color: var(--ocean-dark);
+        background: rgba(255, 255, 255, 0.60);
+
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .composer-upload input[type="file"]::file-selector-button {
+        margin-right: 12px;
+        padding: 8px 12px;
+
+        color: var(--ocean-dark);
+        background: var(--glass-strong);
+
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .composer-upload input[type="checkbox"] {
+        accent-color: var(--ocean-primary);
+    }
+
+    .composer-upload a {
+        color: var(--ocean-primary);
+        overflow-wrap: anywhere;
+    }
+
+
+    /* Form Action Buttons */
+
+    .composer-actions .btn {
+        padding: 13px 20px;
+        border-radius: 14px;
+        font-weight: 650;
+        font-size: 14px;
+    }
+
+    .composer-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+
+    /* Responsive Design */
+
+    @media (max-width: 576px) {
+
+        .composer-panel {
+            padding: 20px;
+            border-radius: 24px;
+        }
+
+        .composer-heading {
+            font-size: 28px;
+            letter-spacing: -1px;
+        }
+
+        .composer-panel textarea {
+            min-height: 150px;
+            padding: 14px;
+            font-size: 15px;
+        }
+
+        .composer-upload {
+            padding: 13px;
+        }
+
+        .composer-avatar {
+            width: 44px;
+            height: 44px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        #characterProgress {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+
+<!-- Ocean Mist Tweet Composer -->
+
+<div class="ocean-composer py-3 py-md-4">
+
+
+    <!-- Back Navigation -->
+
+    <a href="{% url 'tweet_list' %}"
+       class="btn btn-outline-secondary btn-sm mb-3">
+
+        ← Back to Tweets
+
+    </a>
+
+
+    <!-- Glass Composer Panel -->
+
+    <section class="composer-panel glass-panel">
+
+
+        <!-- Dynamic Page Heading -->
+
+        <div class="composer-eyebrow">
+
+            EVERY VOICE MATTERS
+
+        </div>
+
+        <h1 class="composer-heading">
+
+            {% if form.instance.pk %}
+                Edit your thoughts.
+            {% else %}
+                Share your thoughts.
+            {% endif %}
+
+        </h1>
+
+        <p class="composer-subtitle">
+
+            {% if form.instance.pk %}
+                Refine your message and update your conversation.
+            {% else %}
+                Start a conversation. Express an idea. Be yourself.
+            {% endif %}
+
+        </p>
+
+        <hr class="composer-divider">
+
+
+        <!-- Current User Information -->
+
+        <div class="composer-author">
+
+            {% if user.profile.profile_picture %}
+
+                <img src="{{ user.profile.profile_picture.url }}"
+                     class="composer-avatar"
+                     alt="Your profile picture">
+
+            {% else %}
+
+                <div class="composer-avatar composer-default-avatar">
+
+                    {{ user.username|first|upper }}
+
+                </div>
+
+            {% endif %}
+
+            <div class="composer-author-info">
+
+                <div class="composer-author-name">
+
+                    {{ user.profile.display_name|default:user.username }}
+
+                </div>
+
+                <div class="composer-author-username">
+
+                    @{{ user.username }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Existing Django Tweet Form -->
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            {% for error in form.non_field_errors %}
+
+                <div class="alert alert-danger"
+                     role="alert">
+
+                    {{ error }}
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- Tweet Content -->
+
+            <div class="mb-3">
+
+                <label for="{{ form.text.id_for_label }}"
+                       class="form-label">
+
+                    Tweet Content
+
+                </label>
+
+                {{ form.text }}
+
+                {% for error in form.text.errors %}
+
+                    <div class="text-danger small mt-1">
+
+                        {{ error }}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- Live Character Counter -->
+
+                <div class="composer-counter">
+
+                    <span id="remainingCharacters"
+                          class="text-muted">
+
+                        Maximum {{ form.text.field.max_length }} characters
+
+                    </span>
+
+                    <span id="characterCounter"
+                          class="fw-semibold text-muted">
+
+                    </span>
+
+                </div>
+
+
+                <!-- Character Progress Bar -->
+
+                <div class="progress composer-progress"
+                     aria-hidden="true">
+
+                    <div id="characterProgress"
+                         class="progress-bar bg-primary"
+                         style="width: 0%;">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Character Limit Warning -->
+
+                <div id="characterWarning"
+                     class="text-danger small mt-2 d-none"
+                     role="status">
+
+                    Maximum character limit reached.
+
+                </div>
+
+            </div>
+
+
+            <!-- Image Upload -->
+
+            <div class="composer-upload">
+
+                <div class="composer-upload-header">
+
+                    <span class="composer-upload-icon"
+                          aria-hidden="true">
+
+                        <svg width="24"
+                             height="24"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <rect x="3" y="3"
+                                  width="18" height="18"
+                                  rx="3"/>
+
+                            <circle cx="8.5" cy="8.5"
+                                    r="1.5"/>
+
+                            <path d="m21 15-5-5L5 21"/>
+
+                        </svg>
+
+                    </span>
+
+                    <div>
+
+                        <div class="composer-upload-title">
+
+                            Add a photo
+
+                        </div>
+
+                        <p class="composer-upload-description">
+
+                            Give your conversation a visual touch.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <label for="{{ form.photo.id_for_label }}"
+                       class="form-label">
+
+                    Upload Image (Optional)
+
+                </label>
+
+                {{ form.photo }}
+
+                {% for error in form.photo.errors %}
+
+                    <div class="text-danger small mt-1">
+
+                        {{ error }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Form Action Buttons -->
+
+            <div class="d-grid d-sm-flex gap-2 composer-actions">
+
+                <button class="btn btn-primary flex-fill composer-submit"
+                        type="submit">
+
+                    <svg width="18"
+                         height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        {% if form.instance.pk %}
+
+                            <path d="m5 12 4 4L19 6"/>
+
+                        {% else %}
+
+                            <path d="m22 2-7 20-4-9-9-4Z"/>
+
+                            <path d="M22 2 11 13"/>
+
+                        {% endif %}
+
+                    </svg>
+
+                    {% if form.instance.pk %}
+                        Save Changes
+                    {% else %}
+                        Publish Tweet
+                    {% endif %}
+
+                </button>
+
+                <a href="{% url 'tweet_list' %}"
+                   class="btn btn-outline-secondary flex-fill">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- Live Character Counter JavaScript -->
+
+<script>
+
+    const tweetInput = document.getElementById(
+        "{{ form.text.id_for_label|escapejs }}"
+    );
+
+    const counter = document.getElementById("characterCounter");
+
+    const remaining = document.getElementById("remainingCharacters");
+
+    const progress = document.getElementById("characterProgress");
+
+    const warning = document.getElementById("characterWarning");
+
+    const maxLength = tweetInput
+        ? (
+            tweetInput.maxLength > 0
+                ? tweetInput.maxLength
+                : Number("{{ form.text.field.max_length|escapejs }}")
+        )
+        : 500;
+
+    function updateCharacterCounter() {
+
+        const currentLength = tweetInput.value.length;
+
+        const remainingLength = Math.max(
+            0, maxLength - currentLength
+        );
+
+        const percentage = Math.min(
+            100, (currentLength / maxLength) * 100
+        );
+
+        counter.textContent = `${currentLength}/${maxLength}`;
+
+        remaining.textContent =
+            `${remainingLength} characters remaining`;
+
+        progress.style.width = `${percentage}%`;
+
+        counter.classList.remove(
+            "text-muted",
+            "text-warning",
+            "text-danger"
+        );
+
+        progress.classList.remove(
+            "bg-primary",
+            "bg-warning",
+            "bg-danger"
+        );
+
+        warning.classList.add("d-none");
+
+        if (currentLength >= maxLength) {
+
+            counter.classList.add("text-danger");
+
+            progress.classList.add("bg-danger");
+
+            warning.classList.remove("d-none");
+
+        } else if (currentLength >= maxLength * 0.9) {
+
+            counter.classList.add("text-warning");
+
+            progress.classList.add("bg-warning");
+
+        } else {
+
+            counter.classList.add("text-muted");
+
+            progress.classList.add("bg-primary");
+
+        }
+
+    }
+
+    if (
+        tweetInput &&
+        counter &&
+        remaining &&
+        progress &&
+        warning &&
+        maxLength > 0
+    ) {
+
+        tweetInput.addEventListener(
+            "input", updateCharacterCounter
+        );
+
+        updateCharacterCounter();
+
+    }
+
+</script>
+
+{% endblock %}

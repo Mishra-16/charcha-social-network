@@ -1,0 +1,394 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Login | Charcha
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* Ocean Mist Authentication Layout */
+
+    .auth-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 40px;
+        max-width: 1100px;
+        min-height: 65vh;
+        margin: 20px auto;
+        padding: 25px 0;
+    }
+
+    /* Welcome Section */
+
+    .auth-intro {
+        padding: 20px;
+        min-width: 0;
+    }
+
+    .auth-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: var(--ocean-muted);
+        margin-bottom: 18px;
+    }
+
+    .auth-heading {
+        font-size: clamp(32px, 4vw, 54px);
+        font-weight: 700;
+        letter-spacing: -2px;
+        line-height: 1.15;
+        color: var(--ocean-dark);
+        margin-bottom: 20px;
+    }
+
+    .auth-description {
+        color: var(--ocean-muted);
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    /* Decorative Liquid Glass Orb */
+
+    .auth-orb {
+        position: relative;
+        width: 170px;
+        height: 170px;
+        margin: 45px auto 20px;
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle at 25% 15%,
+                rgba(255, 255, 255, 0.90),
+                transparent 42%
+            ),
+            linear-gradient(
+                135deg,
+                rgba(241, 248, 247, 0.70),
+                rgba(120, 163, 159, 0.35)
+            );
+
+        border: 1px solid rgba(255, 255, 255, 0.85);
+
+        box-shadow:
+            inset -8px -10px 28px rgba(82, 135, 123, 0.18),
+            0 20px 45px rgba(56, 103, 96, 0.12);
+
+        animation: oceanFloat 6s ease-in-out infinite;
+    }
+
+    .auth-orb::after {
+        content: "";
+        position: absolute;
+        inset: 28px -25px;
+
+        border: 18px solid rgba(241, 248, 247, 0.48);
+        border-radius: 50%;
+
+        transform: rotate(-35deg);
+
+        box-shadow:
+            0 3px 8px rgba(56, 103, 96, 0.14),
+            inset 0 1px 3px rgba(255, 255, 255, 0.85);
+    }
+
+    @keyframes oceanFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-12px);
+        }
+    }
+
+    /* Liquid Glass Login Panel */
+
+    .auth-panel {
+        min-width: 0;
+        width: 100%;
+        max-width: 460px;
+        margin-inline: auto;
+        padding: 36px;
+        border-radius: 30px;
+    }
+
+    .auth-panel h2 {
+        color: var(--ocean-dark);
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+    }
+
+    .auth-subtitle {
+        color: var(--ocean-muted);
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    /* Login Form Fields */
+
+    .auth-form .form-label {
+        color: var(--ocean-dark);
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .auth-form input:not([type="hidden"]) {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 14px 16px;
+
+        color: var(--ocean-dark);
+        background: rgba(255, 255, 255, 0.58);
+
+        border: 1px solid var(--glass-border);
+        border-radius: 14px;
+
+        font-size: 15px;
+
+        transition:
+            background 0.22s ease,
+            border-color 0.22s ease,
+            box-shadow 0.22s ease;
+    }
+
+    .auth-form input:not([type="hidden"]):focus {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: var(--ocean-primary);
+
+        outline: 2px solid var(--ocean-primary);
+        outline-offset: 2px;
+
+        box-shadow:
+            0 0 0 4px rgba(141, 180, 175, 0.22);
+    }
+
+    /* Login Button */
+
+    .auth-submit {
+        width: 100%;
+        padding: 14px;
+        margin-top: 12px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 650;
+    }
+
+    /* Registration Link */
+
+    .auth-switch {
+        margin-top: 26px;
+        margin-bottom: 0;
+        text-align: center;
+        color: var(--ocean-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .auth-switch a {
+        color: var(--ocean-primary);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .auth-switch a:hover {
+        text-decoration: underline;
+    }
+
+    /* Responsive Authentication Layout */
+
+    @media (max-width: 991px) {
+
+        .auth-layout {
+            gap: 25px;
+        }
+
+        .auth-panel {
+            padding: 28px;
+        }
+
+        .auth-heading {
+            font-size: 38px;
+        }
+
+    }
+
+    @media (max-width: 767px) {
+
+        .auth-layout {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+
+        .auth-intro {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .auth-heading {
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+
+        .auth-description {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .auth-orb {
+            display: none;
+        }
+
+        .auth-panel {
+            padding: 25px;
+            border-radius: 24px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .auth-orb {
+            animation: none;
+        }
+
+    }
+
+</style>
+
+
+<!-- Ocean Mist Login Layout -->
+
+<div class="auth-layout">
+
+
+    <!-- Welcome and Decorative Artwork -->
+
+    <section class="auth-intro">
+
+        <div class="auth-eyebrow">
+            FIND YOUR FLOW
+        </div>
+
+        <h1 class="auth-heading">
+            Good to have<br>
+            you back.
+        </h1>
+
+        <p class="auth-description">
+            Reconnect with your community.
+            <br>
+            Discover ideas. Share your moments.
+        </p>
+
+        <div class="auth-orb"
+             aria-hidden="true">
+        </div>
+
+    </section>
+
+
+    <!-- Login Glass Panel -->
+
+    <section class="auth-panel glass-panel">
+
+        <h2>
+            Welcome back
+        </h2>
+
+        <p class="auth-subtitle">
+            Sign in to your Charcha account.
+        </p>
+
+
+        <!-- Existing Django Authentication Form -->
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            {% if next %}
+                <input type="hidden"
+                       name="next"
+                       value="{{ next }}">
+            {% endif %}
+
+
+            {% for error in form.non_field_errors %}
+
+                <div class="alert alert-danger"
+                     role="alert">
+
+                    {{ error }}
+
+                </div>
+
+            {% endfor %}
+
+
+            {% for field in form.visible_fields %}
+
+                <div class="mb-3">
+
+                    <label for="{{ field.id_for_label }}"
+                           class="form-label">
+
+                        {{ field.label }}
+
+                    </label>
+
+                    {{ field }}
+
+
+                    {% for error in field.errors %}
+
+                        <div class="text-danger small mt-1">
+
+                            {{ error }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <button type="submit"
+                    class="btn btn-primary auth-submit">
+
+                Sign In
+
+            </button>
+
+        </form>
+
+
+        <!-- Registration Navigation -->
+
+        <p class="auth-switch">
+
+            New to Charcha?
+
+            <a href="{% url 'register' %}">
+                Create an account
+            </a>
+
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

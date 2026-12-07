@@ -1,0 +1,1117 @@
+{% extends "layout.html" %}
+
+{% block title %}
+TWEET
+{% endblock %}
+
+{% block content %}
+<style>
+    .tweet-image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        background-color: #171a1d;
+    }
+
+    .comment-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background-color: var(--bs-body-bg);
+}
+
+.tweet-author-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #343a40;
+    transition: opacity 0.2s ease;
+}
+
+.default-tweet-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+}
+
+.tweet-author-avatar:hover {
+    opacity: 0.8;
+}
+
+
+/* Ocean Mist Dashboard */
+
+.ocean-content {
+    max-width: 860px;
+    margin-inline: auto;
+}
+
+.ocean-feed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 6px 0 26px;
+}
+
+.feed-eyebrow {
+    color: var(--ocean-muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.feed-heading {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: var(--ocean-dark);
+}
+
+.feed-subtitle {
+    font-size: 15px;
+    color: var(--ocean-muted);
+    margin: 0;
+}
+
+.create-post-btn {
+    padding: 13px 22px;
+    border-radius: 16px;
+    white-space: nowrap;
+}
+
+/* Liquid Glass Feed Tabs */
+
+.ocean-feed-tabs {
+    padding: 6px;
+    border-radius: 35px;
+    margin-bottom: 24px;
+}
+
+.ocean-feed-tabs .nav-link {
+    color: var(--ocean-muted);
+    border: 1px solid transparent;
+    border-radius: 30px;
+    padding: 12px 18px;
+    font-weight: 600;
+    transition: all 0.22s ease;
+}
+
+.ocean-feed-tabs .nav-link:hover {
+    background: var(--glass-surface);
+    color: var(--ocean-dark);
+}
+
+.ocean-feed-tabs .nav-link.active {
+    background: var(--glass-strong);
+    color: var(--ocean-dark);
+    border-color: var(--glass-edge);
+
+    box-shadow:
+        0 4px 12px rgba(38, 86, 78, 0.13),
+        inset 0 1px 2px white;
+}
+
+
+/* Premium Single Column Feed */
+
+.ocean-feed-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.ocean-feed-grid > .col {
+    min-width: 0;
+    width: 100%;
+}
+
+.ocean-feed-grid .card {
+    position: relative;
+    border-radius: 28px;
+
+    background: linear-gradient(
+        130deg,
+        var(--glass-strong),
+        var(--glass-surface) 43%,
+        var(--glass-surface) 72%,
+        var(--glass-strong)
+    );
+
+    border: 1px solid var(--glass-edge);
+
+    box-shadow:
+        var(--glass-shadow),
+        inset 0 1px 1px var(--glass-edge),
+        inset 0 -1px 1px var(--glass-border);
+
+    backdrop-filter: blur(22px) saturate(125%);
+
+    -webkit-backdrop-filter:
+        blur(22px) saturate(125%);
+
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.ocean-feed-grid .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        white,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .ocean-feed-grid .card:hover {
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 18px 35px rgba(38, 86, 78, 0.18);
+    }
+}
+
+.ocean-feed-grid .card-body {
+    padding: 24px;
+}
+
+.ocean-feed-grid .card-text {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    white-space: pre-wrap;
+}
+
+
+/* Tweet Author */
+
+.tweet-author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid white;
+
+    box-shadow:
+        0 3px 10px rgba(38, 86, 78, 0.15);
+}
+
+.default-tweet-avatar {
+    background: linear-gradient(
+        145deg,
+        #F1F8F7,
+        #A7C9C3
+    );
+
+    color: var(--ocean-dark);
+}
+
+
+/* Tweet Media */
+
+.tweet-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    aspect-ratio: auto;
+    object-fit: contain;
+
+    background: rgba(141, 180, 175, 0.12);
+
+    border-radius: 18px;
+    border: 1px solid var(--glass-edge);
+
+    margin: 14px 0 20px;
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 576px) {
+
+    .ocean-feed-header {
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .feed-heading {
+        letter-spacing: -1px;
+    }
+
+    .feed-subtitle {
+        font-size: 13px;
+    }
+
+    .ocean-feed-grid .card {
+        border-radius: 22px;
+    }
+
+    .ocean-feed-grid .card-body {
+        padding: 17px;
+    }
+
+    .ocean-feed-grid .card-text {
+        font-size: 15px;
+    }
+
+    .tweet-image {
+        max-height: 300px;
+    }
+
+    .ocean-feed-tabs .nav-link {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ocean-feed-grid .card:hover {
+        transform: none;
+    }
+
+}
+
+
+/* ==============================
+   Ocean Mist Comments & Replies
+============================== */
+
+.comment-section {
+    padding: 15px;
+    border-radius: 18px;
+
+    background: rgba(244, 252, 250, 0.38);
+    border: 1px solid var(--glass-border);
+
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.comment-section[open] {
+    background: rgba(244, 252, 250, 0.58);
+}
+
+.comment-section > summary {
+    color: var(--ocean-dark);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.comment-section > summary:hover {
+    color: var(--ocean-primary);
+}
+
+
+/* Individual Comment Cards */
+
+.comment-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background: rgba(255, 255, 255, 0.42);
+
+    border: 1px solid var(--glass-edge);
+    border-radius: 16px;
+
+    box-shadow:
+        0 3px 12px rgba(38, 86, 78, 0.05);
+
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.comment-item:hover {
+    background: rgba(255, 255, 255, 0.60);
+}
+
+.comment-text {
+    color: var(--ocean-dark);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* Nested Reply Threads */
+
+.comment-replies {
+    margin-left: 8px;
+    padding-left: 12px;
+
+    border-left:
+        2px solid var(--ocean-mist) !important;
+}
+
+.comment-replies .comment-item {
+    background: rgba(241, 248, 247, 0.45);
+    border-radius: 14px;
+}
+
+
+/* Comment Input */
+
+.comment-form textarea {
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 14px;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 65px;
+}
+
+.comment-form textarea:focus {
+    background: rgba(255, 255, 255, 0.90);
+}
+
+
+/* Comment Interaction Buttons */
+
+.comment-section .btn-sm {
+    border-radius: 10px;
+    font-size: 12px;
+    padding: 7px 12px;
+}
+
+.comment-section .text-warning {
+    color: #80651F !important;
+}
+
+.comment-section a {
+    transition: color 0.2s ease;
+}
+
+.comment-section a:hover {
+    color: var(--ocean-primary) !important;
+}
+
+
+/* Mobile Comment Layout */
+
+@media (max-width: 576px) {
+
+    .comment-section {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .comment-item {
+        padding: 10px;
+    }
+
+    .comment-replies {
+        margin-left: 2px;
+        padding-left: 6px;
+    }
+
+    .comment-text {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+
+<!-- Ocean Mist Feed Header -->
+
+<div class="ocean-feed-header">
+
+    <div>
+
+        <div class="feed-eyebrow">
+            FIND YOUR FLOW
+        </div>
+
+        <h1 class="feed-heading">
+            A moment to connect.
+        </h1>
+
+        <p class="feed-subtitle">
+            Share something. Discover something.
+        </p>
+
+    </div>
+
+    <a href="{% url 'tweet_create' %}"
+       class="btn btn-primary create-post-btn">
+
+        + Create a Tweet
+
+    </a>
+
+</div>
+
+<!-- Personalized Feed Tabs -->
+
+<div class="nav nav-pills nav-fill gap-2 ocean-feed-tabs glass-panel">
+    <a href="{% url 'tweet_list' %}?feed=all{% if query %}&amp;q={{ query|urlencode }}{% endif %}"
+       class="nav-link {% if feed == 'all' %}active{% endif %}">
+
+        All Tweets
+
+    </a>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'tweet_list' %}?feed=following{% if query %}&amp;q={{ query|urlencode }}{% endif %}"
+           class="nav-link {% if feed == 'following' %}active{% endif %}">
+
+            Following
+
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+
+<!-- Search Results Information -->
+
+{% if query %}
+    <div class="alert alert-info d-flex flex-column
+                flex-sm-row justify-content-between
+                align-items-sm-center gap-3">
+
+        <div class="text-break">
+            <h5>Search Results for "{{ query }}"</h5>
+
+            <p class="mb-0">
+                {{ total_tweets }}
+                matching tweet{{ total_tweets|pluralize }} found.
+            </p>
+        </div>
+
+        <a href="{% url 'tweet_list' %}?feed={{ feed }}"
+           class="btn btn-outline-secondary flex-shrink-0">
+            Clear Search
+        </a>
+
+    </div>
+{% endif %}
+
+<!-- Responsive Tweet Grid -->
+
+<div class="ocean-feed-grid">
+
+    {% for tweet in tweets %}
+
+        <div class="col">
+
+            <div class="card w-100">
+
+
+                <div class="card-body">
+
+                    
+            <div class="d-flex align-items-center gap-2 mb-3">
+
+                <a href="{% url 'user_profile' tweet.user.username %}"
+                class="text-decoration-none flex-shrink-0">
+
+                    {% if tweet.user.profile.profile_picture %}
+
+                        <img src="{{ tweet.user.profile.profile_picture.url }}"
+                            alt="{{ tweet.user.username }}'s profile picture"
+                            class="tweet-author-avatar">
+
+                    {% else %}
+
+                        <div class="tweet-author-avatar default-tweet-avatar">
+                            {{ tweet.user.username|first|upper }}
+                        </div>
+
+                    {% endif %}
+
+                </a>
+
+                <div class="overflow-hidden">
+
+                    <a href="{% url 'user_profile' tweet.user.username %}"
+                    class="fw-bold text-body text-decoration-none text-break">
+
+                        {{ tweet.user.profile.display_name|default:tweet.user.username }}
+
+                    </a>
+
+                    <small class="text-muted d-block text-break">
+                        @{{ tweet.user.username }}
+                    </small>
+
+                </div>
+
+            </div>
+
+            
+<!-- Tweet Timestamp -->
+
+<div class="text-muted small mb-2">
+
+    <time datetime="{{ tweet.created_at|date:'c' }}"
+          title="{{ tweet.created_at|date:'F j, Y, g:i A' }}">
+
+        {% with elapsed=tweet.created_at|timesince %}
+
+            {% if elapsed == "0 minutes" %}
+
+                Just now
+
+            {% else %}
+
+                {{ elapsed }} ago
+
+            {% endif %}
+
+        {% endwith %}
+
+    </time>
+
+
+{% if tweet.edited_at %}
+
+    <span class="text-warning"
+          title="Edited on {{ tweet.edited_at|date:'F j, Y, g:i A' }}">
+
+        · Edited
+
+    </span>
+
+{% endif %}
+
+</div>
+
+            
+            <p class="card-text text-break">
+                        {{ tweet.text }}
+                    </p>
+
+
+            {% if tweet.photo %}
+                <img src="{{ tweet.photo.url }}"
+                    class="tweet-image"
+                     alt="Tweet image"
+                    loading="lazy">
+
+            {% endif %}
+
+<!-- Like and Unlike Section -->
+
+<div class="d-flex align-items-center gap-2 mb-3">
+
+    {% if user.is_authenticated %}
+
+        <form method="POST"
+              action="{% url 'tweet_like' tweet.id %}"
+              class="like-form m-0">
+
+            {% csrf_token %}
+
+            {% if user in tweet.likes.all %}
+
+                <button type="submit"
+                        class="btn btn-danger like-btn"
+                        aria-pressed="true">
+                    ♥ Liked
+                </button>
+
+            {% else %}
+
+                <button type="submit"
+                        class="btn btn-outline-danger like-btn"
+                        aria-pressed="false">
+                    ♡ Like
+                </button>
+
+            {% endif %}
+
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}"
+           class="btn btn-outline-danger">
+            ♡ Like
+        </a>
+
+    {% endif %}
+
+    <span class="like-count fw-semibold">
+        {{ tweet.likes.count }}
+    </span>
+
+</div>
+
+<!-- End of Like Section -->
+
+
+<!-- Comment and Reply Section -->
+
+<details class="comment-section mt-3 mb-3"
+         id="comment-section-{{ tweet.id }}">
+
+    <summary class="fw-semibold mb-2">
+
+        💬 Comments
+        (<span class="comment-count">{{ tweet.comments.count }}</span>)
+
+    </summary>
+
+    {% if user.is_authenticated %}
+
+        <!-- Create Comment Form -->
+
+        <form method="POST"
+              action="{% url 'comment_create' tweet.id %}"
+              class="comment-form mb-3"
+              data-action="create">
+
+            {% csrf_token %}
+
+            <textarea name="text"
+                      class="form-control mb-2"
+                      rows="2"
+                      maxlength="500"
+                      placeholder="Write a comment..."
+                      aria-label="Write a comment"
+                      required></textarea>
+
+            <button type="submit"
+                    class="btn btn-primary btn-sm w-100">
+                Post Comment
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p class="small text-muted">
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            to post a comment.
+
+        </p>
+
+    {% endif %}
+
+    <!-- Display Comments -->
+
+    <div class="comments-container">
+
+        {% for comment in tweet.comments.all %}
+
+            {% if not comment.parent_id %}
+
+                {% include "comment_item.html" with comment=comment %}
+
+            {% endif %}
+
+        {% empty %}
+
+            <p class="text-muted small">
+                No comments yet. Be the first to comment!
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</details>
+
+<!-- End of Comment Section -->
+
+                    {% if tweet.user == user %}
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <a href="{% url 'tweet_edit' tweet.id %}"
+                               class="btn btn-primary">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'tweet_delete' tweet.id %}"
+                               class="btn btn-danger">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="col-12 w-100 text-center mt-5">
+
+            {% if query %}
+
+                <h3>No matching tweets found</h3>
+
+                <p class="text-muted">
+                    Try searching with a different username or keyword.
+                </p>
+
+                <a href="{% url 'tweet_list' %}?feed={{ feed }}"
+                class="btn btn-primary">
+                Clear Search
+                </a>
+
+            {% elif feed == 'following' %}
+
+    <h3>No tweets from followed accounts yet</h3>
+
+    <p class="text-muted">
+        Follow other users to see their tweets here.
+    </p>
+
+{% else %}
+
+    <h3>No tweets available yet</h3>
+
+    <p class="text-muted">
+        Be the first to create a tweet.
+    </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Pagination Navigation -->
+
+{% if page_obj.has_other_pages %}
+
+<nav aria-label="Tweet pagination" class="mt-4 mb-5">
+
+    <ul class="pagination justify-content-center flex-wrap gap-1">
+
+        {% if page_obj.has_previous %}
+
+            <li class="page-item">
+                <a class="page-link"
+                   href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            </li>
+
+        {% else %}
+
+            <li class="page-item disabled">
+                <span class="page-link">Previous</span>
+            </li>
+
+        {% endif %}
+
+
+        {% for num in page_obj.paginator.page_range %}
+
+            {% if num == page_obj.number %}
+
+                <li class="page-item active" aria-current="page">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ num }}">
+                        {{ num }}
+                    </a>
+                </li>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if page_obj.has_next %}
+
+            <li class="page-item">
+                <a class="page-link"
+                   href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            </li>
+
+        {% else %}
+
+            <li class="page-item disabled">
+                <span class="page-link">Next</span>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+    <p class="text-center text-muted small">
+        Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+        of {{ total_tweets }} tweets
+        | Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </p>
+
+</nav>
+
+{% endif %}
+
+<!-- End of Pagination Navigation -->
+
+
+<!-- AJAX Like and Unlike Functionality -->
+
+<script>
+    document.querySelectorAll(".like-form").forEach(form => {
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const button = form.querySelector(".like-btn");
+
+            const count = form.parentElement.querySelector(".like-count");
+
+            if (button.disabled) return;
+
+            button.disabled = true;
+
+            try {
+
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.redirected) {
+                    window.location.href = response.url;
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Request failed");
+                }
+
+                const data = await response.json();
+
+                count.textContent = data.likes_count;
+
+                button.classList.toggle(
+                    "btn-danger", data.liked
+                );
+
+                button.classList.toggle(
+                    "btn-outline-danger", !data.liked
+                );
+
+                button.textContent = data.liked
+                    ? "♥ Liked"
+                    : "♡ Like";
+
+                button.setAttribute(
+                    "aria-pressed", String(data.liked)
+                );
+
+            } catch (error) {
+
+                console.error("Like request failed:", error);
+
+                alert("Unable to update like. Please refresh the page and try again.");
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+
+        });
+
+    });
+</script>
+
+
+<!-- AJAX Comment and Reply Functionality -->
+
+<script>
+
+    document.addEventListener("submit", async function(event) {
+
+        const form = event.target;
+
+        if (!form.matches(".comment-form")) return;
+
+        event.preventDefault();
+
+        const section = form.closest(".comment-section");
+
+        const button = form.querySelector(
+            'button[type="submit"]'
+        );
+
+        if (section.dataset.busy === "true") return;
+
+        section.dataset.busy = "true";
+
+        button.disabled = true;
+
+        let saved = false;
+
+        try {
+
+            // Submit comment, reply, edit or delete
+
+            const response = await fetch(form.action, {
+
+                method: "POST",
+
+                body: new FormData(form),
+
+                credentials: "same-origin",
+
+                headers: {
+                    "Accept": "application/json"
+                }
+
+            });
+
+            // Handle expired login session
+
+            if (response.redirected) {
+
+                window.location.href = response.url;
+
+                return;
+
+            }
+
+            if (response.status === 400) {
+
+                const data = await response.json();
+
+                const errors = Object.values(
+                    data.errors || {}
+                ).flat().map(error => error.message);
+
+                alert(
+                    errors.join("\n") || "Invalid comment."
+                );
+
+                return;
+
+            }
+
+            if (!response.ok) {
+                throw new Error("Comment request failed.");
+            }
+
+            const data = await response.json();
+
+            if (!data.success) {
+                throw new Error("Operation unsuccessful.");
+            }
+
+            saved = true;
+
+            // Retrieve updated server-rendered comments
+
+            const pageResponse = await fetch(
+                window.location.href,
+                {
+                    credentials: "same-origin",
+                    cache: "no-store"
+                }
+            );
+
+            if (!pageResponse.ok) {
+                throw new Error("Unable to load comments.");
+            }
+
+            const html = await pageResponse.text();
+
+            const parser = new DOMParser();
+
+            const updatedPage = parser.parseFromString(
+                html, "text/html"
+            );
+
+            const updatedSection = updatedPage.getElementById(
+                section.id
+            );
+
+            if (!updatedSection) {
+                throw new Error("Comment section not found.");
+            }
+
+            // Keep comments expanded
+
+            updatedSection.open = true;
+
+            // Replace only the relevant comment section
+
+            section.replaceWith(updatedSection);
+
+        } catch (error) {
+
+            console.error("Comment operation failed:", error);
+
+            alert(
+                saved
+                    ? "Changes saved. Refresh to see updated comments."
+                    : "Unable to confirm the operation. Refresh before retrying."
+            );
+
+        } finally {
+
+            button.disabled = false;
+
+            delete section.dataset.busy;
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}
+
+
+

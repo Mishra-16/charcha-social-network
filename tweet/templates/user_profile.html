@@ -1,0 +1,810 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ profile_user.username }} | Profile
+{% endblock %}
+
+{% block content %}
+
+
+<style>
+
+    /* Ocean Mist Profile Layout */
+
+    .ocean-profile-page {
+        width: 100%;
+        max-width: 860px;
+        margin-inline: auto;
+    }
+
+    .ocean-profile-page .card {
+        border-radius: 28px;
+        border: 1px solid var(--glass-edge);
+
+        background: linear-gradient(
+            130deg,
+            var(--glass-strong),
+            var(--glass-surface) 43%,
+            var(--glass-surface) 72%,
+            var(--glass-strong)
+        );
+
+        box-shadow:
+            var(--glass-shadow),
+            inset 0 1px 2px var(--glass-edge);
+
+        backdrop-filter: blur(22px) saturate(125%);
+        -webkit-backdrop-filter: blur(22px) saturate(125%);
+    }
+
+    .ocean-profile-page .card-body {
+        padding: 24px;
+    }
+
+
+    /* Ocean Mist Profile Banner */
+
+    .profile-banner {
+        height: 210px;
+        position: relative;
+        overflow: hidden;
+
+        background: linear-gradient(
+            135deg,
+            #F1F8F7,
+            #B5D1CC,
+            #8DB4AF
+        );
+
+        border-bottom: 1px solid var(--glass-edge);
+    }
+
+    .profile-banner svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.8;
+    }
+
+    .profile-banner-brand {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        color: var(--ocean-dark);
+    }
+
+
+    /* Profile Picture */
+
+    .profile-avatar {
+        position: relative;
+        z-index: 1;
+
+        width: 120px;
+        height: 120px;
+
+        object-fit: cover;
+        border: 5px solid #FFFFFF;
+        border-radius: 50%;
+        margin-top: -80px;
+
+        background: linear-gradient(
+            145deg,
+            #F1F8F7,
+            #A7C9C3
+        );
+
+        box-shadow:
+            0 8px 25px rgba(38, 86, 78, 0.18),
+            inset 0 1px 2px white;
+
+        transition: transform 0.22s ease;
+    }
+
+    .default-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--ocean-dark);
+    }
+
+    @media (hover: hover) {
+        .profile-avatar:hover {
+            transform: scale(1.04);
+        }
+    }
+
+
+    /* Profile Information */
+
+    .ocean-profile-page h3 {
+        color: var(--ocean-dark);
+        font-size: 30px;
+        letter-spacing: -1px;
+    }
+
+    .profile-bio {
+        color: var(--ocean-dark);
+        font-size: 15px;
+        line-height: 1.8;
+
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .ocean-profile-page hr {
+        border-color: var(--glass-border);
+        opacity: 1;
+    }
+
+
+    /* Profile Statistics */
+
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 0 0;
+    }
+
+    .profile-stats > .col-4 {
+        width: auto;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .profile-stats > .col-4:first-child,
+    .profile-stats a {
+        display: block;
+        padding: 18px 8px;
+
+        background: var(--glass-surface);
+        border: 1px solid var(--glass-edge);
+        border-radius: 18px;
+
+        box-shadow:
+            0 4px 12px rgba(38, 86, 78, 0.07);
+
+        transition:
+            transform 0.22s ease,
+            background 0.22s ease,
+            box-shadow 0.22s ease;
+    }
+
+    .profile-stats a:hover {
+        background: var(--glass-strong);
+        box-shadow:
+            0 8px 18px rgba(38, 86, 78, 0.12);
+    }
+
+    .profile-stats h5 {
+        color: var(--ocean-dark);
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-stats small {
+        color: var(--ocean-muted) !important;
+        font-size: 12px;
+    }
+
+
+    /* Profile Tweet History */
+
+    .ocean-profile-page h4 {
+        color: var(--ocean-dark);
+        font-size: 24px;
+        letter-spacing: -0.5px;
+        margin-top: 30px;
+    }
+
+    .ocean-profile-page .card-text {
+        font-size: 15px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+    }
+
+    .profile-tweet-image {
+        display: block;
+        width: calc(100% - 48px);
+        max-height: 420px;
+        object-fit: contain;
+
+        margin: 0 24px;
+        border-radius: 18px;
+        border: 1px solid var(--glass-edge);
+
+        background: rgba(141, 180, 175, 0.12);
+    }
+
+    .ocean-profile-page .text-warning {
+        color: #80651F !important;
+    }
+
+
+    /* Responsive Profile Layout */
+
+    @media (max-width: 576px) {
+
+        .profile-banner {
+            height: 140px;
+        }
+
+        .profile-banner-brand {
+            top: 15px;
+            right: 15px;
+            font-size: 10px;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            margin-top: -60px;
+        }
+
+        .default-avatar {
+            font-size: 32px;
+        }
+
+        .ocean-profile-page .card {
+            border-radius: 22px;
+        }
+
+        .ocean-profile-page .card-body {
+            padding: 17px;
+        }
+
+        .ocean-profile-page h3 {
+            font-size: 25px;
+        }
+
+        .profile-stats {
+            gap: 7px;
+        }
+
+        .profile-stats > .col-4:first-child,
+        .profile-stats a {
+            padding: 14px 4px;
+            border-radius: 12px;
+        }
+
+        .profile-stats h5 {
+            font-size: 20px;
+        }
+
+        .profile-stats small {
+            font-size: 10px;
+        }
+
+        .profile-tweet-image {
+            width: calc(100% - 34px);
+            margin: 0 17px;
+            max-height: 300px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .profile-avatar,
+        .profile-stats a {
+            transition: none;
+            transform: none !important;
+        }
+
+    }
+
+</style>
+
+<div class="ocean-profile-page py-2 py-md-4">
+    <div class="row justify-content-center">
+
+        <div class="col-12">
+
+            <!-- Back Button -->
+
+            <a href="{% url 'tweet_list' %}"
+               class="btn btn-outline-secondary btn-sm mb-3">
+                ← Back to Tweets
+            </a>
+
+            <!-- Profile Card -->
+
+            <div class="card overflow-hidden mb-4">
+
+                <!-- Profile Banner -->
+                
+                <div class="profile-banner">
+
+                    <svg viewBox="0 0 900 220"
+                        preserveAspectRatio="xMidYMid slice"
+                        aria-hidden="true">
+
+                        <defs>
+                            <linearGradient id="profileWave"
+                                            x1="0" y1="0"
+                                            x2="1" y2="0.7">
+
+                                <stop offset="0"
+                                    stop-color="#FFFFFF"
+                                    stop-opacity="0.15"/>
+
+                                <stop offset="0.5"
+                                    stop-color="#FFFFFF"
+                                    stop-opacity="0.85"/>
+
+                                <stop offset="1"
+                                    stop-color="#8DB4AF"
+                                    stop-opacity="0.30"/>
+
+                            </linearGradient>
+                        </defs>
+
+                        <g fill="none">
+
+                            <path d="M-50 80 C200 -100 450 300 950 20"
+                                stroke="url(#profileWave)"
+                                stroke-width="80"/>
+
+                            <path d="M-50 170 C200 -10 450 390 950 110"
+                                stroke="url(#profileWave)"
+                                stroke-width="65"/>
+
+                            <path d="M-50 80 C200 -100 450 300 950 20"
+                                stroke="white"
+                                stroke-width="1.5"
+                                opacity="0.6"/>
+
+                        </g>
+
+                    </svg>
+
+                    <span class="profile-banner-brand">
+                        CHARCHA.
+                    </span>
+
+                </div>
+
+
+                <div class="card-body px-3 px-md-4">
+
+                    <!-- Profile Picture and Edit Button -->
+
+                    <div class="d-flex flex-wrap justify-content-between
+                                align-items-end gap-2 mb-3">
+
+                        {% if profile.profile_picture %}
+
+                            <img src="{{ profile.profile_picture.url }}"
+                                 class="profile-avatar"
+                                 alt="{{ profile_user.username }}'s profile picture">
+
+                        {% else %}
+
+                            <div class="profile-avatar default-avatar">
+
+                                {{ profile_user.username|first|upper }}
+
+                            </div>
+
+                        {% endif %}
+
+                        
+                        {% if is_owner %}
+
+                            <a href="{% url 'edit_profile' %}"
+                            class="btn btn-outline-primary rounded-pill">
+
+                                Edit Profile
+
+                            </a>
+
+                        {% elif user.is_authenticated %}
+
+                            <form method="POST"
+                                action="{% url 'toggle_follow' profile_user.id %}"
+                                id="follow-form"
+                                class="m-0">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                    name="action"
+                                    id="follow-action"
+                                    value="{% if is_following %}unfollow{% else %}follow{% endif %}">
+
+                                <button type="submit"
+                                        id="follow-btn"
+                                        class="btn rounded-pill {% if is_following %}btn-outline-secondary{% else %}btn-primary{% endif %}">
+
+                                    {% if is_following %}
+                                        Unfollow
+                                    {% else %}
+                                        Follow
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <a href="{% url 'login' %}"
+                            class="btn btn-primary rounded-pill">
+
+                                Follow
+
+                            </a>
+
+                        {% endif %}
+
+
+                    </div>
+
+                    <!-- Display Name -->
+
+                    <h3 class="fw-bold text-break mb-1">
+
+                        {{ profile.display_name|default:profile_user.username }}
+
+                    </h3>
+
+                    <!-- Username -->
+
+                    <p class="text-muted text-break mb-3">
+
+                        @{{ profile_user.username }}
+
+                    </p>
+
+                    <!-- Bio -->
+
+                    {% if profile.bio %}
+
+                        <p class="profile-bio">{{ profile.bio }}</p>
+
+                    {% else %}
+
+                        <p class="text-muted">
+                            No bio added yet.
+                        </p>
+
+                    {% endif %}
+
+                    <!-- Joining Date -->
+
+                    <p class="text-muted small">
+
+                        📅 Joined {{ profile_user.date_joined|date:"F Y" }}
+
+                    </p>
+
+                    <hr>
+
+                    <!-- Profile Statistics -->
+
+                    <div class="row text-center profile-stats">
+                        <div class="col-4">
+
+                            <h5 class="fw-bold mb-1">
+                                {{ tweet_count }}
+                            </h5>
+
+                            <small class="text-muted">
+                                Tweets
+                            </small>
+
+                        </div>
+
+                        
+                        <div class="col-4">
+
+                            <a href="{% url 'followers_list' profile_user.username %}"
+                            class="text-decoration-none text-body">
+
+                                <h5 class="fw-bold mb-1" id="followers-count">
+                                    {{ followers_count }}
+                                </h5>
+
+                                <small class="text-muted">
+                                    Followers
+                                </small>
+
+                            </a>
+
+                        </div>
+
+
+                        
+                        <div class="col-4">
+
+                            <a href="{% url 'following_list' profile_user.username %}"
+                            class="text-decoration-none text-body">
+
+                                <h5 class="fw-bold mb-1" id="following-count">
+                                    {{ following_count }}
+                                </h5>
+
+                                <small class="text-muted">
+                                    Following
+                                </small>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- User Tweet History -->
+
+            <h4 class="fw-bold mb-3">Tweets</h4>
+
+            {% for tweet in tweets %}
+
+                <div class="card mb-3 overflow-hidden">
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold text-break mb-1">
+
+                            {{ profile.display_name|default:profile_user.username }}
+
+                        </h6>
+
+                        <small class="text-muted">
+
+                            @{{ profile_user.username }}
+
+                            
+                        · <time datetime="{{ tweet.created_at|date:'c' }}"
+                                title="{{ tweet.created_at|date:'F j, Y, g:i A' }}">
+
+                            {% with elapsed=tweet.created_at|timesince %}
+
+                                {% if elapsed == "0 minutes" %}
+                                    Just now
+                                {% else %}
+                                    {{ elapsed }} ago
+                                {% endif %}
+
+                            {% endwith %}
+
+                        </time>
+
+                        {% if tweet.edited_at %}
+
+                            <span class="text-warning"
+                                title="Edited on {{ tweet.edited_at|date:'F j, Y, g:i A' }}">
+
+                                · Edited
+
+                            </span>
+
+                        {% endif %}
+
+
+                        </small>
+
+                        <p class="card-text text-break mt-3">
+
+                            {{ tweet.text }}
+
+                        </p>
+
+                    </div>
+
+                    {% if tweet.photo %}
+
+                        <img src="{{ tweet.photo.url }}"
+                             class="profile-tweet-image"
+                             alt="Tweet image"
+                             loading="lazy">
+
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <!-- Tweet Statistics -->
+
+                        <div class="d-flex flex-wrap gap-4">
+
+                            <span class="text-danger">
+
+                                ♥ {{ tweet.likes.count }}
+
+                            </span>
+
+                            <span>
+
+                                💬 {{ tweet.comments.count }}
+
+                            </span>
+
+                        </div>
+
+                        <!-- Owner Actions -->
+
+                        {% if is_owner %}
+
+                            <hr>
+
+                            <div class="d-flex flex-wrap gap-2">
+
+                                <a href="{% url 'tweet_edit' tweet.id %}"
+                                   class="btn btn-outline-primary btn-sm">
+
+                                    Edit
+
+                                </a>
+
+                                <a href="{% url 'tweet_delete' tweet.id %}"
+                                   class="btn btn-outline-danger btn-sm">
+
+                                    Delete
+
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="card p-4 text-center">
+
+                    <p class="text-muted mb-0">
+
+                        No tweets published yet.
+
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Follow and Unfollow AJAX -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("follow-form");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const button = document.getElementById("follow-btn");
+        const action = document.getElementById("follow-action");
+        const followers = document.getElementById("followers-count");
+        const following = document.getElementById("following-count");
+
+        if (!button || !action || !followers || !following) {
+
+            console.error("Missing profile elements:", {
+                button, action, followers, following
+            });
+
+            alert("Profile elements are missing. Check HTML IDs.");
+
+            return;
+        }
+
+        if (button.disabled) return;
+
+        button.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                form.getAttribute("action"),
+                {
+                    method: "POST",
+
+                    body: new FormData(form),
+
+                    credentials: "same-origin",
+
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+            if (response.redirected) {
+
+                window.location.href = response.url;
+
+                return;
+            }
+
+            const data = await response.json();
+
+            console.log("Follow API response:", data);
+
+            if (!response.ok || !data.success) {
+
+                throw new Error(
+                    data.error || "Request failed: " + response.status
+                );
+            }
+
+            if (
+                typeof data.is_following !== "boolean" ||
+                typeof data.followers_count !== "number" ||
+                typeof data.following_count !== "number"
+            ) {
+                throw new Error("Invalid backend response.");
+            }
+
+            // Update Follow or Unfollow button
+
+            button.textContent = data.is_following
+                ? "Unfollow"
+                : "Follow";
+
+            action.value = data.is_following
+                ? "unfollow"
+                : "follow";
+
+            button.classList.toggle(
+                "btn-primary",
+                !data.is_following
+            );
+
+            button.classList.toggle(
+                "btn-outline-secondary",
+                data.is_following
+            );
+
+            // Update Followers and Following counts
+
+            followers.textContent = data.followers_count;
+
+            following.textContent = data.following_count;
+
+        } catch (error) {
+
+            console.error("Follow operation failed:", error);
+
+            alert("Follow error: " + error.message);
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
