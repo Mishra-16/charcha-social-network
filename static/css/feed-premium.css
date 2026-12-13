@@ -1,0 +1,1502 @@
+
+/* ==========================================
+   CHARCHA V2 — CINEMATIC SOCIAL DASHBOARD
+========================================== */
+
+body.cinematic-feed {
+
+    --ocean-dark: #F0FAFF;
+    --ocean-muted: #A6C2D0;
+    --ocean-primary: #37F1DF;
+    --ocean-mist: #438D96;
+
+    --glass-surface: rgba(8, 42, 57, .78);
+    --glass-strong: rgba(16, 68, 83, .82);
+    --glass-edge: rgba(107, 232, 226, .24);
+    --glass-border: rgba(111, 206, 220, .18);
+
+    --glass-shadow:
+        0 12px 35px rgba(0, 12, 24, .28);
+
+    margin: 0;
+    min-height: 100vh;
+    color: #F0FAFF;
+
+    background: #031D29;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(2, 17, 29, .76) 0%,
+            rgba(3, 24, 39, .68) 35%,
+            rgba(3, 29, 41, .58) 70%,
+            rgba(3, 29, 41, .50) 100%
+        ),
+        url("../images/charcha-landing-background.webp");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* ==========================================
+   1. FULL WIDTH WEBSITE SHELL
+========================================== */
+
+.cinematic-feed .ocean-shell {
+
+    width: 100%;
+    max-width: 1680px;
+
+    margin: 0 auto;
+
+    padding: 18px clamp(20px, 3.5vw, 58px);
+
+    background: transparent;
+}
+
+
+/* ==========================================
+   2. THREE COLUMN DASHBOARD
+========================================== */
+
+.cinematic-feed .ocean-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, .8fr)
+        minmax(0, 2.15fr)
+        minmax(240px, 1.05fr);
+
+    gap: clamp(20px, 2.3vw, 38px);
+
+    align-items: start;
+}
+
+.cinematic-feed .ocean-content {
+
+    width: 100%;
+    max-width: none;
+
+    min-width: 0;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   3. BORDERLESS PREMIUM NAVBAR
+========================================== */
+
+.cinematic-feed .ocean-navbar {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, .8fr)
+        minmax(0, 2.15fr)
+        minmax(240px, 1.05fr);
+
+    align-items: center;
+
+    gap: clamp(20px, 2.3vw, 38px);
+
+    width: 100%;
+
+    padding: 0 0 12px;
+
+    margin-bottom: 18px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    position: relative;
+    top: auto;
+}
+
+.cinematic-feed .ocean-brand {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: clamp(25px, 2.3vw, 34px);
+
+    font-weight: 800;
+
+    color: #F4FCFF;
+
+    letter-spacing: -1.2px;
+}
+
+.cinematic-feed .brand-icon {
+
+    color: #2CF5DF;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+
+    width: 43px;
+    height: 43px;
+}
+
+.cinematic-feed .brand-icon svg {
+
+    width: 34px;
+    height: 34px;
+
+    filter: drop-shadow(
+        0 0 8px rgba(44, 245, 223, .3)
+    );
+}
+
+
+/* ==========================================
+   4. CENTERED SEARCH BAR
+========================================== */
+
+.cinematic-feed .navbar-search {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+
+    padding: 4px 5px 4px 43px;
+
+    margin: 0;
+
+    gap: 5px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(13, 68, 83, .8),
+        rgba(10, 45, 61, .85)
+    );
+
+    border: 1px solid rgba(74, 221, 220, .35);
+
+    border-radius: 40px;
+
+    box-shadow:
+        inset 0 0 14px rgba(44, 245, 223, .06);
+}
+
+.cinematic-feed .navbar-search::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 17px;
+    top: 50%;
+
+    width: 19px;
+    height: 19px;
+
+    transform: translateY(-50%);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2337F1DF' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E");
+
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.cinematic-feed .navbar-search .form-control {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 4px;
+
+    color: #EFFCFF;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+
+    font-size: 14px;
+}
+
+.cinematic-feed .navbar-search .form-control::placeholder {
+    color: #B2CDD8;
+}
+
+.cinematic-feed .navbar-search:focus-within {
+
+    border-color: #37F1DF;
+
+    box-shadow:
+        0 0 18px rgba(44, 245, 223, .16);
+}
+
+.cinematic-feed .navbar-search .btn {
+
+    color: #ABFFF4;
+
+    background: rgba(44, 245, 223, .08);
+
+    border: 1px solid rgba(44, 245, 223, .20);
+
+    border-radius: 25px;
+
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+
+/* Navbar profile */
+
+.cinematic-feed .ocean-navbar .ocean-avatar {
+
+    justify-self: end;
+
+    width: 46px;
+    height: 46px;
+
+    overflow: hidden;
+
+    color: #C8FFF7;
+
+    border: 1.5px solid #A1E9EE;
+
+    background: #164A5B;
+
+    box-shadow:
+        0 0 14px rgba(44, 245, 223, .15);
+}
+
+.navbar-profile-image {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   5. CLEAN LEFT NAVIGATION
+========================================== */
+
+.cinematic-feed .ocean-sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    position: sticky;
+    top: 24px;
+
+    padding: 10px 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.cinematic-feed .ocean-nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    gap: 17px;
+
+    padding: 15px 22px;
+
+    font-size: clamp(15px, 1.25vw, 19px);
+
+    font-weight: 500;
+
+    color: #CDDFE7;
+
+    border: 1px solid transparent;
+
+    border-radius: 50px;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+}
+
+.cinematic-feed .ocean-nav-link .ocean-icon {
+
+    width: 25px;
+    height: 25px;
+}
+
+.cinematic-feed .ocean-nav-link:hover {
+
+    color: #F2FFFC;
+
+    background: rgba(44, 245, 223, .08);
+
+    box-shadow: none;
+}
+
+.cinematic-feed .ocean-nav-link.active {
+
+    color: #F0FFFC;
+
+    background: linear-gradient(
+        100deg,
+        rgba(44, 245, 223, .24),
+        rgba(44, 245, 223, .06)
+    );
+
+    border: 1px solid rgba(44, 245, 223, .30);
+
+    box-shadow:
+        inset 4px 0 12px rgba(44, 245, 223, .22),
+        0 0 20px rgba(44, 245, 223, .06);
+
+    font-weight: 700;
+}
+
+.cinematic-feed .sidebar-note {
+    display: none;
+}
+
+
+/* ==========================================
+   6. COMPACT FEED HEADER
+========================================== */
+
+.cinematic-feed .ocean-feed-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin: 0 0 17px;
+}
+
+.cinematic-feed .feed-eyebrow {
+    display: none;
+}
+
+.cinematic-feed .feed-heading {
+
+    color: #EFFBFF;
+
+    font-size: clamp(23px, 2.1vw, 34px);
+
+    letter-spacing: -.9px;
+
+    margin-bottom: 4px;
+}
+
+.cinematic-feed .feed-subtitle {
+
+    color: #A6C2D0;
+
+    font-size: 13px;
+}
+
+
+/* Single Create Tweet button */
+
+.cinematic-feed .create-post-btn {
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #62FFF1,
+        #21DCD4
+    );
+
+    border: 1px solid #73FFF2;
+
+    border-radius: 50px;
+
+    padding: 12px 20px;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 0 20px rgba(44, 245, 223, .22);
+}
+
+.cinematic-feed .create-post-btn:hover {
+
+    color: #032E36;
+
+    background: #8CFFF2;
+
+    box-shadow:
+        0 0 27px rgba(44, 245, 223, .35);
+}
+
+
+/* ==========================================
+   7. UNDERLINED FEED NAVIGATION
+========================================== */
+
+.cinematic-feed .ocean-feed-tabs {
+
+    display: flex;
+
+    gap: 32px !important;
+
+    padding: 0 8px;
+
+    margin-bottom: 22px;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom:
+        1px solid rgba(137, 218, 230, .16);
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.cinematic-feed .ocean-feed-tabs .nav-link {
+
+    position: relative;
+
+    flex: 0 1 auto;
+
+    padding: 12px 14px 16px;
+
+    color: #A6C2D0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    font-size: 16px;
+    font-weight: 550;
+}
+
+.cinematic-feed .ocean-feed-tabs .nav-link:hover {
+    color: #E9FFFA;
+    background: transparent;
+}
+
+.cinematic-feed .ocean-feed-tabs .nav-link.active {
+
+    color: #F4FCFF;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+
+    font-weight: 750;
+}
+
+.cinematic-feed .ocean-feed-tabs
+.nav-link.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 12%;
+    right: 12%;
+    bottom: -1px;
+
+    height: 3px;
+
+    border-radius: 20px;
+
+    background: #37F1DF;
+
+    box-shadow:
+        0 0 10px #37F1DF,
+        0 0 20px #37F1DF66;
+}
+
+
+/* ==========================================
+   8. PREMIUM DARK GLASS TWEET CARDS
+========================================== */
+
+.cinematic-feed .ocean-feed-grid {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+}
+
+body.cinematic-feed
+.ocean-feed-grid .premium-tweet-card {
+
+    --card-ink: #EFFAFF;
+    --card-muted: #B0C8D7;
+    --card-line: rgba(190, 235, 245, .16);
+    --card-panel: rgba(3, 25, 39, .45);
+
+    --ocean-dark: var(--card-ink);
+    --ocean-muted: var(--card-muted);
+    --ocean-primary: #7DFFF0;
+    --ocean-mist: #438D96;
+
+    --bs-body-color: var(--card-ink);
+    --bs-secondary-color: var(--card-muted);
+
+    color: var(--card-ink);
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(136, 102, 216, .14),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(15, 187, 178, .15),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #133548EB,
+            #0B293DFA 55%,
+            #123C49EB
+        );
+
+    border: 1.5px solid rgba(118, 211, 224, .22);
+
+    border-radius: 24px;
+
+    box-shadow:
+        inset 0 1px 2px #D2F4FF1F,
+        0 10px 30px rgba(0, 10, 20, .20);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        background .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease,
+        transform .35s ease;
+}
+
+body.cinematic-feed
+.ocean-feed-grid .premium-tweet-card::before {
+
+    opacity: .25;
+}
+
+body.cinematic-feed
+.ocean-feed-grid .premium-tweet-card::after {
+
+    display: none;
+}
+
+body.cinematic-feed
+.ocean-feed-grid .premium-tweet-card .card-body {
+
+    padding: clamp(18px, 1.8vw, 28px);
+}
+
+
+/* ==========================================
+   9. PREMIUM HOVER-ONLY GLASS EFFECT
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body.cinematic-feed
+    .ocean-feed-grid .premium-tweet-card:hover {
+
+        --card-ink: #092637;
+        --card-muted: #34576D;
+        --card-line: rgba(10, 47, 66, .15);
+        --card-panel: rgba(255, 255, 255, .38);
+        --ocean-primary: #087C86;
+
+        color: var(--card-ink);
+
+        background:
+            radial-gradient(
+                ellipse at 0% 100%,
+                rgba(184, 135, 255, .58),
+                transparent 55%
+            ),
+            radial-gradient(
+                ellipse at 100% 100%,
+                rgba(88, 255, 230, .48),
+                transparent 55%
+            ),
+            linear-gradient(
+                135deg,
+                #D0F6FC,
+                #A8C9E0 55%,
+                #BAF1F0
+            );
+
+        border-color: #D7FFFD;
+
+        box-shadow:
+            inset 0 0 15px rgba(255, 255, 255, .7),
+            -4px 6px 18px #B476FF99,
+            5px -2px 20px #36FFE977,
+            0 0 30px #42F5E444;
+
+        transform: translateY(-3px);
+    }
+}
+
+
+/* ==========================================
+   10. AUTHOR DETAILS
+========================================== */
+
+.cinematic-feed
+.premium-tweet-card .premium-author {
+
+    gap: 14px;
+
+    margin-bottom: 13px;
+}
+
+.cinematic-feed
+.premium-tweet-card .tweet-author-avatar {
+
+    width: 53px;
+    height: 53px;
+
+    border: 1.5px solid #C0E7F2;
+}
+
+.cinematic-feed
+.premium-tweet-card .premium-author-name {
+
+    color: var(--card-ink);
+
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.cinematic-feed
+.premium-tweet-card .premium-author-meta {
+
+    color: var(--card-muted);
+
+    font-size: 13px;
+}
+
+.cinematic-feed
+.premium-tweet-card .premium-edited {
+
+    color: var(--card-muted);
+}
+
+
+/* ==========================================
+   11. TWEET CONTENT AND MEDIA
+========================================== */
+
+body.cinematic-feed
+.ocean-feed-grid .premium-tweet-card .card-text {
+
+    color: var(--card-ink);
+
+    font-size: clamp(15px, 1.25vw, 19px);
+
+    line-height: 1.55;
+
+    margin-bottom: 14px;
+}
+
+.cinematic-feed .premium-tweet-card .tweet-image {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+
+    object-fit: contain;
+
+    border-radius: 16px;
+
+    background: rgba(0, 17, 29, .13);
+
+    border: 1px solid rgba(178, 236, 247, .22);
+
+    margin: 12px 0 14px;
+}
+
+
+/* ==========================================
+   12. CLEAN INTERACTION CONTROLS
+========================================== */
+
+.cinematic-feed
+.premium-tweet-card .tweet-engagement {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px 30px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid var(--card-line);
+}
+
+.cinematic-feed
+.premium-tweet-card .premium-like-group .btn {
+
+    color: var(--card-ink);
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+
+    font-size: 15px;
+    font-weight: 650;
+
+    padding: 7px 8px;
+}
+
+.cinematic-feed
+.premium-tweet-card .premium-like-group .btn:hover,
+
+.cinematic-feed
+.premium-tweet-card .like-btn[aria-pressed="true"] {
+
+    color: #E7438C;
+
+    background: rgba(255, 95, 164, .10);
+
+    border-radius: 12px;
+}
+
+.cinematic-feed .premium-tweet-card .like-count {
+
+    color: var(--card-ink);
+
+    font-size: 14px;
+}
+
+.cinematic-feed
+.premium-tweet-card .premium-comment-summary {
+
+    color: var(--card-ink);
+
+    font-size: 14px;
+
+    padding: 7px 10px;
+}
+
+.cinematic-feed
+.premium-tweet-card .comment-section[open] {
+
+    background: var(--card-panel);
+
+    border: 1px solid var(--card-line);
+}
+
+.cinematic-feed .premium-tweet-card .comment-item,
+
+.cinematic-feed .premium-tweet-card
+.comment-replies .comment-item {
+
+    color: var(--card-ink);
+
+    background: var(--card-panel);
+
+    border-color: var(--card-line);
+}
+
+.cinematic-feed .premium-tweet-card .comment-text,
+
+.cinematic-feed .premium-tweet-card .text-body {
+
+    color: var(--card-ink) !important;
+}
+
+.cinematic-feed .premium-tweet-card .text-muted {
+
+    color: var(--card-muted) !important;
+}
+
+.cinematic-feed .premium-tweet-card .form-control {
+
+    color: var(--card-ink);
+
+    background: var(--card-panel);
+
+    border: 1px solid var(--card-line);
+}
+
+.cinematic-feed .premium-tweet-card
+.form-control::placeholder {
+
+    color: var(--card-muted);
+}
+
+
+/* ==========================================
+   13. RIGHT DISCOVERY SIDEBAR
+========================================== */
+
+.feed-right-sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    min-width: 0;
+
+    position: sticky;
+    top: 24px;
+}
+
+.discovery-panel {
+
+    padding: clamp(17px, 1.6vw, 25px);
+
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(25, 144, 151, .10),
+            transparent 70%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(17, 55, 73, .96),
+            rgba(6, 30, 44, .95) 75%,
+            rgba(8, 57, 65, .88)
+        );
+
+    border: 1px solid rgba(103, 214, 220, .24);
+
+    box-shadow:
+        inset 0 1px 2px rgba(185, 244, 248, .08),
+        0 12px 30px rgba(0, 13, 24, .20);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    animation: discovery-enter .55s ease both;
+}
+
+.discovery-heading {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #F0FAFF;
+
+    font-size: clamp(18px, 1.5vw, 23px);
+
+    font-weight: 750;
+
+    letter-spacing: -.5px;
+
+    margin: 0 0 23px;
+}
+
+.discovery-heading svg {
+
+    width: 23px;
+    height: 23px;
+
+    flex-shrink: 0;
+
+    color: #37F1DF;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ==========================================
+   14. COMMUNITY ACTIVITY
+========================================== */
+
+.activity-item {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    color: inherit;
+
+    padding: 8px 0 14px;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    transition:
+        background .25s ease,
+        padding .25s ease;
+}
+
+.activity-item + .activity-item {
+
+    margin-top: 7px;
+}
+
+.activity-item:hover {
+
+    background: rgba(55, 241, 223, .06);
+
+    padding-left: 8px;
+}
+
+.activity-category,
+.activity-meta {
+
+    font-size: 12px;
+
+    color: #91B3C4;
+
+    overflow-wrap: anywhere;
+}
+
+.activity-item strong {
+
+    color: #E9F8FF;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   15. SUGGESTED PEOPLE
+========================================== */
+
+.suggested-person {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 9px 0;
+}
+
+.suggested-person + .suggested-person {
+
+    margin-top: 8px;
+}
+
+.suggested-avatar {
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 43px;
+    height: 43px;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background: #206274;
+
+    border: 1px solid #7ACFD9;
+
+    color: #E7FFFF;
+
+    text-decoration: none;
+
+    font-weight: 700;
+}
+
+.suggested-avatar img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.suggested-info {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 3px;
+
+    text-decoration: none;
+}
+
+.suggested-info strong {
+
+    color: #F0FAFF;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.suggested-info small {
+
+    color: #96B9C9;
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+.suggested-info:hover strong {
+
+    color: #67FFF0;
+}
+
+.discovery-follow-form {
+    margin: 0;
+}
+
+.discovery-follow-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 7px 13px;
+
+    border-radius: 40px;
+
+    border: 1px solid #42D5D4;
+
+    background: rgba(44, 245, 223, .04);
+
+    color: #B8FFF6;
+
+    font-weight: 650;
+    font-size: 12px;
+
+    text-decoration: none;
+
+    transition:
+        background .25s ease,
+        color .25s ease;
+}
+
+.discovery-follow-btn:hover,
+
+.discovery-follow-btn.is-following {
+
+    background: #37F1DF;
+
+    color: #042D35;
+}
+
+.discovery-follow-btn:disabled {
+
+    opacity: .6;
+
+    cursor: wait;
+}
+
+.discovery-empty {
+
+    color: #A6C2D0;
+
+    font-size: 13px;
+}
+
+.discovery-footer {
+
+    padding: 0 10px;
+
+    font-size: 11px;
+
+    color: #83A6B8;
+}
+
+.discovery-footer a {
+
+    color: #A8C8D5;
+
+    text-decoration: none;
+}
+
+.discovery-footer p {
+
+    margin-top: 8px;
+}
+
+
+/* ==========================================
+   16. PAGINATION AND FOOTER
+========================================== */
+
+.cinematic-feed .pagination .page-link {
+
+    color: #C9F3F3;
+
+    background: #0B2B3D;
+
+    border: 1px solid #285466;
+
+    border-radius: 10px;
+}
+
+.cinematic-feed .pagination .active .page-link {
+
+    color: #042D35;
+
+    background: #37F1DF;
+
+    border-color: #37F1DF;
+}
+
+.cinematic-feed .pagination .disabled .page-link {
+
+    color: #72929F;
+
+    background: #092533;
+}
+
+.cinematic-feed .ocean-content > nav .text-muted,
+
+.cinematic-feed .ocean-feed-grid > .col-12 .text-muted {
+
+    color: #A6C2D0 !important;
+}
+
+.cinematic-feed .ocean-footer {
+
+    color: #A6C2D0;
+
+    border-top: 1px solid rgba(137, 218, 230, .16);
+}
+
+.cinematic-feed .developer-name {
+
+    color: #77F5E8;
+}
+
+
+/* ==========================================
+   17. ENTRANCE ANIMATION
+========================================== */
+
+@keyframes discovery-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   18. LAPTOP RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .cinematic-feed .ocean-layout {
+
+        grid-template-columns:
+            175px minmax(0, 1fr) 250px;
+
+        gap: 20px;
+    }
+
+    .cinematic-feed .ocean-navbar {
+
+        grid-template-columns:
+            175px minmax(0, 1fr) 250px;
+
+        gap: 20px;
+    }
+
+    .cinematic-feed .ocean-nav-link {
+
+        padding: 13px 14px;
+
+        font-size: 15px;
+    }
+
+    .cinematic-feed .ocean-feed-header {
+
+        flex-wrap: wrap;
+    }
+
+    .suggested-person {
+
+        gap: 7px;
+    }
+
+    .suggested-avatar {
+
+        width: 34px;
+        height: 34px;
+    }
+
+    .discovery-follow-btn {
+
+        padding: 6px 10px;
+    }
+}
+
+
+/* ==========================================
+   19. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 991px) {
+
+    .cinematic-feed .ocean-layout {
+
+        grid-template-columns:
+            160px minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .cinematic-feed .ocean-navbar {
+
+        grid-template-columns:
+            160px minmax(0, 1fr) auto;
+
+        gap: 20px;
+    }
+
+    .cinematic-feed .ocean-sidebar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        justify-content: flex-start;
+    }
+
+    .feed-right-sidebar {
+
+        grid-column: 2;
+
+        position: static;
+    }
+
+    .cinematic-feed .ocean-content {
+
+        max-width: 100%;
+    }
+}
+
+
+/* ==========================================
+   20. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    .cinematic-feed .ocean-shell {
+
+        padding: 14px;
+    }
+
+    .cinematic-feed .ocean-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 18px;
+    }
+
+    .cinematic-feed .ocean-navbar {
+
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        gap: 14px;
+    }
+
+    .cinematic-feed .navbar-search {
+
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .cinematic-feed .ocean-sidebar {
+
+        position: static;
+
+        flex-direction: row;
+
+        align-items: center;
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+
+        gap: 7px;
+
+        padding: 0;
+    }
+
+    .cinematic-feed .ocean-nav-link {
+
+        width: auto;
+
+        padding: 10px 13px;
+
+        font-size: 12px;
+
+        gap: 7px;
+    }
+
+    .cinematic-feed .ocean-nav-link .ocean-icon {
+
+        width: 18px;
+        height: 18px;
+    }
+
+    .cinematic-feed .feed-heading {
+
+        font-size: 25px;
+    }
+
+    .cinematic-feed .create-post-btn {
+
+        font-size: 12px;
+
+        padding: 10px 15px;
+    }
+
+    .cinematic-feed .ocean-feed-grid {
+
+        gap: 20px;
+    }
+
+    body.cinematic-feed
+    .ocean-feed-grid .premium-tweet-card {
+
+        border-radius: 20px;
+    }
+
+    .cinematic-feed .premium-tweet-card
+    .tweet-author-avatar {
+
+        width: 43px;
+        height: 43px;
+    }
+
+    .cinematic-feed .premium-tweet-card
+    .premium-author-name {
+
+        font-size: 15px;
+    }
+
+    .cinematic-feed .premium-tweet-card
+    .tweet-image {
+
+        max-height: 350px;
+    }
+
+    .feed-right-sidebar {
+
+        grid-column: 1;
+
+        position: static;
+    }
+
+    .discovery-panel {
+
+        padding: 20px;
+    }
+}
+
+
+/* ==========================================
+   21. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cinematic-feed *,
+    .cinematic-feed *::before,
+    .cinematic-feed *::after {
+
+        animation: none !important;
+        transition: none !important;
+    }
+
+    body.cinematic-feed
+    .ocean-feed-grid .premium-tweet-card:hover {
+
+        transform: none;
+    }
+}

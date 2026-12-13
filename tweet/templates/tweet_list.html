@@ -1,48 +1,17 @@
+
 {% extends "layout.html" %}
 
 {% block title %}
-TWEET
+Charcha — Home
 {% endblock %}
 
 {% block content %}
+
 <style>
-    .tweet-image {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: contain;
-        background-color: #171a1d;
-    }
 
-    .comment-item {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    background-color: var(--bs-body-bg);
-}
-
-.tweet-author-avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
-    background-color: #343a40;
-    transition: opacity 0.2s ease;
-}
-
-.default-tweet-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    font-weight: bold;
-    color: white;
-}
-
-.tweet-author-avatar:hover {
-    opacity: 0.8;
-}
-
-
-/* Ocean Mist Dashboard */
+/* ==========================================
+   1. DASHBOARD LAYOUT
+========================================== */
 
 .ocean-content {
     max-width: 860px;
@@ -67,17 +36,17 @@ TWEET
 }
 
 .feed-heading {
+    color: var(--ocean-dark);
     font-size: clamp(28px, 4vw, 42px);
     font-weight: 700;
     letter-spacing: -1.8px;
     line-height: 1.2;
     margin-bottom: 8px;
-    color: var(--ocean-dark);
 }
 
 .feed-subtitle {
-    font-size: 15px;
     color: var(--ocean-muted);
+    font-size: 15px;
     margin: 0;
 }
 
@@ -87,7 +56,10 @@ TWEET
     white-space: nowrap;
 }
 
-/* Liquid Glass Feed Tabs */
+
+/* ==========================================
+   2. FEED NAVIGATION TABS
+========================================== */
 
 .ocean-feed-tabs {
     padding: 6px;
@@ -101,7 +73,11 @@ TWEET
     border-radius: 30px;
     padding: 12px 18px;
     font-weight: 600;
-    transition: all 0.22s ease;
+
+    transition:
+        background 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.22s ease;
 }
 
 .ocean-feed-tabs .nav-link:hover {
@@ -120,12 +96,14 @@ TWEET
 }
 
 
-/* Premium Single Column Feed */
+/* ==========================================
+   3. PREMIUM SINGLE COLUMN FEED
+========================================== */
 
 .ocean-feed-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: 28px;
     margin-bottom: 30px;
 }
 
@@ -134,303 +112,894 @@ TWEET
     width: 100%;
 }
 
-.ocean-feed-grid .card {
+
+/* ==========================================
+   4. PREMIUM GLASS SOCIAL CARD
+========================================== */
+
+.ocean-feed-grid .premium-tweet-card {
+
     position: relative;
-    border-radius: 28px;
+    min-width: 0;
 
-    background: linear-gradient(
-        130deg,
-        var(--glass-strong),
-        var(--glass-surface) 43%,
-        var(--glass-surface) 72%,
-        var(--glass-strong)
-    );
+    color: #102C3C;
 
-    border: 1px solid var(--glass-edge);
+    border-radius: 26px;
+    border: 1.5px solid rgba(225, 255, 255, 0.95);
 
-    box-shadow:
-        var(--glass-shadow),
-        inset 0 1px 1px var(--glass-edge),
-        inset 0 -1px 1px var(--glass-border);
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(160, 248, 247, 0.65),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(193, 169, 247, 0.48),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(222, 246, 249, 0.92),
+            rgba(181, 216, 232, 0.86) 55%,
+            rgba(195, 248, 246, 0.92)
+        );
 
-    backdrop-filter: blur(22px) saturate(125%);
+    backdrop-filter: blur(24px) saturate(140%);
 
     -webkit-backdrop-filter:
-        blur(22px) saturate(125%);
+        blur(24px) saturate(140%);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 14px rgba(132, 255, 241, 0.22),
+        -3px 5px 14px rgba(168, 113, 255, 0.22),
+        4px 0 18px rgba(0, 226, 220, 0.24),
+        0 15px 35px rgba(3, 33, 49, 0.14);
 
     transition:
-        transform 0.22s ease,
-        box-shadow 0.22s ease;
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+    animation:
+        premium-card-enter 0.55s ease backwards;
 }
 
-.ocean-feed-grid .card::before {
+
+/* Illuminated Top Edge */
+
+.ocean-feed-grid .premium-tweet-card::before {
+
     content: "";
+
     position: absolute;
+
     top: 0;
-    left: 10%;
-    right: 10%;
-    height: 1px;
+    left: 12%;
+    right: 12%;
+
+    height: 2px;
 
     background: linear-gradient(
         90deg,
         transparent,
-        white,
+        #FFFFFF,
         transparent
     );
+
+    opacity: 0.85;
 
     pointer-events: none;
 }
 
+
+/* Premium Bottom Glow */
+
+.ocean-feed-grid .premium-tweet-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 8%;
+    right: 8%;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #B087FF,
+        #B5ECFF,
+        #42FFE9
+    );
+
+    border-radius: 100px;
+
+    box-shadow:
+        0 0 10px rgba(102, 255, 231, 0.65);
+
+    pointer-events: none;
+}
+
+
+/* Premium Hover Effect */
+
 @media (hover: hover) {
-    .ocean-feed-grid .card:hover {
-        transform: translateY(-3px);
+
+    .ocean-feed-grid .premium-tweet-card:hover {
+
+        transform: translateY(-4px);
 
         box-shadow:
-            0 18px 35px rgba(38, 86, 78, 0.18);
+            inset 0 1px 3px white,
+            inset 0 -3px 18px #7FFFF02E,
+            -5px 5px 22px #B087FF44,
+            5px 0 25px #35FFE044,
+            0 20px 42px #09293C33;
+
     }
+
 }
 
-.ocean-feed-grid .card-body {
-    padding: 24px;
+.ocean-feed-grid .premium-tweet-card .card-body {
+    padding: 26px;
+    min-width: 0;
 }
 
-.ocean-feed-grid .card-text {
-    font-size: 16px;
-    line-height: 1.8;
+
+/* ==========================================
+   5. PREMIUM AUTHOR HEADER
+========================================== */
+
+.premium-author {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
     margin-bottom: 18px;
-    white-space: pre-wrap;
+
 }
 
+.premium-avatar-link {
 
-/* Tweet Author */
+    display: block;
+    flex-shrink: 0;
+    text-decoration: none;
 
-.tweet-author-avatar {
-    width: 48px;
-    height: 48px;
+}
+
+.premium-tweet-card .tweet-author-avatar {
+
+    width: 54px;
+    height: 54px;
+
     border-radius: 50%;
     object-fit: cover;
 
-    border: 2px solid white;
+    border: 2px solid rgba(255, 255, 255, 0.9);
 
     box-shadow:
-        0 3px 10px rgba(38, 86, 78, 0.15);
+        0 4px 12px rgba(10, 57, 74, 0.18);
+
+    transition:
+        transform 0.22s ease,
+        opacity 0.22s ease;
+
 }
 
-.default-tweet-avatar {
+.premium-avatar-link:hover .tweet-author-avatar {
+
+    transform: scale(1.05);
+    opacity: 0.9;
+
+}
+
+.premium-tweet-card .default-tweet-avatar {
+
+    display: grid;
+    place-items: center;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    color: #164956;
+
     background: linear-gradient(
         145deg,
-        #F1F8F7,
-        #A7C9C3
+        #F2FCFF,
+        #A3DED9
     );
 
-    color: var(--ocean-dark);
+}
+
+.premium-author-info {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.premium-author-name {
+
+    display: block;
+
+    color: #102938;
+
+    font-size: 17px;
+    font-weight: 750;
+
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+
+}
+
+.premium-author-name:hover {
+
+    color: #087C86;
+
+}
+
+.premium-author-meta {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px;
+    margin-top: 3px;
+
+    color: #476777;
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.premium-edited {
+
+    color: #80651F;
+    font-size: 12px;
+
 }
 
 
-/* Tweet Media */
+/* ==========================================
+   6. TWEET TEXT AND MEDIA
+========================================== */
 
-.tweet-image {
+.ocean-feed-grid .premium-tweet-card .card-text {
+
+    color: #102B3A;
+
+    font-size: 16px;
+    font-weight: 450;
+    line-height: 1.65;
+
+    margin: 0 0 16px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+}
+
+.premium-tweet-card .tweet-image {
+
     display: block;
+
     width: 100%;
-    max-height: 420px;
-    aspect-ratio: auto;
+    height: auto;
+    max-height: 450px;
+
     object-fit: contain;
 
-    background: rgba(141, 180, 175, 0.12);
+    background: rgba(13, 51, 66, 0.08);
 
     border-radius: 18px;
-    border: 1px solid var(--glass-edge);
 
-    margin: 14px 0 20px;
-}
+    border: 1px solid rgba(255, 255, 255, 0.65);
 
+    margin: 12px 0 20px;
 
-/* Mobile Responsiveness */
-
-@media (max-width: 576px) {
-
-    .ocean-feed-header {
-        gap: 14px;
-        margin-bottom: 20px;
-    }
-
-    .feed-heading {
-        letter-spacing: -1px;
-    }
-
-    .feed-subtitle {
-        font-size: 13px;
-    }
-
-    .ocean-feed-grid .card {
-        border-radius: 22px;
-    }
-
-    .ocean-feed-grid .card-body {
-        padding: 17px;
-    }
-
-    .ocean-feed-grid .card-text {
-        font-size: 15px;
-    }
-
-    .tweet-image {
-        max-height: 300px;
-    }
-
-    .ocean-feed-tabs .nav-link {
-        padding: 10px;
-        font-size: 13px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .ocean-feed-grid .card:hover {
-        transform: none;
-    }
+    box-shadow:
+        0 5px 15px rgba(3, 33, 49, 0.10);
 
 }
 
 
-/* ==============================
-   Ocean Mist Comments & Replies
-============================== */
+/* ==========================================
+   7. PREMIUM ENGAGEMENT ROW
+========================================== */
 
-.comment-section {
-    padding: 15px;
-    border-radius: 18px;
+.tweet-engagement {
 
-    background: rgba(244, 252, 250, 0.38);
-    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px 22px;
+
+    padding-top: 13px;
+
+    border-top:
+        1px solid rgba(27, 82, 104, 0.12);
+
+}
+
+.premium-like-group {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.premium-like-group .btn {
+
+    color: #304F63;
+
+    background: transparent;
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    padding: 8px 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: none;
 
     transition:
         background 0.22s ease,
-        border-color 0.22s ease;
+        color 0.22s ease,
+        transform 0.22s ease;
+
 }
 
-.comment-section[open] {
-    background: rgba(244, 252, 250, 0.58);
+.premium-like-group .btn:hover {
+
+    color: #C32370;
+
+    background: rgba(255, 91, 160, 0.12);
+
+    border-color: transparent;
+    box-shadow: none;
+
 }
 
-.comment-section > summary {
-    color: var(--ocean-dark);
+.premium-like-group .like-btn[aria-pressed="true"] {
+
+    color: #C32370;
+
+    background: rgba(255, 105, 180, 0.15);
+
+    border-color: transparent;
+
+}
+
+.premium-like-group .btn:active {
+
+    transform: scale(0.93);
+
+}
+
+.premium-like-group .like-count {
+
+    color: #234657;
     font-size: 14px;
+
+}
+
+.like-pop {
+
+    animation: premium-like-pop 0.32s ease;
+
+}
+
+
+/* ==========================================
+   8. COMMENT SUMMARY
+========================================== */
+
+.tweet-engagement .comment-section {
+
+    flex: 0 1 auto;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 14px;
+
+}
+
+.comment-section > .premium-comment-summary {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #304F63;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 8px 12px;
+
+    border-radius: 12px;
+
     cursor: pointer;
+    list-style: none;
+
+    transition:
+        background 0.22s ease,
+        color 0.22s ease;
+
 }
 
-.comment-section > summary:hover {
-    color: var(--ocean-primary);
+.premium-comment-summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.premium-comment-summary::marker {
+
+    content: "";
+
+}
+
+.premium-comment-summary svg {
+
+    width: 21px;
+    height: 21px;
+
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+}
+
+.comment-section > .premium-comment-summary:hover {
+
+    background: rgba(24, 162, 170, 0.10);
+
+    color: #087C86;
+
+}
+
+.premium-comment-summary .comment-count {
+
+    font-size: 13px;
+    color: inherit;
+
 }
 
 
-/* Individual Comment Cards */
+/* ==========================================
+   9. EXPANDED COMMENT PANEL
+========================================== */
 
-.comment-item {
+.tweet-engagement .comment-section[open] {
+
+    flex: 1 1 100%;
+
+    min-width: 0;
+
+    margin-top: 5px;
+    padding: 14px;
+
+    background: rgba(248, 253, 255, 0.48);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.65);
+
+}
+
+.comment-section[open] > .premium-comment-summary {
+
+    color: #126774;
+    margin-bottom: 12px;
+
+}
+
+.comment-section[open] > .comment-form,
+.comment-section[open] > .comments-container {
+
+    animation:
+        premium-card-enter 0.25s ease both;
+
+}
+
+
+/* ==========================================
+   10. INDIVIDUAL COMMENTS
+========================================== */
+
+.premium-tweet-card .comment-item {
+
     min-width: 0;
     overflow-wrap: anywhere;
 
     padding: 14px;
     margin-bottom: 12px;
 
-    background: rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.58);
 
-    border: 1px solid var(--glass-edge);
-    border-radius: 16px;
+    border:
+        1px solid rgba(255, 255, 255, 0.7);
+
+    border-radius: 14px;
 
     box-shadow:
-        0 3px 12px rgba(38, 86, 78, 0.05);
+        0 3px 12px rgba(3, 33, 49, 0.06);
 
     transition:
         background 0.22s ease,
         border-color 0.22s ease;
+
 }
 
-.comment-item:hover {
-    background: rgba(255, 255, 255, 0.60);
+.premium-tweet-card .comment-item:hover {
+
+    background: rgba(255, 255, 255, 0.80);
+
 }
 
 .comment-text {
-    color: var(--ocean-dark);
+
+    color: #102B3A;
+
     font-size: 14px;
     line-height: 1.7;
+
     overflow-wrap: anywhere;
+
 }
 
 
-/* Nested Reply Threads */
+/* ==========================================
+   11. NESTED REPLY THREADS
+========================================== */
 
 .comment-replies {
+
     margin-left: 8px;
     padding-left: 12px;
 
+    min-width: 0;
+
     border-left:
         2px solid var(--ocean-mist) !important;
+
 }
 
 .comment-replies .comment-item {
+
     background: rgba(241, 248, 247, 0.45);
+
     border-radius: 14px;
+
 }
 
 
-/* Comment Input */
+/* ==========================================
+   12. COMMENT INPUT AND BUTTONS
+========================================== */
 
 .comment-form textarea {
+
     background: rgba(255, 255, 255, 0.65);
+
     border-radius: 14px;
+
     font-size: 14px;
+
     resize: vertical;
     min-height: 65px;
+
 }
 
 .comment-form textarea:focus {
+
     background: rgba(255, 255, 255, 0.90);
+
 }
 
-
-/* Comment Interaction Buttons */
-
 .comment-section .btn-sm {
+
     border-radius: 10px;
+
     font-size: 12px;
     padding: 7px 12px;
+
 }
 
 .comment-section .text-warning {
+
     color: #80651F !important;
+
 }
 
 .comment-section a {
+
     transition: color 0.2s ease;
+
 }
 
 .comment-section a:hover {
+
     color: var(--ocean-primary) !important;
+
 }
 
 
-/* Mobile Comment Layout */
+/* ==========================================
+   13. OWNER EDIT AND DELETE ACTIONS
+========================================== */
+
+.premium-owner-actions {
+
+    margin-top: 15px;
+
+}
+
+.premium-owner-actions .btn {
+
+    padding: 7px 15px;
+
+    font-size: 12px;
+    border-radius: 10px;
+
+}
+
+
+/* ==========================================
+   14. CARD ENTRANCE ANIMATIONS
+========================================== */
+
+.ocean-feed-grid > .col:nth-child(2)
+.premium-tweet-card {
+
+    animation-delay: 0.07s;
+
+}
+
+.ocean-feed-grid > .col:nth-child(3)
+.premium-tweet-card {
+
+    animation-delay: 0.14s;
+
+}
+
+.ocean-feed-grid > .col:nth-child(4)
+.premium-tweet-card {
+
+    animation-delay: 0.21s;
+
+}
+
+@keyframes premium-card-enter {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes premium-like-pop {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.12);
+
+    }
+
+}
+
+
+/* ==========================================
+   15. MOBILE RESPONSIVENESS
+========================================== */
 
 @media (max-width: 576px) {
 
-    .comment-section {
-        padding: 10px;
-        border-radius: 14px;
+    .ocean-feed-header {
+
+        gap: 14px;
+        margin-bottom: 20px;
+
     }
 
-    .comment-item {
+    .feed-heading {
+
+        letter-spacing: -1px;
+
+    }
+
+    .feed-subtitle {
+
+        font-size: 13px;
+
+    }
+
+    .create-post-btn {
+
+        padding: 10px 16px;
+        font-size: 13px;
+
+    }
+
+    .ocean-feed-tabs .nav-link {
+
         padding: 10px;
+        font-size: 13px;
+
+    }
+
+    .ocean-feed-grid {
+
+        gap: 20px;
+
+    }
+
+    .ocean-feed-grid .premium-tweet-card {
+
+        border-radius: 20px;
+
+    }
+
+    .ocean-feed-grid .premium-tweet-card .card-body {
+
+        padding: 17px;
+
+    }
+
+    .premium-author {
+
+        gap: 10px;
+
+    }
+
+    .premium-tweet-card .tweet-author-avatar {
+
+        width: 44px;
+        height: 44px;
+
+    }
+
+    .premium-author-name {
+
+        font-size: 15px;
+
+    }
+
+    .premium-author-meta {
+
+        font-size: 11px;
+
+    }
+
+    .ocean-feed-grid .premium-tweet-card .card-text {
+
+        font-size: 14px;
+
+    }
+
+    .premium-tweet-card .tweet-image {
+
+        max-height: 350px;
+        border-radius: 13px;
+
+    }
+
+    .tweet-engagement {
+
+        gap: 8px;
+
+    }
+
+    .premium-like-group .btn,
+    .comment-section > .premium-comment-summary {
+
+        font-size: 12px;
+        padding: 8px;
+
+    }
+
+    .tweet-engagement .comment-section[open] {
+
+        padding: 10px;
+        border-radius: 14px;
+
+    }
+
+    .premium-tweet-card .comment-item {
+
+        padding: 10px;
+
     }
 
     .comment-replies {
+
         margin-left: 2px;
         padding-left: 6px;
+
     }
 
     .comment-text {
+
         font-size: 13px;
+
+    }
+
+}
+
+
+/* ==========================================
+   16. BROWSER FALLBACKS
+========================================== */
+
+@supports not (backdrop-filter: blur(10px)) {
+
+    .ocean-feed-grid .premium-tweet-card {
+
+        background: #D9EEF2;
+
+    }
+
+}
+
+
+/* ==========================================
+   17. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ocean-feed-grid .premium-tweet-card,
+    .premium-tweet-card * {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+    .ocean-feed-grid .premium-tweet-card:hover,
+    .premium-avatar-link:hover .tweet-author-avatar {
+
+        transform: none;
+
     }
 
 }
@@ -438,22 +1007,30 @@ TWEET
 </style>
 
 
-<!-- Ocean Mist Feed Header -->
+<!-- ======================================
+     FEED HEADER
+======================================= -->
 
 <div class="ocean-feed-header">
 
     <div>
 
         <div class="feed-eyebrow">
+
             FIND YOUR FLOW
+
         </div>
 
         <h1 class="feed-heading">
+
             A moment to connect.
+
         </h1>
 
         <p class="feed-subtitle">
+
             Share something. Discover something.
+
         </p>
 
     </div>
@@ -467,9 +1044,13 @@ TWEET
 
 </div>
 
-<!-- Personalized Feed Tabs -->
+
+<!-- ======================================
+     PERSONALIZED FEED TABS
+======================================= -->
 
 <div class="nav nav-pills nav-fill gap-2 ocean-feed-tabs glass-panel">
+
     <a href="{% url 'tweet_list' %}?feed=all{% if query %}&amp;q={{ query|urlencode }}{% endif %}"
        class="nav-link {% if feed == 'all' %}active{% endif %}">
 
@@ -491,32 +1072,48 @@ TWEET
 </div>
 
 
-
-<!-- Search Results Information -->
+<!-- ======================================
+     SEARCH RESULTS
+======================================= -->
 
 {% if query %}
+
     <div class="alert alert-info d-flex flex-column
                 flex-sm-row justify-content-between
                 align-items-sm-center gap-3">
 
         <div class="text-break">
-            <h5>Search Results for "{{ query }}"</h5>
+
+            <h5>
+
+                Search Results for "{{ query }}"
+
+            </h5>
 
             <p class="mb-0">
+
                 {{ total_tweets }}
                 matching tweet{{ total_tweets|pluralize }} found.
+
             </p>
+
         </div>
 
         <a href="{% url 'tweet_list' %}?feed={{ feed }}"
            class="btn btn-outline-secondary flex-shrink-0">
+
             Clear Search
+
         </a>
 
     </div>
+
 {% endif %}
 
-<!-- Responsive Tweet Grid -->
+
+<!-- ======================================
+     PREMIUM TWEET GRID
+======================================= -->
 
 <div class="ocean-feed-grid">
 
@@ -524,242 +1121,334 @@ TWEET
 
         <div class="col">
 
-            <div class="card w-100">
-
+            <div class="card w-100 premium-tweet-card">
 
                 <div class="card-body">
 
-                    
-            <div class="d-flex align-items-center gap-2 mb-3">
 
-                <a href="{% url 'user_profile' tweet.user.username %}"
-                class="text-decoration-none flex-shrink-0">
+                    <!-- AUTHOR HEADER -->
 
-                    {% if tweet.user.profile.profile_picture %}
+                    <div class="premium-author">
 
-                        <img src="{{ tweet.user.profile.profile_picture.url }}"
-                            alt="{{ tweet.user.username }}'s profile picture"
-                            class="tweet-author-avatar">
+                        <a href="{% url 'user_profile' tweet.user.username %}"
+                           class="premium-avatar-link">
 
-                    {% else %}
+                            {% if tweet.user.profile.profile_picture %}
 
-                        <div class="tweet-author-avatar default-tweet-avatar">
-                            {{ tweet.user.username|first|upper }}
+                                <img
+                                    src="{{ tweet.user.profile.profile_picture.url }}"
+                                    alt="{{ tweet.user.username }}'s profile picture"
+                                    class="tweet-author-avatar"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="tweet-author-avatar default-tweet-avatar">
+
+                                    {{ tweet.user.username|first|upper }}
+
+                                </div>
+
+                            {% endif %}
+
+                        </a>
+
+                        <div class="premium-author-info">
+
+                            <a href="{% url 'user_profile' tweet.user.username %}"
+                               class="premium-author-name">
+
+                                {{ tweet.user.profile.display_name|default:tweet.user.username }}
+
+                            </a>
+
+                            <div class="premium-author-meta">
+
+                                <span>
+
+                                    @{{ tweet.user.username }}
+
+                                </span>
+
+                                <span aria-hidden="true">·</span>
+
+                                <time
+                                    datetime="{{ tweet.created_at|date:'c' }}"
+                                    title="{{ tweet.created_at|date:'F j, Y, g:i A' }}">
+
+                                    {% with elapsed=tweet.created_at|timesince %}
+
+                                        {% if elapsed == "0 minutes" %}
+
+                                            Just now
+
+                                        {% else %}
+
+                                            {{ elapsed }} ago
+
+                                        {% endif %}
+
+                                    {% endwith %}
+
+                                </time>
+
+                                {% if tweet.edited_at %}
+
+                                    <span class="premium-edited"
+                                          title="Edited on {{ tweet.edited_at|date:'F j, Y, g:i A' }}">
+
+                                        · Edited
+
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
                         </div>
+
+                    </div>
+
+
+                    <!-- TWEET TEXT -->
+
+                    <p class="card-text text-break">{{ tweet.text }}</p>
+
+
+                    <!-- TWEET IMAGE -->
+
+                    {% if tweet.photo %}
+
+                        <img
+                            src="{{ tweet.photo.url }}"
+                            class="tweet-image"
+                            alt="Image shared by {{ tweet.user.username }}"
+                            loading="lazy"
+                            decoding="async"
+                        >
 
                     {% endif %}
 
-                </a>
 
-                <div class="overflow-hidden">
+                    <!-- ENGAGEMENT ROW -->
 
-                    <a href="{% url 'user_profile' tweet.user.username %}"
-                    class="fw-bold text-body text-decoration-none text-break">
+                    <div class="tweet-engagement">
 
-                        {{ tweet.user.profile.display_name|default:tweet.user.username }}
 
-                    </a>
+                        <!-- LIKE AND UNLIKE -->
 
-                    <small class="text-muted d-block text-break">
-                        @{{ tweet.user.username }}
-                    </small>
+                        <div class="premium-like-group">
 
-                </div>
+                            {% if user.is_authenticated %}
 
-            </div>
+                                <form method="POST"
+                                      action="{% url 'tweet_like' tweet.id %}"
+                                      class="like-form m-0">
 
-            
-<!-- Tweet Timestamp -->
+                                    {% csrf_token %}
 
-<div class="text-muted small mb-2">
+                                    {% if user in tweet.likes.all %}
 
-    <time datetime="{{ tweet.created_at|date:'c' }}"
-          title="{{ tweet.created_at|date:'F j, Y, g:i A' }}">
+                                        <button type="submit"
+                                                class="btn btn-danger like-btn"
+                                                aria-pressed="true">
 
-        {% with elapsed=tweet.created_at|timesince %}
+                                            ♥ Liked
 
-            {% if elapsed == "0 minutes" %}
+                                        </button>
 
-                Just now
+                                    {% else %}
 
-            {% else %}
+                                        <button type="submit"
+                                                class="btn btn-outline-danger like-btn"
+                                                aria-pressed="false">
 
-                {{ elapsed }} ago
+                                            ♡ Like
 
-            {% endif %}
+                                        </button>
 
-        {% endwith %}
+                                    {% endif %}
 
-    </time>
+                                </form>
 
+                            {% else %}
 
-{% if tweet.edited_at %}
+                                <a href="{% url 'login' %}"
+                                   class="btn btn-outline-danger">
 
-    <span class="text-warning"
-          title="Edited on {{ tweet.edited_at|date:'F j, Y, g:i A' }}">
+                                    ♡ Like
 
-        · Edited
+                                </a>
 
-    </span>
+                            {% endif %}
 
-{% endif %}
+                            <span class="like-count fw-semibold"
+                                  aria-live="polite">
 
-</div>
+                                {{ tweet.likes.count }}
 
-            
-            <p class="card-text text-break">
-                        {{ tweet.text }}
-                    </p>
+                            </span>
 
+                        </div>
 
-            {% if tweet.photo %}
-                <img src="{{ tweet.photo.url }}"
-                    class="tweet-image"
-                     alt="Tweet image"
-                    loading="lazy">
 
-            {% endif %}
+                        <!-- COMMENTS AND REPLIES -->
 
-<!-- Like and Unlike Section -->
 
-<div class="d-flex align-items-center gap-2 mb-3">
+                    <details class="comment-section"
+                            id="comment-section-{{ tweet.id }}">
 
-    {% if user.is_authenticated %}
+                        <!-- COMMENTS HEADER -->
 
-        <form method="POST"
-              action="{% url 'tweet_like' tweet.id %}"
-              class="like-form m-0">
+                        <summary class="premium-comment-summary">
 
-            {% csrf_token %}
+                            <svg viewBox="0 0 24 24"
+                                aria-hidden="true">
 
-            {% if user in tweet.likes.all %}
+                                <path d="M21 11a9 9 0 0 1-9 9
+                                        9 9 0 0 1-4-.9L3 21
+                                        l1.9-5A9 9 0 1 1 21 11Z"/>
 
-                <button type="submit"
-                        class="btn btn-danger like-btn"
-                        aria-pressed="true">
-                    ♥ Liked
-                </button>
+                            </svg>
 
-            {% else %}
+                            <span>Comments</span>
 
-                <button type="submit"
-                        class="btn btn-outline-danger like-btn"
-                        aria-pressed="false">
-                    ♡ Like
-                </button>
+                            <span class="comment-count">
+                                {{ tweet.comments.count }}
+                            </span>
 
-            {% endif %}
+                        </summary>
 
-        </form>
 
-    {% else %}
+                        <!-- CONVERSATION THREAD -->
 
-        <a href="{% url 'login' %}"
-           class="btn btn-outline-danger">
-            ♡ Like
-        </a>
+                        <div class="comments-container">
 
-    {% endif %}
+                            {% for comment in tweet.comments.all %}
 
-    <span class="like-count fw-semibold">
-        {{ tweet.likes.count }}
-    </span>
+                                {% if not comment.parent_id %}
 
-</div>
+                                    {% include "comment_item.html" with comment=comment %}
 
-<!-- End of Like Section -->
+                                {% endif %}
 
+                            {% empty %}
 
-<!-- Comment and Reply Section -->
+                                <p class="text-muted small thread-empty">
 
-<details class="comment-section mt-3 mb-3"
-         id="comment-section-{{ tweet.id }}">
+                                    No comments yet. Be the first to comment!
 
-    <summary class="fw-semibold mb-2">
+                                </p>
 
-        💬 Comments
-        (<span class="comment-count">{{ tweet.comments.count }}</span>)
+                            {% endfor %}
 
-    </summary>
+                        </div>
 
-    {% if user.is_authenticated %}
 
-        <!-- Create Comment Form -->
+                        <!-- BOTTOM COMMENT COMPOSER -->
 
-        <form method="POST"
-              action="{% url 'comment_create' tweet.id %}"
-              class="comment-form mb-3"
-              data-action="create">
+                        {% if user.is_authenticated %}
 
-            {% csrf_token %}
+                            <form method="POST"
+                                action="{% url 'comment_create' tweet.id %}"
+                                class="comment-form thread-bottom-composer"
+                                data-action="create">
 
-            <textarea name="text"
-                      class="form-control mb-2"
-                      rows="2"
-                      maxlength="500"
-                      placeholder="Write a comment..."
-                      aria-label="Write a comment"
-                      required></textarea>
+                                {% csrf_token %}
 
-            <button type="submit"
-                    class="btn btn-primary btn-sm w-100">
-                Post Comment
-            </button>
 
-        </form>
+                                <!-- CURRENT USER AVATAR -->
 
-    {% else %}
+                                <a href="{% url 'user_profile' user.username %}"
+                                class="neon-comment-avatar"
+                                aria-label="My Profile">
 
-        <p class="small text-muted">
+                                    {% if user.profile.profile_picture %}
 
-            <a href="{% url 'login' %}">
-                Login
-            </a>
+                                        <img
+                                            src="{{ user.profile.profile_picture.url }}"
+                                            alt="{{ user.username }}"
+                                        >
 
-            to post a comment.
+                                    {% else %}
 
-        </p>
+                                        {{ user.username|first|upper }}
 
-    {% endif %}
+                                    {% endif %}
 
-    <!-- Display Comments -->
+                                </a>
 
-    <div class="comments-container">
 
-        {% for comment in tweet.comments.all %}
+                                <!-- COMPACT INPUT BAR -->
 
-            {% if not comment.parent_id %}
+                                <div class="thread-composer-input">
 
-                {% include "comment_item.html" with comment=comment %}
+                                    <textarea
+                                        name="text"
+                                        class="form-control"
+                                        rows="1"
+                                        maxlength="500"
+                                        placeholder="Write a comment..."
+                                        aria-label="Write a comment"
+                                        required></textarea>
 
-            {% endif %}
+                                    <button type="submit"
+                                            class="btn btn-primary thread-send-button"
+                                            title="Post Comment"
+                                            aria-label="Post Comment">
 
-        {% empty %}
+                                        <svg viewBox="0 0 24 24"
+                                            aria-hidden="true">
 
-            <p class="text-muted small">
-                No comments yet. Be the first to comment!
-            </p>
+                                            <path d="m22 2-7 20-4-9-9-4Z"/>
+                                            <path d="M22 2 11 13"/>
 
-        {% endfor %}
+                                        </svg>
 
-    </div>
+                                    </button>
 
-</details>
+                                </div>
 
-<!-- End of Comment Section -->
+                            </form>
+
+                        {% else %}
+
+                            <p class="small text-muted thread-login">
+
+                                <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">
+                                    Login
+                                </a>
+
+                                to join the conversation.
+
+                            </p>
+
+                        {% endif %}
+
+                    </details>
+
+                    </div>
+
+
+                    <!-- OWNER EDIT AND DELETE -->
 
                     {% if tweet.user == user %}
 
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="d-flex flex-wrap gap-2 premium-owner-actions">
 
                             <a href="{% url 'tweet_edit' tweet.id %}"
                                class="btn btn-primary">
+
                                 Edit
+
                             </a>
 
                             <a href="{% url 'tweet_delete' tweet.id %}"
                                class="btn btn-danger">
+
                                 Delete
+
                             </a>
 
                         </div>
@@ -772,38 +1461,62 @@ TWEET
 
         </div>
 
+
     {% empty %}
+
+
+        <!-- EMPTY FEED STATES -->
 
         <div class="col-12 w-100 text-center mt-5">
 
             {% if query %}
 
-                <h3>No matching tweets found</h3>
+                <h3>
+
+                    No matching tweets found
+
+                </h3>
 
                 <p class="text-muted">
+
                     Try searching with a different username or keyword.
+
                 </p>
 
                 <a href="{% url 'tweet_list' %}?feed={{ feed }}"
-                class="btn btn-primary">
-                Clear Search
+                   class="btn btn-primary">
+
+                    Clear Search
+
                 </a>
 
             {% elif feed == 'following' %}
 
-    <h3>No tweets from followed accounts yet</h3>
+                <h3>
 
-    <p class="text-muted">
-        Follow other users to see their tweets here.
-    </p>
+                    No tweets from followed accounts yet
 
-{% else %}
+                </h3>
 
-    <h3>No tweets available yet</h3>
+                <p class="text-muted">
 
-    <p class="text-muted">
-        Be the first to create a tweet.
-    </p>
+                    Follow other users to see their tweets here.
+
+                </p>
+
+            {% else %}
+
+                <h3>
+
+                    No tweets available yet
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Be the first to create a tweet.
+
+                </p>
 
             {% endif %}
 
@@ -814,89 +1527,137 @@ TWEET
 </div>
 
 
-<!-- Pagination Navigation -->
+<!-- ======================================
+     PAGINATION NAVIGATION
+======================================= -->
 
 {% if page_obj.has_other_pages %}
 
-<nav aria-label="Tweet pagination" class="mt-4 mb-5">
+    <nav aria-label="Tweet pagination"
+         class="mt-4 mb-5">
 
-    <ul class="pagination justify-content-center flex-wrap gap-1">
-
-        {% if page_obj.has_previous %}
-
-            <li class="page-item">
-                <a class="page-link"
-                   href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">
-                    Previous
-                </a>
-            </li>
-
-        {% else %}
-
-            <li class="page-item disabled">
-                <span class="page-link">Previous</span>
-            </li>
-
-        {% endif %}
+        <ul class="pagination justify-content-center flex-wrap gap-1">
 
 
-        {% for num in page_obj.paginator.page_range %}
+            <!-- PREVIOUS PAGE -->
 
-            {% if num == page_obj.number %}
-
-                <li class="page-item active" aria-current="page">
-                    <span class="page-link">{{ num }}</span>
-                </li>
-
-            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            {% if page_obj.has_previous %}
 
                 <li class="page-item">
+
                     <a class="page-link"
-                       href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ num }}">
-                        {{ num }}
+                       href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">
+
+                        Previous
+
                     </a>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+
+                        Previous
+
+                    </span>
+
                 </li>
 
             {% endif %}
 
-        {% endfor %}
+
+            <!-- PAGE NUMBERS -->
+
+            {% for num in page_obj.paginator.page_range %}
+
+                {% if num == page_obj.number %}
+
+                    <li class="page-item active"
+                        aria-current="page">
+
+                        <span class="page-link">
+
+                            {{ num }}
+
+                        </span>
+
+                    </li>
+
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ num }}">
+
+                            {{ num }}
+
+                        </a>
+
+                    </li>
+
+                {% endif %}
+
+            {% endfor %}
 
 
-        {% if page_obj.has_next %}
+            <!-- NEXT PAGE -->
 
-            <li class="page-item">
-                <a class="page-link"
-                   href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">
-                    Next
-                </a>
-            </li>
+            {% if page_obj.has_next %}
 
-        {% else %}
+                <li class="page-item">
 
-            <li class="page-item disabled">
-                <span class="page-link">Next</span>
-            </li>
+                    <a class="page-link"
+                       href="?feed={{ feed }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">
 
-        {% endif %}
+                        Next
 
-    </ul>
+                    </a>
 
-    <p class="text-center text-muted small">
-        Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
-        of {{ total_tweets }} tweets
-        | Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-    </p>
+                </li>
 
-</nav>
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+
+                        Next
+
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+        <p class="text-center text-muted small">
+
+            Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+
+            of {{ total_tweets }} tweets
+
+            | Page {{ page_obj.number }}
+
+            of {{ page_obj.paginator.num_pages }}
+
+        </p>
+
+    </nav>
 
 {% endif %}
 
-<!-- End of Pagination Navigation -->
 
-
-<!-- AJAX Like and Unlike Functionality -->
+<!-- ======================================
+     AJAX LIKE AND UNLIKE FUNCTIONALITY
+======================================= -->
 
 <script>
+
     document.querySelectorAll(".like-form").forEach(form => {
 
         form.addEventListener("submit", async function(event) {
@@ -905,30 +1666,42 @@ TWEET
 
             const button = form.querySelector(".like-btn");
 
-            const count = form.parentElement.querySelector(".like-count");
+            const count = form.parentElement.querySelector(
+                ".like-count"
+            );
 
-            if (button.disabled) return;
+            if (!button || !count || button.disabled) return;
 
             button.disabled = true;
 
             try {
 
                 const response = await fetch(form.action, {
+
                     method: "POST",
+
                     body: new FormData(form),
+
                     credentials: "same-origin",
+
                     headers: {
                         "Accept": "application/json"
                     }
+
                 });
 
                 if (response.redirected) {
+
                     window.location.href = response.url;
+
                     return;
+
                 }
 
                 if (!response.ok) {
+
                     throw new Error("Request failed");
+
                 }
 
                 const data = await response.json();
@@ -936,11 +1709,13 @@ TWEET
                 count.textContent = data.likes_count;
 
                 button.classList.toggle(
-                    "btn-danger", data.liked
+                    "btn-danger",
+                    data.liked
                 );
 
                 button.classList.toggle(
-                    "btn-outline-danger", !data.liked
+                    "btn-outline-danger",
+                    !data.liked
                 );
 
                 button.textContent = data.liked
@@ -948,14 +1723,28 @@ TWEET
                     : "♡ Like";
 
                 button.setAttribute(
-                    "aria-pressed", String(data.liked)
+                    "aria-pressed",
+                    String(data.liked)
                 );
+
+                // Premium reaction animation
+
+                button.classList.remove("like-pop");
+
+                void button.offsetWidth;
+
+                button.classList.add("like-pop");
 
             } catch (error) {
 
-                console.error("Like request failed:", error);
+                console.error(
+                    "Like request failed:",
+                    error
+                );
 
-                alert("Unable to update like. Please refresh the page and try again.");
+                alert(
+                    "Unable to update like. Please refresh the page and try again."
+                );
 
             } finally {
 
@@ -966,10 +1755,13 @@ TWEET
         });
 
     });
+
 </script>
 
 
-<!-- AJAX Comment and Reply Functionality -->
+<!-- ======================================
+     AJAX COMMENTS AND REPLIES
+======================================= -->
 
 <script>
 
@@ -979,13 +1771,15 @@ TWEET
 
         if (!form.matches(".comment-form")) return;
 
-        event.preventDefault();
-
         const section = form.closest(".comment-section");
 
         const button = form.querySelector(
             'button[type="submit"]'
         );
+
+        if (!section || !button) return;
+
+        event.preventDefault();
 
         if (section.dataset.busy === "true") return;
 
@@ -1013,7 +1807,8 @@ TWEET
 
             });
 
-            // Handle expired login session
+
+            // Handle expired authentication session
 
             if (response.redirected) {
 
@@ -1023,13 +1818,22 @@ TWEET
 
             }
 
+
+            // Handle validation errors
+
             if (response.status === 400) {
 
                 const data = await response.json();
 
                 const errors = Object.values(
                     data.errors || {}
-                ).flat().map(error => error.message);
+                ).flat().map(error => {
+
+                    return typeof error === "string"
+                        ? error
+                        : error.message;
+
+                }).filter(Boolean);
 
                 alert(
                     errors.join("\n") || "Invalid comment."
@@ -1040,29 +1844,53 @@ TWEET
             }
 
             if (!response.ok) {
-                throw new Error("Comment request failed.");
+
+                throw new Error(
+                    "Comment request failed."
+                );
+
             }
 
             const data = await response.json();
 
             if (!data.success) {
-                throw new Error("Operation unsuccessful.");
+
+                throw new Error(
+                    "Operation unsuccessful."
+                );
+
             }
 
             saved = true;
+
 
             // Retrieve updated server-rendered comments
 
             const pageResponse = await fetch(
                 window.location.href,
                 {
+
                     credentials: "same-origin",
+
                     cache: "no-store"
+
                 }
             );
 
+            if (pageResponse.redirected) {
+
+                window.location.href = pageResponse.url;
+
+                return;
+
+            }
+
             if (!pageResponse.ok) {
-                throw new Error("Unable to load comments.");
+
+                throw new Error(
+                    "Unable to load comments."
+                );
+
             }
 
             const html = await pageResponse.text();
@@ -1070,7 +1898,8 @@ TWEET
             const parser = new DOMParser();
 
             const updatedPage = parser.parseFromString(
-                html, "text/html"
+                html,
+                "text/html"
             );
 
             const updatedSection = updatedPage.getElementById(
@@ -1078,25 +1907,47 @@ TWEET
             );
 
             if (!updatedSection) {
-                throw new Error("Comment section not found.");
+
+                throw new Error(
+                    "Comment section not found."
+                );
+
             }
 
-            // Keep comments expanded
+
+            // Keep the comment panel expanded
 
             updatedSection.open = true;
 
-            // Replace only the relevant comment section
+
+            // Replace only the updated comment section
 
             section.replaceWith(updatedSection);
 
+
+            // Refresh timestamps if the global function exists
+
+            if (typeof updateTimestamps === "function") {
+
+                updateTimestamps();
+
+            }
+
         } catch (error) {
 
-            console.error("Comment operation failed:", error);
+            console.error(
+                "Comment operation failed:",
+                error
+            );
 
             alert(
+
                 saved
+
                     ? "Changes saved. Refresh to see updated comments."
+
                     : "Unable to confirm the operation. Refresh before retrying."
+
             );
 
         } finally {
@@ -1112,6 +1963,3 @@ TWEET
 </script>
 
 {% endblock %}
-
-
-

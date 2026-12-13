@@ -1,22 +1,47 @@
-<div class="comment-item border rounded p-2 mb-2"
+<div class="comment-item premium-comment-item neon-thread-card"
      id="comment-{{ comment.id }}">
 
-    <!-- Comment Author -->
+    <!-- COMMENT AUTHOR -->
 
-    <div class="d-flex flex-wrap justify-content-between gap-1">
+    <div class="neon-comment-header">
 
-        
+        <a href="{% url 'user_profile' comment.user.username %}"
+           class="neon-comment-avatar"
+           aria-label="{{ comment.user.username }}">
+
+            {% if comment.user.profile.profile_picture %}
+
+                <img
+                    src="{{ comment.user.profile.profile_picture.url }}"
+                    alt="{{ comment.user.username }}"
+                    loading="lazy"
+                >
+
+            {% else %}
+
+                {{ comment.user.username|first|upper }}
+
+            {% endif %}
+
+        </a>
+
+        <div class="neon-comment-identity">
+
             <a href="{% url 'user_profile' comment.user.username %}"
-            class="fw-bold text-body text-decoration-none text-break">
+               class="neon-comment-name">
 
-                @{{ comment.user.username }}
+                {{ comment.user.profile.display_name|default:comment.user.username }}
 
             </a>
 
-        
-            <small class="text-muted">
+            <div class="neon-comment-meta">
 
-                <time datetime="{{ comment.created_at|date:'c' }}"
+                <span>@{{ comment.user.username }}</span>
+
+                <span>·</span>
+
+                <time
+                    datetime="{{ comment.created_at|date:'c' }}"
                     title="{{ comment.created_at|date:'F j, Y, g:i A' }}">
 
                     {% with elapsed=comment.created_at|timesince %}
@@ -31,101 +56,155 @@
 
                 </time>
 
-
                 {% if comment.edited_at %}
 
-                    <span class="text-warning"
-                        title="Edited on {{ comment.edited_at|date:'F j, Y, g:i A' }}">
-
-                        · Edited
-
-                    </span>
+                    <span class="text-warning">· Edited</span>
 
                 {% endif %}
 
+            </div>
 
-            </small>
+        </div>
 
     </div>
 
-    <!-- Comment Content -->
 
-    <p class="comment-text text-break mt-2 mb-2">
-        {{ comment.text }}
-    </p>
+    <!-- COMMENT CONTENT -->
+
+    <p class="comment-text neon-comment-text">{{ comment.text }}</p>
+
 
     {% if user.is_authenticated %}
 
-        <!-- Reply Form -->
+        <div class="neon-comment-actions">
 
-        <details class="mb-2">
+            <!-- REPLY -->
 
-            <summary class="text-primary small">
-                Reply
-            </summary>
+            <details class="premium-comment-control neon-reply-control">
 
-            <form method="POST"
-                  action="{% url 'comment_reply' comment.tweet_id comment.id %}"
-                  class="comment-form mt-2"
-                  data-action="reply">
+                <summary class="comment-reply-trigger neon-action">
 
-                {% csrf_token %}
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
 
-                <textarea name="text"
-                          class="form-control mb-2"
-                          rows="2"
-                          maxlength="500"
-                          placeholder="Write a reply..."
-                          aria-label="Write a reply"
-                          required></textarea>
+                        <path d="M21 11a8 8 0 0 1-8 8H4l2-5a8 8 0 1 1 15-3Z"/>
 
-                <button type="submit"
-                        class="btn btn-primary btn-sm">
-                    Post Reply
-                </button>
+                    </svg>
 
-            </form>
+                    Reply
 
-        </details>
+                </summary>
 
-        <!-- Owner Permissions -->
+                <form method="POST"
+                      action="{% url 'comment_reply' comment.tweet_id comment.id %}"
+                      class="comment-form neon-reply-composer"
+                      data-action="reply">
 
-        {% if comment.user == user %}
+                    {% csrf_token %}
 
-            <div class="d-flex flex-wrap gap-2 mb-2">
+                    <textarea
+                        name="text"
+                        class="form-control neon-reply-input"
+                        rows="2"
+                        maxlength="500"
+                        placeholder="Write a reply..."
+                        aria-label="Write a reply"
+                        required></textarea>
 
-                <!-- Edit Comment -->
+                    <div class="neon-composer-actions">
 
-                <details>
+                        <button type="button"
+                                class="neon-cancel-btn"
+                                onclick="this.closest('details').open = false">
 
-                    <summary class="text-warning small">
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary neon-send-btn">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="m22 2-7 20-4-9-9-4Z"/>
+                                <path d="M22 2 11 13"/>
+
+                            </svg>
+
+                            Post Reply
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </details>
+
+
+            <!-- OWNER ACTIONS -->
+
+            {% if comment.user == user %}
+
+                <!-- EDIT COMMENT -->
+
+                <details class="premium-comment-control neon-edit-control">
+
+                    <summary class="comment-edit-trigger neon-action">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="m16 3 5 5L8 21H3v-5Z"/>
+                            <path d="m13 6 5 5"/>
+
+                        </svg>
+
                         Edit
+
                     </summary>
 
                     <form method="POST"
                           action="{% url 'comment_edit' comment.id %}"
-                          class="comment-form mt-2"
+                          class="comment-form neon-reply-composer"
                           data-action="edit">
 
                         {% csrf_token %}
 
-                        <textarea name="text"
-                                  class="form-control mb-2"
-                                  rows="2"
-                                  maxlength="500"
-                                  aria-label="Edit comment"
-                                  required>{{ comment.text }}</textarea>
+                        <textarea
+                            name="text"
+                            class="form-control neon-reply-input"
+                            rows="2"
+                            maxlength="500"
+                            aria-label="Edit comment"
+                            required>{{ comment.text }}</textarea>
 
-                        <button type="submit"
-                                class="btn btn-warning btn-sm">
-                            Save Changes
-                        </button>
+                        <div class="neon-composer-actions">
+
+                            <button type="button"
+                                    class="neon-cancel-btn"
+                                    onclick="this.closest('details').open = false">
+
+                                Cancel
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-primary neon-send-btn">
+
+                                Save Changes
+
+                            </button>
+
+                        </div>
 
                     </form>
 
                 </details>
 
-                <!-- Delete Comment -->
+
+                <!-- DELETE COMMENT -->
 
                 <form method="POST"
                       action="{% url 'comment_delete' comment.id %}"
@@ -134,25 +213,39 @@
 
                     {% csrf_token %}
 
-                    <button type="submit"
-                            class="btn btn-outline-danger btn-sm"
-                            onclick="return confirm('Delete this comment and all its replies?')">
+                    <button
+                        type="submit"
+                        class="btn neon-action neon-delete-action"
+                        onclick="return confirm('Delete this comment and all its replies?')">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="M3 6h18"/>
+                            <path d="M19 6v14H5V6"/>
+                            <path d="M9 6V3h6v3"/>
+                            <path d="M10 11v5M14 11v5"/>
+
+                        </svg>
+
                         Delete
+
                     </button>
 
                 </form>
 
-            </div>
+            {% endif %}
 
-        {% endif %}
+        </div>
 
     {% endif %}
 
-    <!-- Nested Replies -->
+
+    <!-- CONNECTED NESTED REPLIES -->
 
     {% if comment.thread_replies %}
 
-        <div class="comment-replies border-start mt-3">
+        <div class="comment-replies neon-thread-replies">
 
             {% for reply in comment.thread_replies %}
 

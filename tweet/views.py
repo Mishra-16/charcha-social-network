@@ -106,6 +106,34 @@ def tweet_list(request):
         'total_tweets': paginator.count
     }
 
+        # Recent community activity
+    recent_posts = (
+        Tweet.objects.select_related('user')
+        .order_by('-created_at', '-id')[:3]
+    )
+
+    # Discover real Charcha users
+    suggested_users = User.objects.filter(
+        is_active=True,
+        is_staff=False
+    ).select_related('profile')
+
+    if request.user.is_authenticated:
+        followed_ids = Follow.objects.filter(
+            follower=request.user
+        ).values_list('following_id', flat=True)
+
+        suggested_users = suggested_users.exclude(
+            pk=request.user.pk
+        ).exclude(
+            pk__in=followed_ids
+        )
+
+    context['recent_posts'] = recent_posts
+    context['suggested_users'] = (
+        suggested_users.order_by('-date_joined', '-pk')[:3]
+    )
+
     return render(request, 'tweet_list.html', context)
 
 

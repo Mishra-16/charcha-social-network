@@ -11,9 +11,17 @@ from django.utils import timezone
 
 class BasicTweetTests(TestCase):
 
-    def test_homepage_redirect(self):
+
+    def test_homepage_landing(self):
         response = self.client.get('/')
-        self.assertRedirects(response, reverse('tweet_list'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'index.html')
+        self.assertContains(response, 'Explore Tweets')
+        self.assertContains(
+            response,
+            f'href="{reverse("tweet_list")}"'
+        )
 
     def test_tweet_list_page(self):
         response = self.client.get(reverse('tweet_list'))
@@ -322,7 +330,18 @@ class TweetSearchTests(TestCase):
         self.assertEqual(len(response.context['tweets']), 2)
 
         self.assertContains(response, 'Python programming')
-        self.assertNotContains(response, 'Learning React development')
+        html = response.content.decode(response.charset)
+
+        self.assertIn('<main class="ocean-content">', html)
+
+        main_content = html.split(
+            '<main class="ocean-content">', 1
+        )[1].split('</main>', 1)[0]
+
+        self.assertNotIn(
+            'Learning React development',
+            main_content
+        )
 
     def test_search_by_content(self):
         response = self.client.get(
@@ -854,7 +873,7 @@ class CommentTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Original test comment')
 
-    
+
 # Automated User Profile Tests
 
 class ProfileTests(TestCase):
@@ -1699,7 +1718,10 @@ class TimestampTests(TestCase):
         response = self.client.get(profile_url)
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, '<time datetime=')
+        self.assertRegex(
+            response.content.decode(response.charset),
+            r'<time\s+datetime="[^"]+"'
+        )
         self.assertNotContains(response, '· Edited')
 
         self.tweet.edited_at = timezone.now()

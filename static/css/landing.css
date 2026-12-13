@@ -1,0 +1,1380 @@
+
+/* =========================================
+   CHARCHA V2 — CINEMATIC AURORA LANDING
+========================================= */
+
+:root {
+    --bg: #041C26;
+    --teal: #2CF5DF;
+    --cyan: #24CDE5;
+    --text: #F4FAFC;
+    --muted: #B4CCD2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.landing-body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 5px;
+}
+
+/* =========================================
+   CINEMATIC BACKGROUND
+========================================= */
+
+.scene {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 45%,
+            #0C4D58 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #031722,
+            #062933 65%,
+            #063A44
+        );
+}
+
+.scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(2, 18, 27, .93),
+        rgba(2, 18, 27, .55) 43%,
+        transparent 80%
+    );
+}
+
+.aurora {
+    position: absolute;
+    width: 85%;
+    height: 38%;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: .4;
+}
+
+.aurora-one {
+    top: 8%;
+    right: -18%;
+
+    background: linear-gradient(
+        100deg,
+        transparent,
+        #047A80,
+        #1DE9B6,
+        #1B8DC5,
+        transparent
+    );
+
+    animation: aurora-flow 16s ease-in-out infinite alternate;
+}
+
+.aurora-two {
+    right: -5%;
+    bottom: 15%;
+    background: #14C9BF;
+    opacity: .18;
+
+    animation: aurora-flow 22s ease-in-out infinite alternate-reverse;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(circle, #7EEFEF 1px, transparent 1.5px),
+        radial-gradient(circle, #FFFFFF 1px, transparent 1.5px);
+
+    background-size: 137px 153px, 211px 183px;
+    background-position: 60px 25px, 145px 80px;
+
+    opacity: .2;
+    animation: twinkle 6s ease-in-out infinite;
+}
+
+.mountain-art {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 66%;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.landing-header {
+    width: 100%;
+    padding: 22px 0;
+}
+
+.landing-nav {
+    width: min(92%, 1380px);
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.landing-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1.4px;
+}
+
+.landing-brand svg {
+    width: 37px;
+    height: 37px;
+    color: var(--teal);
+}
+
+.landing-nav-links,
+.landing-auth {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.landing-nav-links a {
+    position: relative;
+    padding: 12px 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .25s ease;
+}
+
+.landing-nav-links a:hover,
+.landing-nav-links .nav-active {
+    color: var(--teal);
+}
+
+.nav-active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+
+    background: var(--teal);
+    border-radius: 10px;
+    box-shadow: 0 0 12px var(--teal);
+}
+
+.landing-auth {
+    gap: 12px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 42px;
+    padding: 11px 25px;
+
+    border-radius: 50px;
+    border: 1px solid transparent;
+
+    font-size: 14px;
+    font-weight: 650;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+}
+
+.btn-primary {
+    color: #03282D;
+    background: linear-gradient(
+        120deg,
+        #49FBE8,
+        #0DE7D7
+    );
+
+    box-shadow: 0 5px 25px rgba(44, 245, 223, .18);
+}
+
+.btn-outline {
+    color: var(--text);
+    border-color: rgba(190, 235, 240, .55);
+    background: rgba(10, 42, 54, .25);
+    backdrop-filter: blur(10px);
+}
+
+.btn-primary:hover,
+.btn-outline:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(44, 245, 223, .22);
+}
+
+.btn-outline:hover {
+    background: rgba(44, 245, 223, .1);
+}
+
+.btn-primary:active,
+.btn-outline:active {
+    transform: scale(.97);
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.landing-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.landing-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr)
+                           minmax(0, .85fr);
+    align-items: center;
+    gap: 30px;
+
+    width: min(90%, 1380px);
+    margin: auto;
+    padding: 75px 0 95px;
+}
+
+.hero-copy {
+    min-width: 0;
+    animation: entrance .85s ease both;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #8DEADD;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 12px var(--teal);
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+.hero-copy h1 {
+    margin: 0;
+    font-size: clamp(34px, 4.2vw, 66px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -.045em;
+}
+
+.hero-copy h1 span {
+    color: var(--teal);
+    background: linear-gradient(
+        100deg,
+        #71FBE6,
+        #12E6D7,
+        #35C7E3
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    max-width: 560px;
+    margin: 25px 0 32px;
+    color: var(--muted);
+    font-size: clamp(15px, 1.35vw, 19px);
+    line-height: 1.8;
+}
+
+.landing-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-button {
+    min-height: 54px;
+    padding: 15px 29px;
+    font-size: 15px;
+}
+
+.hero-button span {
+    font-size: 22px;
+    line-height: 1;
+    transition: transform .3s ease;
+}
+
+.hero-button:hover span {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.landing-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    max-width: 570px;
+    margin-top: 58px;
+    scroll-margin-top: 35px;
+}
+
+.landing-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 6px 12px;
+}
+
+.landing-feature + .landing-feature {
+    border-left: 1px solid rgba(145, 227, 221, .18);
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--teal);
+    background: rgba(44, 245, 223, .07);
+    border: 1px solid rgba(44, 245, 223, .12);
+
+    transition: transform .3s ease,
+                box-shadow .3s ease;
+}
+
+.feature-icon svg {
+    width: 27px;
+    height: 27px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.landing-feature:hover .feature-icon {
+    transform: translateY(-5px);
+    box-shadow: 0 0 24px rgba(44, 245, 223, .2);
+}
+
+.landing-feature strong {
+    font-size: 14px;
+}
+
+.landing-feature small {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* =========================================
+   FLOATING GLASS ARTWORK
+========================================= */
+
+.hero-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 620px;
+    margin: auto;
+
+    perspective: 1200px;
+
+    animation: entrance 1s .18s ease both;
+}
+
+.art-halo {
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(28, 223, 208, .23),
+        transparent 70%
+    );
+
+    filter: blur(25px);
+}
+
+.floating-post {
+    position: absolute;
+    width: 67%;
+    padding: 6%;
+    border-radius: 7%;
+
+    border: 1px solid rgba(123, 240, 245, .65);
+
+    background: linear-gradient(
+        145deg,
+        rgba(108, 155, 231, .45),
+        rgba(11, 72, 93, .85) 50%,
+        rgba(28, 189, 187, .3)
+    );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, .45),
+        0 0 35px rgba(48, 220, 232, .18),
+        0 30px 60px rgba(0, 0, 0, .3);
+}
+
+.post-back {
+    left: 8%;
+    top: 12%;
+    z-index: 1;
+
+    --card-angle: -13deg;
+
+    animation: float-card 7s ease-in-out infinite;
+    opacity: .8;
+}
+
+.post-front {
+    left: 22%;
+    top: 27%;
+    z-index: 3;
+
+    --card-angle: -7deg;
+
+    border-color: #91FFF5;
+
+    box-shadow:
+        inset 0 0 24px rgba(44, 245, 223, .2),
+        0 0 26px rgba(44, 245, 223, .3),
+        0 30px 65px rgba(0, 0, 0, .4);
+
+    animation: float-card 6s ease-in-out infinite;
+}
+
+.sample-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sample-avatar {
+    display: block;
+    width: 15%;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid #AFDCE8;
+
+    background: linear-gradient(
+        150deg,
+        #B5BAEA,
+        #4E9CAD,
+        #0B4556
+    );
+}
+
+.avatar-front {
+    background: linear-gradient(
+        150deg,
+        #B9F3E7,
+        #42B8BE,
+        #0B4A68
+    );
+}
+
+.sample-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sample-lines i {
+    display: block;
+    width: 65%;
+    height: 5px;
+    border-radius: 5px;
+    background: #C9ECF4;
+    opacity: .8;
+}
+
+.sample-lines i:last-child {
+    width: 43%;
+    opacity: .4;
+    height: 4px;
+}
+
+.sample-menu {
+    color: #81EADF;
+    letter-spacing: 2px;
+}
+
+.sample-caption {
+    color: #CDEBF0;
+    margin: 14px 0;
+    font-size: clamp(8px, .9vw, 13px);
+    line-height: 1.5;
+}
+
+.sample-image,
+.sample-back-image {
+    overflow: hidden;
+    border-radius: 9px;
+    border: 1px solid rgba(159, 234, 240, .25);
+    aspect-ratio: 16 / 9;
+}
+
+.sample-image svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.sample-back-image {
+    margin-top: 18px;
+
+    background:
+        linear-gradient(
+            155deg,
+            transparent 50%,
+            #134653 51%
+        ),
+        linear-gradient(
+            25deg,
+            #14536F 40%,
+            #5B95B6 41%,
+            #9DC5D6
+        );
+}
+
+.sample-reactions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #A6EBEA;
+    padding-top: 13px;
+}
+
+.sample-reactions svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sample-heart {
+    color: #FF8AB5;
+    font-size: 24px;
+}
+
+/* GLOWING ORBITAL RINGS */
+
+.orbit {
+    position: absolute;
+    left: 0;
+    top: 27%;
+
+    width: 100%;
+    height: 48%;
+
+    border: 3px solid #42FCE6;
+    border-radius: 50%;
+
+    transform: rotate(-32deg);
+
+    box-shadow:
+        0 0 14px #20CFC3,
+        0 0 35px rgba(44, 245, 223, .55),
+        inset 0 0 12px rgba(44, 245, 223, .35);
+
+    animation: orbit-glow 4s ease-in-out infinite;
+}
+
+.orbit-back {
+    z-index: 0;
+}
+
+.orbit-front {
+    z-index: 4;
+    clip-path: inset(50% 0 0 0);
+}
+
+/* FLOATING CHAT BUBBLES */
+
+.floating-bubble {
+    position: absolute;
+    display: grid;
+    place-items: center;
+
+    width: 15%;
+    aspect-ratio: 1.25;
+
+    border-radius: 25%;
+
+    color: #9BFFF4;
+    font-size: clamp(19px, 3vw, 36px);
+    font-weight: 700;
+
+    border: 1px solid rgba(153, 255, 240, .7);
+
+    background: linear-gradient(
+        145deg,
+        rgba(43, 183, 190, .65),
+        rgba(10, 61, 78, .9)
+    );
+
+    box-shadow:
+        inset 0 0 12px rgba(44, 245, 223, .2),
+        0 0 20px rgba(44, 245, 223, .2);
+
+    z-index: 5;
+}
+
+.floating-bubble::after {
+    content: "";
+    position: absolute;
+    width: 20%;
+    height: 28%;
+    left: 22%;
+    bottom: -10%;
+
+    background: #197E8A;
+    transform: skewY(-35deg);
+    border-radius: 0 0 5px 3px;
+}
+
+.bubble-one {
+    right: 0;
+    top: 8%;
+
+    --card-angle: 9deg;
+
+    animation: float-card 5s ease-in-out infinite;
+}
+
+.bubble-two {
+    left: 2%;
+    bottom: 12%;
+
+    color: #F6A6D4;
+
+    --card-angle: -8deg;
+
+    animation: float-card 6s ease-in-out infinite reverse;
+}
+
+.spark {
+    position: absolute;
+    color: #7BFFED;
+    text-shadow: 0 0 15px var(--teal);
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.spark-one {
+    top: 7%;
+    left: 20%;
+}
+
+.spark-two {
+    right: 3%;
+    bottom: 19%;
+    animation-delay: 1s;
+}
+
+.spark-three {
+    left: 5%;
+    top: 45%;
+    font-size: 10px;
+    animation-delay: 2s;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.landing-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: min(90%, 1380px);
+    margin: auto auto 0;
+    padding: 22px 0;
+
+    border-top: 1px solid rgba(169, 229, 229, .12);
+
+    color: #9CBCC4;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+.landing-footer strong {
+    color: #BDF1EB;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float-card {
+    0%, 100% {
+        transform: translateY(0)
+                   rotate(var(--card-angle));
+    }
+    50% {
+        transform: translateY(-15px)
+                   rotate(calc(var(--card-angle) + 2deg));
+    }
+}
+
+@keyframes aurora-flow {
+    0% {
+        transform: translate(0, 0) rotate(-20deg);
+    }
+    100% {
+        transform: translate(-12%, 12%) rotate(-8deg);
+    }
+}
+
+@keyframes orbit-glow {
+    0%, 100% {
+        opacity: .65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .35;
+    }
+    50% {
+        opacity: .9;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: .6;
+        box-shadow: 0 0 6px var(--teal);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 16px var(--teal);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .landing-nav {
+        gap: 15px;
+    }
+
+    .landing-nav-links {
+        gap: 18px;
+    }
+
+    .landing-hero {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+        gap: 35px;
+        padding: 55px 0;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(36px, 6vw, 60px);
+    }
+
+    .hero-eyebrow,
+    .landing-actions {
+        justify-content: center;
+    }
+
+    .hero-description,
+    .landing-features {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-art {
+        max-width: 480px;
+    }
+
+    .scene::after {
+        background: rgba(2, 18, 27, .35);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .landing-header {
+        padding: 18px 0;
+    }
+
+    .landing-nav {
+        flex-wrap: wrap;
+        row-gap: 15px;
+    }
+
+    .landing-brand {
+        font-size: 23px;
+    }
+
+    .landing-brand svg {
+        width: 29px;
+        height: 29px;
+    }
+
+    .landing-auth {
+        gap: 7px;
+    }
+
+    .landing-auth a {
+        font-size: 12px;
+        padding: 8px 13px;
+        min-height: 36px;
+    }
+
+    .landing-nav-links {
+        order: 3;
+        justify-content: center;
+        width: 100%;
+        gap: 25px;
+    }
+
+    .landing-hero {
+        width: 91%;
+        padding: 35px 0 25px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(29px, 7.4vw, 43px);
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin: 22px 0 28px;
+    }
+
+    .hero-button {
+        font-size: 13px;
+        padding: 12px 20px;
+        min-height: 46px;
+    }
+
+    .landing-actions {
+        gap: 10px;
+    }
+
+    .landing-features {
+        margin-top: 35px;
+    }
+
+    .landing-feature {
+        padding: 5px 8px;
+    }
+
+    .landing-feature strong {
+        font-size: 11px;
+    }
+
+    .landing-feature small {
+        font-size: 10px;
+    }
+
+    .feature-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .feature-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .hero-art {
+        width: 95%;
+        max-width: 390px;
+    }
+
+    .landing-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        font-size: 10px;
+    }
+
+    .mountain-art {
+        height: 45%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .floating-post,
+    .floating-bubble {
+        transform: rotate(var(--card-angle));
+    }
+}
+
+/* =========================================
+   FINAL APPROVED CINEMATIC BACKGROUND
+========================================= */
+
+.scene {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        url("../images/charcha-landing-background.webp");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Remove previous artificial artwork */
+
+.scene .mountain-art,
+.scene .aurora,
+.scene .stars {
+    display: none;
+}
+
+/* Remove previous background overlays */
+
+.scene::before,
+.scene::after {
+    content: none;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    .scene {
+        background-position: 65% center;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .scene {
+        background-position: 70% center;
+    }
+}
+
+
+/* =========================================
+   PREMIUM 3D GLASS CONVERSATION ARTWORK
+========================================= */
+
+.hero-art {
+    perspective: 1400px;
+    max-width: 650px;
+}
+
+/* Ambient cinematic lighting */
+
+.art-halo {
+    inset: 5%;
+
+    background:
+        radial-gradient(
+            ellipse at 70% 65%,
+            rgba(0, 255, 229, .24),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 25% 25%,
+            rgba(167, 112, 255, .22),
+            transparent 55%
+        );
+
+    filter: blur(35px);
+}
+
+/* Premium liquid glass cards */
+
+.floating-post {
+    width: 69%;
+    padding: 5%;
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(132, 179, 242, .36),
+            rgba(6, 43, 65, .94) 35%,
+            rgba(5, 64, 77, .87) 75%,
+            rgba(22, 220, 199, .36)
+        );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1.5px solid rgba(116, 242, 255, .85);
+
+    box-shadow:
+        inset 2px 2px 12px rgba(203, 181, 255, .45),
+        inset -3px -3px 22px rgba(39, 255, 226, .28),
+        0 0 24px rgba(0, 221, 255, .25),
+        0 30px 55px rgba(0, 0, 0, .45);
+
+    animation: premium-glass-float 7s ease-in-out infinite;
+}
+
+/* Rear conversation card */
+
+.post-back {
+    top: 9%;
+    left: 9%;
+
+    --card-angle: -11deg;
+    --card-tilt: -12deg;
+
+    opacity: .92;
+
+    border-top-color: #C5A1FF;
+    border-right-color: #31D9FF;
+
+    box-shadow:
+        inset 2px 3px 16px rgba(184, 112, 255, .4),
+        0 0 18px rgba(155, 109, 255, .28),
+        0 25px 50px rgba(0, 0, 0, .35);
+}
+
+/* Main conversation card */
+
+.post-front {
+    top: 23%;
+    left: 25%;
+
+    --card-angle: -8deg;
+    --card-tilt: -9deg;
+
+    border-top-color: #E2BDFF;
+    border-bottom-color: #65FFE6;
+    border-right-color: #42FFE3;
+
+    box-shadow:
+        inset 3px 3px 14px rgba(220, 166, 255, .45),
+        inset -4px -5px 25px rgba(25, 255, 216, .35),
+        0 0 28px rgba(28, 255, 225, .35),
+        0 35px 65px rgba(0, 0, 0, .45);
+
+    animation-delay: -.8s;
+}
+
+/* Realistic landscape thumbnails */
+
+.sample-image,
+.sample-back-image {
+
+    background-image:
+        url("../images/charcha-landing-background.webp");
+
+    background-size: 155%;
+    background-position: 78% 95%;
+    background-repeat: no-repeat;
+
+    aspect-ratio: 16 / 9;
+
+    border-radius: 15px;
+    border: 1px solid rgba(168, 234, 245, .3);
+}
+
+/* Hide the old geometric mountain illustration */
+
+.sample-image svg {
+    display: none;
+}
+
+.sample-image {
+    margin-top: 20px;
+}
+
+.sample-back-image {
+    background-position: 100% 85%;
+    margin-top: 20px;
+}
+
+/* Match the cleaner reference card layout */
+
+.sample-caption {
+    display: none;
+}
+
+/* Landscape profile avatars */
+
+.sample-avatar,
+.avatar-front {
+    background-image:
+        url("../images/charcha-landing-background.webp");
+
+    background-size: 280%;
+    background-position: 85% 75%;
+
+    border: 1.5px solid #D6F8FF;
+
+    box-shadow:
+        0 0 10px rgba(99, 239, 255, .25);
+}
+
+/* Profile detail lines */
+
+.sample-lines i {
+    height: 7px;
+    background: #D8F5FF;
+}
+
+.sample-lines i:last-child {
+    height: 5px;
+    opacity: .45;
+}
+
+.sample-reactions {
+    padding: 16px 5px 2px;
+    color: #C4FFF7;
+}
+
+.sample-heart {
+    color: #FF72B6;
+    filter: drop-shadow(
+        0 0 7px rgba(255, 114, 182, .45)
+    );
+}
+
+/* Cinematic neon orbital ring */
+
+.orbit {
+    top: 28%;
+    left: -2%;
+    width: 105%;
+    height: 47%;
+
+    border: 4px solid #67FFF0;
+
+    box-shadow:
+        0 0 5px #FFFFFF,
+        0 0 14px #24FFDF,
+        0 0 35px #00D9CF,
+        0 0 65px rgba(0, 255, 221, .4);
+
+    transform: rotate(-33deg);
+
+    animation: premium-orbit-glow 5s ease-in-out infinite;
+}
+
+/* Premium floating chat bubbles */
+
+.floating-bubble {
+    border: 1.5px solid #8FFFF1;
+
+    background: linear-gradient(
+        145deg,
+        rgba(40, 187, 190, .7),
+        rgba(3, 39, 57, .94)
+    );
+
+    box-shadow:
+        inset 0 0 15px rgba(58, 255, 224, .35),
+        inset 2px 2px 5px rgba(210, 180, 255, .4),
+        0 0 22px rgba(0, 255, 229, .35);
+}
+
+.bubble-one {
+    right: 0;
+    top: 6%;
+}
+
+.bubble-two {
+    left: 2%;
+    bottom: 21%;
+}
+
+/* =========================================
+   PREMIUM FLOATING ANIMATIONS
+========================================= */
+
+@keyframes premium-glass-float {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(var(--card-angle))
+            rotateY(var(--card-tilt));
+    }
+
+    50% {
+        transform:
+            translateY(-15px)
+            rotate(calc(var(--card-angle) + 1.5deg))
+            rotateY(var(--card-tilt));
+    }
+}
+
+@keyframes premium-orbit-glow {
+
+    0%, 100% {
+        opacity: .85;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Mobile optimization */
+
+@media (max-width: 600px) {
+
+    .floating-post {
+        border-radius: 15px;
+    }
+
+    .sample-image,
+    .sample-back-image {
+        border-radius: 10px;
+        margin-top: 12px;
+    }
+
+    .sample-reactions {
+        padding-top: 10px;
+    }
+
+    .orbit {
+        border-width: 2px;
+    }
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-post {
+        animation: none !important;
+
+        transform:
+            rotate(var(--card-angle))
+            rotateY(var(--card-tilt));
+    }
+
+    .orbit {
+        animation: none !important;
+    }
+}

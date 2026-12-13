@@ -10,6 +10,8 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#031D29">
+
     <!-- Bootstrap CSS -->
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -23,7 +25,8 @@
         {% endblock %}
     </title>
 
-    <!-- Ocean Mist Global Theme -->
+
+    <!-- GLOBAL BASE STYLES -->
 
     <style>
 
@@ -32,27 +35,25 @@
         ============================== */
 
         :root {
-
-            --ocean-bg: #D8E6E5;
+            --ocean-bg: #031D29;
             --ocean-light: #F1F8F7;
-            --ocean-mist: #8DB4AF;
-            --ocean-dark: #294F50;
-            --ocean-primary: #386760;
-            --ocean-muted: #53736F;
+            --ocean-mist: #438D96;
+            --ocean-dark: #F0FAFF;
+            --ocean-primary: #37F1DF;
+            --ocean-muted: #B0C8D7;
 
-            --glass-surface: rgba(244, 252, 250, 0.46);
-            --glass-strong: rgba(249, 254, 252, 0.79);
-            --glass-edge: rgba(255, 255, 255, 0.82);
-            --glass-border: rgba(43, 94, 85, 0.15);
+            --glass-surface: rgba(8, 42, 57, .78);
+            --glass-strong: rgba(16, 68, 83, .82);
+            --glass-edge: rgba(107, 232, 226, .24);
+            --glass-border: rgba(111, 206, 220, .18);
 
             --glass-shadow:
-                0 12px 35px rgba(38, 86, 78, 0.13);
+                0 12px 35px rgba(0, 12, 24, .28);
 
-            --bs-body-bg: #F1F8F7;
-            --bs-body-color: #294F50;
-            --bs-secondary-color: #53736F;
-            --bs-border-color: #C5D9D5;
-
+            --bs-body-bg: #031D29;
+            --bs-body-color: #F0FAFF;
+            --bs-secondary-color: #B0C8D7;
+            --bs-border-color: #285466;
         }
 
 
@@ -70,7 +71,6 @@
         }
 
         body {
-
             min-height: 100vh;
             margin: 0;
 
@@ -88,71 +88,23 @@
                 "Segoe UI",
                 sans-serif;
 
-            background:
-
-                radial-gradient(
-                    ellipse at 20% 0%,
-                    #F4FAF9,
-                    transparent 56%
-                ),
-
-                radial-gradient(
-                    ellipse at 95% 95%,
-                    #8DB4AF,
-                    transparent 65%
-                ),
-
-                var(--ocean-bg);
-
+            background: #031D29;
             background-attachment: fixed;
-
         }
 
         ::selection {
-            background: #A7CDC6;
-            color: #294F50;
+            background: #37F1DF;
+            color: #032E36;
         }
 
 
         /* ==============================
-           3. BACKGROUND ARTWORK
+           3. DISABLE LEGACY ARTWORK
         ============================== */
 
-        .ocean-artwork {
-
-            position: fixed;
-            inset: 0;
-
-            width: 100%;
-            height: 100%;
-
-            z-index: -2;
-
-            pointer-events: none;
-
-            opacity: 0.65;
-
-        }
-
+        .ocean-artwork,
         .ocean-grain {
-
-            position: fixed;
-            inset: 0;
-
-            z-index: -1;
-
-            pointer-events: none;
-
-            opacity: 0.10;
-
-            background-image:
-                radial-gradient(
-                    #739F99 0.5px,
-                    transparent 0.5px
-                );
-
-            background-size: 6px 6px;
-
+            display: none !important;
         }
 
 
@@ -161,7 +113,6 @@
         ============================== */
 
         .glass-panel {
-
             background: linear-gradient(
                 130deg,
                 var(--glass-strong),
@@ -181,7 +132,6 @@
 
             -webkit-backdrop-filter:
                 blur(22px) saturate(125%);
-
         }
 
 
@@ -190,13 +140,14 @@
         ============================== */
 
         .ocean-shell {
-
             width: min(1440px, 100%);
+
             margin: 0 auto;
             padding: 24px 32px;
 
             flex: 1;
 
+            background: transparent;
         }
 
 
@@ -205,34 +156,32 @@
         ============================== */
 
         .ocean-navbar {
-
             display: flex;
             align-items: center;
+
             gap: 20px;
 
             padding: 14px 24px;
             margin-bottom: 28px;
 
             border-radius: 24px;
-
         }
 
         .ocean-brand {
-
             display: inline-flex;
             align-items: center;
+
             gap: 10px;
 
             color: var(--ocean-dark);
 
             font-size: 28px;
             font-weight: 750;
+
             letter-spacing: -1.5px;
 
             text-decoration: none;
-
             white-space: nowrap;
-
         }
 
         .ocean-brand:hover {
@@ -240,7 +189,6 @@
         }
 
         .brand-icon {
-
             width: 42px;
             height: 42px;
 
@@ -254,32 +202,28 @@
             border: 1px solid var(--glass-edge);
 
             box-shadow:
-                0 4px 12px rgba(38, 86, 78, 0.10),
-                inset 0 1px 2px white;
-
+                0 4px 12px rgba(0, 12, 24, .15),
+                inset 0 1px 2px rgba(255, 255, 255, .12);
         }
 
         .navbar-search {
-
             display: flex;
             align-items: center;
+
             gap: 8px;
 
             width: clamp(220px, 32vw, 440px);
-
             min-width: 0;
-            margin-left: auto;
 
+            margin-left: auto;
         }
 
         .navbar-search .form-control {
-
             min-width: 0;
 
             flex: 1 1 0;
 
             border-radius: 30px;
-
         }
 
         .navbar-search .btn {
@@ -292,7 +236,6 @@
         ============================== */
 
         .ocean-layout {
-
             display: grid;
 
             grid-template-columns:
@@ -301,14 +244,11 @@
             gap: 28px;
 
             align-items: start;
-
         }
 
         .ocean-content {
-
             width: 100%;
             min-width: 0;
-
         }
 
 
@@ -317,7 +257,6 @@
         ============================== */
 
         .ocean-sidebar {
-
             display: flex;
             flex-direction: column;
 
@@ -328,19 +267,16 @@
             border-radius: 32px;
 
             position: sticky;
-
             top: 24px;
-
         }
 
         .ocean-nav-link {
-
             display: flex;
             align-items: center;
+
             gap: 12px;
 
             width: 100%;
-
             padding: 13px 15px;
 
             border: 1px solid transparent;
@@ -357,16 +293,13 @@
             text-decoration: none;
 
             transition:
-
-                background 0.22s ease,
-                color 0.22s ease,
-                box-shadow 0.22s ease;
-
+                background .22s ease,
+                color .22s ease,
+                box-shadow .22s ease;
         }
 
         .ocean-nav-link:hover,
         .ocean-nav-link.active {
-
             color: var(--ocean-dark);
 
             background: var(--glass-strong);
@@ -374,9 +307,8 @@
             border-color: var(--glass-edge);
 
             box-shadow:
-                0 4px 12px rgba(38, 86, 78, 0.10),
-                inset 0 1px 1px white;
-
+                0 4px 12px rgba(0, 12, 24, .15),
+                inset 0 1px 1px rgba(255, 255, 255, .12);
         }
 
         .ocean-nav-link.active {
@@ -384,7 +316,6 @@
         }
 
         .ocean-icon {
-
             width: 20px;
             height: 20px;
 
@@ -396,73 +327,80 @@
 
             stroke-linecap: round;
             stroke-linejoin: round;
-
-        }
-
-        .sidebar-create {
-
-            display: block;
-
-            margin-top: 12px;
-
-            padding: 13px;
-
-            border-radius: 16px;
-
-            text-align: center;
-
         }
 
         .sidebar-note {
-
             color: var(--ocean-muted);
 
             font-size: 12px;
-
             line-height: 1.8;
 
             padding: 18px 10px 8px;
-
         }
 
-        .ocean-avatar {
 
-            width: 40px;
-            height: 40px;
+        /* ==============================
+           9. NAVBAR PROFILE AVATAR
+        ============================== */
+
+        .ocean-avatar {
+            width: 46px;
+            height: 46px;
 
             display: grid;
             place-items: center;
 
             flex-shrink: 0;
 
-            color: var(--ocean-dark);
+            color: #D5FFF9;
 
             background: linear-gradient(
                 145deg,
-                #F1F8F7,
-                #A7C9C3
+                #246377,
+                #092B3F
             );
 
-            border: 2px solid white;
-
+            border: 1.5px solid #A1E9EE;
             border-radius: 50%;
 
-            font-weight: 700;
+            overflow: hidden;
 
+            font-weight: 700;
             text-decoration: none;
 
             box-shadow:
-                0 3px 10px rgba(38, 86, 78, 0.15);
+                0 0 14px rgba(44, 245, 223, .15);
+        }
 
+        .ocean-navbar .ocean-avatar {
+            width: 46px;
+            height: 46px;
+
+            flex-shrink: 0;
+
+            overflow: hidden;
+
+            border-radius: 50%;
+        }
+
+        .ocean-navbar .ocean-avatar img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
         }
 
 
         /* ==============================
-           9. GLOBAL CARDS
+           10. GLOBAL CARDS
         ============================== */
 
         .card {
-
             color: var(--ocean-dark);
 
             background: linear-gradient(
@@ -473,7 +411,6 @@
             );
 
             border: 1px solid var(--glass-edge);
-
             border-radius: 28px;
 
             box-shadow: var(--glass-shadow);
@@ -482,160 +419,156 @@
 
             -webkit-backdrop-filter: blur(18px);
 
-            transition: box-shadow 0.22s ease;
-
+            transition: box-shadow .22s ease;
         }
 
         .card:hover {
-
             box-shadow:
-                0 18px 35px rgba(38, 86, 78, 0.18);
-
+                0 18px 35px rgba(0, 12, 24, .25);
         }
 
 
         /* ==============================
-           10. FORM INPUTS
+           11. FORM INPUTS
         ============================== */
 
         .form-control,
         .form-select {
-
             color: var(--ocean-dark);
 
-            background: rgba(255, 255, 255, 0.60);
+            background: rgba(3, 22, 36, .80);
 
             border: 1px solid var(--glass-border);
-
             border-radius: 14px;
 
             padding: 11px 15px;
 
             transition:
-                border-color 0.2s ease,
-                box-shadow 0.2s ease,
-                background 0.2s ease;
-
+                border-color .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
         }
 
         .form-control:focus,
         .form-select:focus {
-
             color: var(--ocean-dark);
 
-            background: rgba(255, 255, 255, 0.90);
+            background: #082C3B;
 
-            border-color: var(--ocean-mist);
+            border-color: var(--ocean-primary);
 
             box-shadow:
-                0 0 0 4px rgba(141, 180, 175, 0.22);
-
+                0 0 0 3px rgba(55, 241, 223, .12);
         }
 
         .form-control::placeholder {
-
             color: var(--ocean-muted);
-
-            opacity: 0.85;
-
+            opacity: .90;
         }
 
 
         /* ==============================
-           11. BUTTON STYLING
+           12. BUTTON STYLING
         ============================== */
 
         .btn {
-
             border-radius: 12px;
 
             font-weight: 600;
 
             transition:
-
-                transform 0.18s ease,
-                box-shadow 0.18s ease,
-                background-color 0.18s ease;
-
+                transform .18s ease,
+                box-shadow .18s ease,
+                background-color .18s ease;
         }
 
         .btn-primary,
         .btn-success {
+            --bs-btn-color: #032E36;
+            --bs-btn-bg: #37F1DF;
+            --bs-btn-border-color: #73FFF2;
 
-            --bs-btn-color: #FFFFFF;
-            --bs-btn-bg: #386760;
-            --bs-btn-border-color: #386760;
+            --bs-btn-hover-color: #032E36;
+            --bs-btn-hover-bg: #A1FFF5;
+            --bs-btn-hover-border-color: #A1FFF5;
 
-            --bs-btn-hover-color: #FFFFFF;
-            --bs-btn-hover-bg: #294F50;
-            --bs-btn-hover-border-color: #294F50;
+            --bs-btn-active-color: #032E36;
+            --bs-btn-active-bg: #25E0D4;
+            --bs-btn-active-border-color: #37F1DF;
 
-            --bs-btn-active-bg: #244642;
-            --bs-btn-active-border-color: #244642;
-
-            --bs-btn-focus-shadow-rgb: 56, 103, 96;
+            --bs-btn-focus-shadow-rgb: 55, 241, 223;
 
             box-shadow:
-                0 5px 14px rgba(38, 86, 78, 0.15),
-                inset 0 1px 1px rgba(255, 255, 255, 0.25);
-
+                0 5px 14px rgba(55, 241, 223, .12);
         }
 
         .btn-outline-primary,
         .btn-outline-success {
+            --bs-btn-color: #A6FFF4;
+            --bs-btn-border-color: #438D96;
 
-            --bs-btn-color: #386760;
-            --bs-btn-border-color: #8DB4AF;
+            --bs-btn-hover-color: #032E36;
+            --bs-btn-hover-bg: #37F1DF;
+            --bs-btn-hover-border-color: #37F1DF;
+
+            --bs-btn-active-color: #032E36;
+            --bs-btn-active-bg: #25E0D4;
+            --bs-btn-active-border-color: #37F1DF;
+        }
+
+        .btn-outline-secondary {
+            --bs-btn-color: #C3E0EB;
+            --bs-btn-border-color: #567D8F;
+
+            --bs-btn-hover-color: #F0FAFF;
+            --bs-btn-hover-bg: #164A5B;
+            --bs-btn-hover-border-color: #438D96;
+        }
+
+        .btn-danger {
+            --bs-btn-color: #FFFFFF;
+            --bs-btn-bg: #C13D58;
+            --bs-btn-border-color: #E46A82;
 
             --bs-btn-hover-color: #FFFFFF;
-            --bs-btn-hover-bg: #386760;
-            --bs-btn-hover-border-color: #386760;
-
-            --bs-btn-active-color: #FFFFFF;
-            --bs-btn-active-bg: #294F50;
-            --bs-btn-active-border-color: #294F50;
-
+            --bs-btn-hover-bg: #D84C68;
+            --bs-btn-hover-border-color: #FF8B9D;
         }
 
         .btn:not(:disabled):not(.disabled):active {
-            transform: scale(0.97);
+            transform: scale(.97);
         }
 
-        @media (hover: hover) {
+        @media (hover: hover) and (pointer: fine) {
 
             .btn:not(:disabled):not(.disabled):hover {
-
                 transform: translateY(-2px);
 
                 box-shadow:
-                    0 7px 18px rgba(38, 86, 78, 0.15);
-
+                    0 7px 18px rgba(0, 12, 24, .20);
             }
 
         }
 
 
         /* ==============================
-           12. KEYBOARD ACCESSIBILITY
+           13. KEYBOARD ACCESSIBILITY
         ============================== */
 
         a:focus-visible,
         button:focus-visible,
         summary:focus-visible {
-
             outline: 3px solid var(--ocean-primary);
 
             outline-offset: 4px;
-
         }
 
 
         /* ==============================
-           13. GLOBAL FOOTER
+           14. GLOBAL FOOTER
         ============================== */
 
         .ocean-footer {
-
             margin-top: 40px;
 
             padding: 20px 15px;
@@ -643,9 +576,7 @@
             border-top: 1px solid var(--glass-border);
 
             display: flex;
-
             justify-content: space-between;
-
             flex-wrap: wrap;
 
             gap: 12px;
@@ -653,20 +584,17 @@
             font-size: 12px;
 
             color: var(--ocean-muted);
-
         }
 
         .developer-name {
-
-            color: var(--ocean-dark);
+            color: #77F5E8;
 
             font-weight: 700;
-
         }
 
 
         /* ==============================
-           14. RESPONSIVE DESIGN
+           15. TABLET RESPONSIVENESS
         ============================== */
 
         @media (max-width: 991px) {
@@ -677,43 +605,40 @@
 
             .ocean-layout {
                 grid-template-columns: 1fr;
+
                 gap: 20px;
             }
 
             .ocean-sidebar {
-
                 position: static;
 
                 flex-direction: row;
-
                 flex-wrap: wrap;
 
                 align-items: center;
-
                 justify-content: center;
 
                 border-radius: 24px;
 
                 padding: 8px;
-
             }
 
             .ocean-nav-link {
-
                 width: auto;
 
                 padding: 10px 12px;
-
             }
 
-            .sidebar-create,
             .sidebar-note {
-
                 display: none;
-
             }
 
         }
+
+
+        /* ==============================
+           16. MOBILE RESPONSIVENESS
+        ============================== */
 
         @media (max-width: 576px) {
 
@@ -722,7 +647,6 @@
             }
 
             .ocean-navbar {
-
                 flex-wrap: wrap;
 
                 gap: 12px;
@@ -732,7 +656,6 @@
                 margin-bottom: 18px;
 
                 border-radius: 20px;
-
             }
 
             .ocean-brand {
@@ -740,11 +663,8 @@
             }
 
             .navbar-search {
-
                 order: 3;
-
                 width: 100%;
-
             }
 
             .ocean-avatar {
@@ -752,18 +672,14 @@
             }
 
             .ocean-nav-link {
-
                 font-size: 12px;
 
                 gap: 6px;
-
             }
 
             .ocean-icon {
-
                 width: 17px;
                 height: 17px;
-
             }
 
             .card {
@@ -771,157 +687,232 @@
             }
 
             .ocean-footer {
-
                 justify-content: center;
 
                 text-align: center;
-
             }
 
         }
 
 
         /* ==============================
-           15. BROWSER FALLBACKS
+           17. BROWSER FALLBACKS
         ============================== */
 
         @supports not (backdrop-filter: blur(10px)) {
 
             .glass-panel,
             .card {
-
-                background: rgba(241, 248, 247, 0.95);
-
+                background: rgba(10, 41, 57, .96);
             }
 
         }
+
+
+        /* ==============================
+           18. REDUCED MOTION
+        ============================== */
 
         @media (prefers-reduced-motion: reduce) {
 
             *,
             *::before,
             *::after {
-
                 transition: none !important;
 
                 animation: none !important;
 
                 scroll-behavior: auto !important;
-
             }
 
         }
 
     </style>
 
+
+    <!-- =====================================
+         CHARCHA V2 PREMIUM STYLESHEETS
+    ====================================== -->
+
+    <!-- Main Feed Design -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/feed-premium.css' %}">
+
+
+    <!-- Profile and Connections Design -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/profile-premium.css' %}">
+
+
+    <!-- Final Universal Theme and UI Overrides -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/charcha-final.css' %}">
+
+
 </head>
 
-<body>
 
-    <!-- Ocean Mist Background Artwork -->
+<!-- =====================================
+     UNIVERSAL CINEMATIC BODY
+====================================== -->
 
-    <svg class="ocean-artwork"
-         viewBox="0 0 1440 1000"
-         preserveAspectRatio="xMidYMid slice"
-         aria-hidden="true">
-
-        <defs>
-
-            <linearGradient id="oceanRibbon"
-                            x1="0" y1="0"
-                            x2="1" y2="0.7">
-
-                <stop offset="0"
-                      stop-color="#739F99"
-                      stop-opacity="0.08"/>
-
-                <stop offset="0.4"
-                      stop-color="#FFFFFF"
-                      stop-opacity="0.85"/>
-
-                <stop offset="0.67"
-                      stop-color="#8DB4AF"
-                      stop-opacity="0.28"/>
-
-                <stop offset="1"
-                      stop-color="#FFFFFF"
-                      stop-opacity="0.55"/>
-
-            </linearGradient>
-
-        </defs>
-
-        <g fill="none">
-
-            <path d="M-100 250 C250 -70 720 580 1550 60"
-                  stroke="url(#oceanRibbon)"
-                  stroke-width="190"
-                  opacity="0.85"/>
-
-            <path d="M-100 510 C250 100 720 850 1550 330"
-                  stroke="url(#oceanRibbon)"
-                  stroke-width="130"
-                  opacity="0.75"/>
-
-            <path d="M-100 800 C250 350 850 1150 1550 610"
-                  stroke="url(#oceanRibbon)"
-                  stroke-width="170"
-                  opacity="0.7"/>
-
-            <path d="M-100 250 C250 -70 720 580 1550 60"
-                  stroke="white"
-                  stroke-width="2"
-                  opacity="0.55"/>
-
-            <path d="M-100 510 C250 100 720 850 1550 330"
-                  stroke="white"
-                  stroke-width="2"
-                  opacity="0.55"/>
-
-            <path d="M-100 800 C250 350 850 1150 1550 610"
-                  stroke="white"
-                  stroke-width="2"
-                  opacity="0.55"/>
-
-        </g>
-
-    </svg>
-
-    <div class="ocean-grain" aria-hidden="true"></div>
+<body class="cinematic-feed{% if request.resolver_match.url_name != 'tweet_list' %} cinematic-profile{% endif %}{% if request.resolver_match.url_name == 'tweet_create' or request.resolver_match.url_name == 'tweet_edit' or request.resolver_match.url_name == 'tweet_delete' %} cinematic-compose{% endif %}">
 
 
-    <!-- Main Website Shell -->
+    <!-- =====================================
+         MAIN WEBSITE SHELL
+    ====================================== -->
 
     <div class="ocean-shell">
 
 
-        <!-- Floating Glass Navbar -->
+        <!-- =====================================
+             FLOATING GLASS NAVBAR
+        ====================================== -->
 
         <header class="ocean-navbar glass-panel">
+
+
+            <!-- CHARCHA BRAND -->
 
             <a class="ocean-brand"
                href="{% url 'tweet_list' %}">
 
-                <span class="brand-icon">
 
-                    <svg class="ocean-icon"
-                         viewBox="0 0 24 24"
-                         aria-hidden="true">
+<span class="brand-icon aurora-brand-icon">
 
-                        <path d="M21 11a9 9 0 0 1-9 9H4l2-5a9 9 0 1 1 15-4Z"/>
+    <svg
+        class="aurora-logo"
+        viewBox="0 0 64 64"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
 
-                        <path d="M8 10h8M8 14h5"/>
+        <defs>
 
-                    </svg>
+            <linearGradient
+                id="charchaLogoFill"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%">
 
-                </span>
+                <stop offset="0%"
+                      stop-color="#A6FFF4"/>
+
+                <stop offset="25%"
+                      stop-color="#13C9D3"/>
+
+                <stop offset="60%"
+                      stop-color="#15517D"/>
+
+                <stop offset="100%"
+                      stop-color="#7560D6"/>
+
+            </linearGradient>
+
+
+            <linearGradient
+                id="charchaLogoEdge"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%">
+
+                <stop offset="0%"
+                      stop-color="#E7FFFF"/>
+
+                <stop offset="45%"
+                      stop-color="#67FFF0"/>
+
+                <stop offset="100%"
+                      stop-color="#B8A0FF"/>
+
+            </linearGradient>
+
+
+            <radialGradient
+                id="charchaLogoShine"
+                cx="25%"
+                cy="0%"
+                r="80%">
+
+                <stop offset="0%"
+                      stop-color="#FFFFFF"
+                      stop-opacity=".75"/>
+
+                <stop offset="100%"
+                      stop-color="#FFFFFF"
+                      stop-opacity="0"/>
+
+            </radialGradient>
+
+        </defs>
+
+
+        <!-- GLASS CHAT BUBBLE -->
+
+        <path
+            d="M32 7
+               C16 7 6 16 6 30
+               C6 38 10 44 16 48
+               L9 58
+               L29 51
+               C47 53 58 43 58 30
+               C58 16 48 7 32 7Z"
+
+            fill="url(#charchaLogoFill)"
+
+            stroke="url(#charchaLogoEdge)"
+
+            stroke-width="2.2"
+
+            stroke-linejoin="round"
+        />
+
+
+        <!-- GLASS REFLECTION -->
+
+        <path
+            d="M32 9
+               C17 9 9 17 9 29
+               C17 19 39 15 54 25
+               C51 15 44 9 32 9Z"
+
+            fill="url(#charchaLogoShine)"
+        />
+
+
+        <!-- THREE CONVERSATION DOTS -->
+
+        <circle cx="21"
+                cy="30"
+                r="3.4"
+                fill="#FFFFFF"/>
+
+        <circle cx="32"
+                cy="30"
+                r="3.4"
+                fill="#FFFFFF"/>
+
+        <circle cx="43"
+                cy="30"
+                r="3.4"
+                fill="#FFFFFF"/>
+
+    </svg>
+
+</span>
+
 
                 charcha.
 
             </a>
 
 
-            <!-- Existing Search Functionality -->
+            <!-- EXISTING SEARCH FUNCTIONALITY -->
 
             <form class="navbar-search"
                   role="search"
@@ -936,7 +927,7 @@
                        type="search"
                        name="q"
                        value="{{ request.GET.q|default:'' }}"
-                       placeholder="Search Charcha..."
+                       placeholder="Search Charcha · People or conversations"
                        aria-label="Search tweets or users">
 
                 <button class="btn btn-outline-primary flex-shrink-0"
@@ -949,6 +940,8 @@
             </form>
 
 
+            <!-- NAVBAR USER PROFILE -->
+
             {% if user.is_authenticated %}
 
                 <a href="{% url 'user_profile' user.username %}"
@@ -956,7 +949,19 @@
                    title="My Profile"
                    aria-label="My Profile">
 
-                    {{ user.username|first|upper }}
+                    {% if user.profile.profile_picture %}
+
+                        <img
+                            src="{{ user.profile.profile_picture.url }}"
+                            alt="{{ user.username }}"
+                            class="navbar-profile-image"
+                        >
+
+                    {% else %}
+
+                        {{ user.username|first|upper }}
+
+                    {% endif %}
 
                 </a>
 
@@ -965,18 +970,22 @@
         </header>
 
 
-        <!-- Responsive Dashboard Layout -->
+        <!-- =====================================
+             RESPONSIVE DASHBOARD LAYOUT
+        ====================================== -->
 
         <div class="ocean-layout">
 
 
-            <!-- Glass Sidebar -->
+            <!-- =====================================
+                 LEFT NAVIGATION SIDEBAR
+            ====================================== -->
 
             <aside class="ocean-sidebar glass-panel"
                    aria-label="Main navigation">
 
 
-                <!-- Home -->
+                <!-- HOME -->
 
                 <a href="{% url 'tweet_list' %}?feed=all"
                    class="ocean-nav-link {% if request.resolver_match.url_name == 'tweet_list' and feed != 'following' %}active{% endif %}">
@@ -997,7 +1006,7 @@
                 {% if user.is_authenticated %}
 
 
-                    <!-- Following -->
+                    <!-- FOLLOWING -->
 
                     <a href="{% url 'tweet_list' %}?feed=following"
                        class="ocean-nav-link {% if request.resolver_match.url_name == 'tweet_list' and feed == 'following' %}active{% endif %}">
@@ -1017,10 +1026,10 @@
                     </a>
 
 
-                    <!-- My Profile -->
+                    <!-- MY PROFILE -->
 
                     <a href="{% url 'user_profile' user.username %}"
-                       class="ocean-nav-link {% if request.resolver_match.url_name == 'user_profile' and profile_user == user %}active{% endif %}">
+                       class="ocean-nav-link {% if request.resolver_match.url_name == 'user_profile' and profile_user == user %}active{% elif request.resolver_match.url_name == 'edit_profile' %}active{% elif request.resolver_match.url_name == 'followers_list' and profile_user == user %}active{% elif request.resolver_match.url_name == 'following_list' and profile_user == user %}active{% endif %}">
 
                         <svg class="ocean-icon"
                              viewBox="0 0 24 24"
@@ -1037,7 +1046,7 @@
                     </a>
 
 
-                    <!-- Existing Logout Functionality -->
+                    <!-- EXISTING LOGOUT FUNCTIONALITY -->
 
                     <form method="POST"
                           action="{% url 'logout' %}"
@@ -1063,20 +1072,10 @@
                     </form>
 
 
-                    <!-- Create Post -->
-
-                    <a href="{% url 'tweet_create' %}"
-                       class="btn btn-primary sidebar-create">
-
-                        + New Post
-
-                    </a>
-
-
                 {% else %}
 
 
-                    <!-- Guest Navigation -->
+                    <!-- GUEST REGISTRATION -->
 
                     <a href="{% url 'register' %}"
                        class="ocean-nav-link">
@@ -1084,6 +1083,9 @@
                         Register
 
                     </a>
+
+
+                    <!-- GUEST LOGIN -->
 
                     <a href="{% url 'login' %}"
                        class="ocean-nav-link">
@@ -1095,6 +1097,8 @@
 
                 {% endif %}
 
+
+                <!-- SIDEBAR DESCRIPTION -->
 
                 <div class="sidebar-note">
 
@@ -1109,7 +1113,9 @@
             </aside>
 
 
-            <!-- Existing Website Content -->
+            <!-- =====================================
+                 MAIN WEBSITE CONTENT
+            ====================================== -->
 
             <main class="ocean-content">
 
@@ -1118,16 +1124,31 @@
 
             </main>
 
+
+            <!-- =====================================
+                 RIGHT DISCOVERY SIDEBAR
+                 HOME FEED ONLY
+            ====================================== -->
+
+            {% if request.resolver_match.url_name == 'tweet_list' %}
+
+                {% include "feed_sidebar.html" %}
+
+            {% endif %}
+
+
         </div>
 
 
-        <!-- Website Footer -->
+        <!-- =====================================
+             WEBSITE FOOTER
+        ====================================== -->
 
         <footer class="ocean-footer">
 
             <span>
 
-                CHARCHA / VERSION 1.0
+                CHARCHA / VERSION 2.0
 
             </span>
 
@@ -1145,120 +1166,141 @@
 
         </footer>
 
+
     </div>
 
 
-    <!-- Bootstrap JavaScript Bundle -->
+    <!-- =====================================
+         BOOTSTRAP JAVASCRIPT BUNDLE
+    ====================================== -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
             crossorigin="anonymous">
     </script>
 
 
-<!-- Automatic Timestamp Updates -->
+    <!-- =====================================
+         AUTOMATIC TIMESTAMP UPDATES
+    ====================================== -->
 
-<script>
+    <script>
 
-    function updateTimestamps() {
+        function updateTimestamps() {
 
-        const timestamps = document.querySelectorAll(
-            "time[datetime]"
-        );
-
-        const now = Date.now();
-
-        timestamps.forEach(function(timestamp) {
-
-            const createdAt = new Date(
-                timestamp.getAttribute("datetime")
-            ).getTime();
-
-            if (Number.isNaN(createdAt)) return;
-
-            const seconds = Math.max(
-                0,
-                Math.floor((now - createdAt) / 1000)
+            const timestamps = document.querySelectorAll(
+                "time[datetime]"
             );
 
-            const minutes = Math.floor(seconds / 60);
-            const hours = Math.floor(minutes / 60);
-            const days = Math.floor(hours / 24);
-            const weeks = Math.floor(days / 7);
-            const months = Math.floor(days / 30);
-            const years = Math.floor(days / 365);
+            const now = Date.now();
 
-            let text;
+            timestamps.forEach(function(timestamp) {
 
-            if (seconds < 60) {
+                const createdAt = new Date(
+                    timestamp.getAttribute("datetime")
+                ).getTime();
 
-                text = "Just now";
+                if (Number.isNaN(createdAt)) return;
 
-            } else if (minutes < 60) {
-
-                text = minutes + (
-                    minutes === 1
-                        ? " minute ago"
-                        : " minutes ago"
+                const seconds = Math.max(
+                    0,
+                    Math.floor((now - createdAt) / 1000)
                 );
 
-            } else if (hours < 24) {
+                const minutes = Math.floor(seconds / 60);
 
-                text = hours + (
-                    hours === 1
-                        ? " hour ago"
-                        : " hours ago"
-                );
+                const hours = Math.floor(minutes / 60);
 
-            } else if (days < 7) {
+                const days = Math.floor(hours / 24);
 
-                text = days + (
-                    days === 1
-                        ? " day ago"
-                        : " days ago"
-                );
+                const weeks = Math.floor(days / 7);
 
-            } else if (days < 30) {
+                const months = Math.floor(days / 30);
 
-                text = weeks + (
-                    weeks === 1
-                        ? " week ago"
-                        : " weeks ago"
-                );
+                const years = Math.floor(days / 365);
 
-            } else if (days < 365) {
+                let text;
 
-                text = months + (
-                    months === 1
-                        ? " month ago"
-                        : " months ago"
-                );
 
-            } else {
+                if (seconds < 60) {
 
-                text = years + (
-                    years === 1
-                        ? " year ago"
-                        : " years ago"
-                );
+                    text = "Just now";
 
-            }
 
-            timestamp.textContent = text;
+                } else if (minutes < 60) {
 
-        });
+                    text = minutes + (
+                        minutes === 1
+                            ? " minute ago"
+                            : " minutes ago"
+                    );
 
-    }
 
-    // Update immediately when the page loads
+                } else if (hours < 24) {
 
-    updateTimestamps();
+                    text = hours + (
+                        hours === 1
+                            ? " hour ago"
+                            : " hours ago"
+                    );
 
-    // Update automatically every 10 seconds
 
-    setInterval(updateTimestamps, 10000);
+                } else if (days < 7) {
 
-</script>
+                    text = days + (
+                        days === 1
+                            ? " day ago"
+                            : " days ago"
+                    );
+
+
+                } else if (days < 30) {
+
+                    text = weeks + (
+                        weeks === 1
+                            ? " week ago"
+                            : " weeks ago"
+                    );
+
+
+                } else if (days < 365) {
+
+                    text = months + (
+                        months === 1
+                            ? " month ago"
+                            : " months ago"
+                    );
+
+
+                } else {
+
+                    text = years + (
+                        years === 1
+                            ? " year ago"
+                            : " years ago"
+                    );
+
+                }
+
+                timestamp.textContent = text;
+
+            });
+
+        }
+
+
+        // Update immediately when the page loads
+
+        updateTimestamps();
+
+
+        // Update automatically every 10 seconds
+
+        setInterval(updateTimestamps, 10000);
+
+    </script>
 
 
 </body>
+
 </html>

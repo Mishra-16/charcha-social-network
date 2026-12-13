@@ -1,3 +1,4 @@
+
 {% extends "layout.html" %}
 
 {% block title %}
@@ -6,353 +7,103 @@
 
 {% block content %}
 
-<style>
-
-    /* Ocean Mist Edit Profile Layout */
-
-    .ocean-edit-profile {
-        width: 100%;
-        max-width: 680px;
-        margin-inline: auto;
-    }
-
-    .edit-profile-panel {
-        padding: 32px;
-        border-radius: 30px;
-    }
-
-
-    /* Page Heading */
-
-    .edit-profile-eyebrow {
-        color: var(--ocean-muted);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 3px;
-        text-align: center;
-        margin-bottom: 10px;
-    }
-
-    .edit-profile-heading {
-        color: var(--ocean-dark);
-        font-size: 32px;
-        font-weight: 700;
-        letter-spacing: -1px;
-        text-align: center;
-        margin-bottom: 8px;
-    }
-
-    .edit-profile-subtitle {
-        color: var(--ocean-muted);
-        font-size: 14px;
-        text-align: center;
-        margin-bottom: 28px;
-    }
-
-
-    /* Profile Picture */
-
-    .edit-profile-avatar {
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        object-fit: cover;
-
-        border: 5px solid white;
-
-        background: linear-gradient(
-            145deg,
-            #F1F8F7,
-            #A7C9C3
-        );
-
-        box-shadow:
-            0 8px 25px rgba(38, 86, 78, 0.18),
-            inset 0 1px 2px white;
-
-        transition: transform 0.22s ease;
-    }
-
-    .default-profile-avatar {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        font-size: 42px;
-        font-weight: 700;
-        color: var(--ocean-dark);
-    }
-
-    @media (hover: hover) {
-
-        .edit-profile-avatar:hover {
-            transform: scale(1.05);
-        }
-
-    }
-
-
-    /* Profile Form Labels */
-
-    .edit-profile-panel .form-label {
-        color: var(--ocean-dark);
-        font-size: 14px;
-        font-weight: 650;
-        margin-bottom: 9px;
-    }
-
-
-    /* Form Inputs */
-
-    .edit-profile-panel input[type="text"],
-    .edit-profile-panel textarea,
-    .edit-profile-panel input[type="file"] {
-
-        display: block;
-        width: 100%;
-        min-width: 0;
-        padding: 13px 15px;
-
-        background: rgba(255, 255, 255, 0.60);
-        color: var(--ocean-dark);
-
-        border: 1px solid var(--glass-border);
-        border-radius: 14px;
-
-        font-size: 14px;
-
-        transition:
-            background 0.22s ease,
-            border-color 0.22s ease,
-            box-shadow 0.22s ease;
-    }
-
-    .edit-profile-panel input:focus,
-    .edit-profile-panel textarea:focus {
-
-        background: rgba(255, 255, 255, 0.90);
-        border-color: var(--ocean-primary);
-
-        outline: 2px solid var(--ocean-primary);
-        outline-offset: 2px;
-
-        box-shadow:
-            0 0 0 4px rgba(141, 180, 175, 0.22);
-    }
-
-    .edit-profile-panel textarea {
-        min-height: 120px;
-        resize: vertical;
-    }
-
-
-    /* Profile Picture Upload Section */
-
-    .profile-picture-field {
-        overflow-wrap: anywhere;
-
-        background: rgba(244, 252, 250, 0.40);
-        border: 1px dashed var(--ocean-mist);
-        border-radius: 18px;
-
-        padding: 18px;
-    }
-
-    .profile-picture-field input[type="file"] {
-        cursor: pointer;
-        padding: 9px;
-        margin-top: 8px;
-    }
-
-    .profile-picture-field input[type="file"]::file-selector-button {
-
-        margin-right: 10px;
-        padding: 9px 13px;
-
-        color: var(--ocean-dark);
-        background: var(--glass-strong);
-
-        border: 1px solid var(--glass-border);
-        border-radius: 9px;
-
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    .profile-picture-field input[type="checkbox"] {
-        accent-color: var(--ocean-primary);
-    }
-
-    .profile-picture-field a {
-        color: var(--ocean-primary);
-        overflow-wrap: anywhere;
-    }
-
-
-    /* Live Bio Counter */
-
-    #bio-counter {
-        display: inline-block;
-        margin-top: 8px;
-        padding: 4px 10px;
-
-        border: 1px solid var(--glass-border);
-        border-radius: 20px;
-        background: var(--glass-surface);
-
-        font-size: 12px;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-    }
-
-    #bio-counter.text-danger {
-        background: rgba(185, 74, 90, 0.08);
-        border-color: rgba(185, 74, 90, 0.25);
-    }
-
-
-    /* Action Buttons */
-
-    .edit-profile-panel .btn {
-        padding: 13px 18px;
-        border-radius: 14px;
-        font-weight: 650;
-    }
-
-
-    /* Responsive Layout */
-
-    @media (max-width: 576px) {
-
-        .edit-profile-panel {
-            padding: 20px;
-            border-radius: 24px;
-        }
-
-        .edit-profile-heading {
-            font-size: 26px;
-        }
-
-        .edit-profile-avatar {
-            width: 95px;
-            height: 95px;
-        }
-
-        .default-profile-avatar {
-            font-size: 32px;
-        }
-
-        .profile-picture-field {
-            padding: 12px;
-        }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-        .edit-profile-avatar {
-            transition: none;
-            transform: none !important;
-        }
-
-    }
-
-</style>
-
-
-<!-- Ocean Mist Edit Profile Page -->
-
-<div class="ocean-edit-profile py-3 py-md-4">
+<div class="ocean-edit-profile split-profile-editor">
 
     <a href="{% url 'user_profile' user.username %}"
-       class="btn btn-outline-secondary btn-sm mb-3">
+       class="profile-back">
 
         ← Back to Profile
 
     </a>
 
+    <section class="split-profile-card">
 
-    <div class="glass-panel edit-profile-panel">
+        <!-- LEFT: CINEMATIC PROFILE PANEL -->
 
-        <div class="edit-profile-body">
+        <div class="split-profile-visual">
 
+            <span class="split-profile-brand">
 
-            <!-- Page Heading -->
+                CHARCHA.
 
-            <div class="edit-profile-eyebrow">
+            </span>
 
-                MAKE IT YOURS
+            <div class="split-profile-identity">
 
-            </div>
+                <img
+                    id="profile-image-preview"
+                    class="split-profile-avatar"
+                    {% if profile.profile_picture %}
+                        src="{{ profile.profile_picture.url }}"
+                    {% else %}
+                        hidden
+                    {% endif %}
+                    alt="Profile picture preview"
+                >
 
-            <h1 class="edit-profile-heading">
+                <div
+                    id="profile-default-avatar"
+                    class="split-profile-avatar split-default-avatar"
+                    {% if profile.profile_picture %}
+                        hidden
+                    {% endif %}>
 
-                Edit Profile
+                    {{ user.username|first|upper }}
 
-            </h1>
+                </div>
 
-            <p class="edit-profile-subtitle">
+                <h1>Edit Profile</h1>
 
-                Express yourself. Let your community know you better.
+                <p>@{{ user.username }}</p>
 
-            </p>
+                <span class="split-profile-tagline">
 
+                    MAKE IT YOURS
 
-            <!-- Current Profile Picture -->
-
-            <div class="d-flex flex-column align-items-center mb-4">
-
-                {% if profile.profile_picture %}
-
-                    <img src="{{ profile.profile_picture.url }}"
-                         class="edit-profile-avatar"
-                         alt="Current profile picture">
-
-                {% else %}
-
-                    <div class="edit-profile-avatar default-profile-avatar">
-
-                        {{ user.username|first|upper }}
-
-                    </div>
-
-                {% endif %}
-
-                <p class="text-muted mt-2 mb-0">
-
-                    @{{ user.username }}
-
-                </p>
+                </span>
 
             </div>
 
+        </div>
 
-            <!-- Profile Editing Form -->
+
+        <!-- RIGHT: PROFILE EDITING FORM -->
+
+        <div class="split-profile-form-panel">
 
             <form method="POST"
                   enctype="multipart/form-data">
 
                 {% csrf_token %}
 
+                {% for hidden in form.hidden_fields %}
 
-                {% if form.non_field_errors %}
+                    {{ hidden }}
 
-                    <div class="alert alert-danger"
-                         role="alert">
+                    {% for error in hidden.errors %}
+                        <div class="split-form-error" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
 
-                        {{ form.non_field_errors }}
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+
+                    <div class="split-form-error" role="alert">
+
+                        {{ error }}
 
                     </div>
 
-                {% endif %}
+                {% endfor %}
 
 
-                <!-- Display Name -->
+                <!-- DISPLAY NAME -->
 
-                <div class="mb-3">
+                <div class="split-profile-field">
 
-                    <label for="{{ form.display_name.id_for_label }}"
-                           class="form-label">
+                    <label for="{{ form.display_name.id_for_label }}">
 
                         Display Name
 
@@ -360,7 +111,7 @@
 
                     {{ form.display_name }}
 
-                    <small class="text-muted">
+                    <small class="split-form-help">
 
                         Maximum 50 characters.
 
@@ -368,7 +119,7 @@
 
                     {% for error in form.display_name.errors %}
 
-                        <div class="text-danger small">
+                        <div class="split-form-error" role="alert">
 
                             {{ error }}
 
@@ -379,12 +130,11 @@
                 </div>
 
 
-                <!-- Bio -->
+                <!-- BIO -->
 
-                <div class="mb-3">
+                <div class="split-profile-field">
 
-                    <label for="{{ form.bio.id_for_label }}"
-                           class="form-label">
+                    <label for="{{ form.bio.id_for_label }}">
 
                         Bio
 
@@ -392,10 +142,9 @@
 
                     {{ form.bio }}
 
-                    <div class="text-end">
+                    <div class="split-bio-counter">
 
-                        <small class="text-muted"
-                               id="bio-counter">
+                        <small id="bio-counter">
 
                             0 / 250
 
@@ -405,7 +154,7 @@
 
                     {% for error in form.bio.errors %}
 
-                        <div class="text-danger small">
+                        <div class="split-form-error" role="alert">
 
                             {{ error }}
 
@@ -416,12 +165,11 @@
                 </div>
 
 
-                <!-- Profile Picture -->
+                <!-- PROFILE PICTURE -->
 
-                <div class="mb-4 profile-picture-field">
+                <div class="split-profile-field split-picture-field">
 
-                    <label for="{{ form.profile_picture.id_for_label }}"
-                           class="form-label">
+                    <label for="{{ form.profile_picture.id_for_label }}">
 
                         Profile Picture
 
@@ -429,16 +177,15 @@
 
                     {{ form.profile_picture }}
 
-                    <small class="text-muted d-block mt-2">
+                    <small class="split-form-help">
 
-                        Upload a valid image.
-                        Maximum file size: 5 MB.
+                        Upload a valid image. Maximum file size: 5 MB.
 
                     </small>
 
                     {% for error in form.profile_picture.errors %}
 
-                        <div class="text-danger small">
+                        <div class="split-form-error" role="alert">
 
                             {{ error }}
 
@@ -449,19 +196,26 @@
                 </div>
 
 
-                <!-- Action Buttons -->
+                <!-- ACTION BUTTONS -->
 
-                <div class="d-grid gap-2">
+                <div class="split-profile-actions">
 
                     <button type="submit"
-                            class="btn btn-primary">
+                            class="split-save-button">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="m5 12 4 4L19 6"/>
+
+                        </svg>
 
                         Save Changes
 
                     </button>
 
                     <a href="{% url 'user_profile' user.username %}"
-                       class="btn btn-outline-secondary">
+                       class="split-cancel-button">
 
                         Cancel
 
@@ -473,41 +227,169 @@
 
         </div>
 
-    </div>
+    </section>
 
 </div>
 
 
-<!-- Live Bio Character Counter -->
-
 <script>
 
-    const bioInput = document.getElementById("id_bio");
-    const bioCounter = document.getElementById("bio-counter");
+(function () {
 
-    function updateBioCounter() {
+    /* LIVE BIO CHARACTER COUNTER */
 
-        const length = bioInput.value.length;
+    const bioInput = document.getElementById(
+        "{{ form.bio.id_for_label|escapejs }}"
+    );
 
-        bioCounter.textContent = `${length} / 250`;
-
-        bioCounter.classList.toggle(
-            "text-danger", length >= 250
-        );
-
-        bioCounter.classList.toggle(
-            "text-muted", length < 250
-        );
-
-    }
+    const bioCounter = document.getElementById(
+        "bio-counter"
+    );
 
     if (bioInput && bioCounter) {
 
-        bioInput.addEventListener("input", updateBioCounter);
+        const maxLength = bioInput.maxLength > 0
+            ? bioInput.maxLength
+            : 250;
+
+        function updateBioCounter() {
+
+            const length = bioInput.value.length;
+
+            bioCounter.textContent =
+                `${length} / ${maxLength}`;
+
+            bioCounter.classList.toggle(
+                "counter-limit",
+                length >= maxLength
+            );
+
+        }
+
+        bioInput.addEventListener(
+            "input",
+            updateBioCounter
+        );
 
         updateBioCounter();
 
     }
+
+
+    /* LIVE PROFILE PICTURE PREVIEW */
+
+    const pictureInput = document.getElementById(
+        "{{ form.profile_picture.id_for_label|escapejs }}"
+    );
+
+    const picturePreview = document.getElementById(
+        "profile-image-preview"
+    );
+
+    const defaultAvatar = document.getElementById(
+        "profile-default-avatar"
+    );
+
+    const clearPicture = document.querySelector(
+        'input[name="profile_picture-clear"]'
+    );
+
+    if (!pictureInput || !picturePreview || !defaultAvatar) {
+        return;
+    }
+
+    const originalSource =
+        picturePreview.getAttribute("src");
+
+    let previewURL = null;
+
+
+    function updatePicturePreview() {
+
+        if (previewURL) {
+
+            URL.revokeObjectURL(previewURL);
+
+            previewURL = null;
+
+        }
+
+        const selectedFile = pictureInput.files[0];
+
+        if (clearPicture && clearPicture.checked) {
+
+            picturePreview.hidden = true;
+
+            defaultAvatar.hidden = false;
+
+            return;
+
+        }
+
+        if (
+            selectedFile &&
+            selectedFile.type.startsWith("image/")
+        ) {
+
+            previewURL = URL.createObjectURL(
+                selectedFile
+            );
+
+            picturePreview.src = previewURL;
+
+            picturePreview.hidden = false;
+
+            defaultAvatar.hidden = true;
+
+        } else if (originalSource) {
+
+            picturePreview.src = originalSource;
+
+            picturePreview.hidden = false;
+
+            defaultAvatar.hidden = true;
+
+        } else {
+
+            picturePreview.hidden = true;
+
+            defaultAvatar.hidden = false;
+
+        }
+
+    }
+
+    pictureInput.addEventListener("change", function () {
+
+        if (pictureInput.files.length && clearPicture) {
+
+            clearPicture.checked = false;
+
+        }
+
+        updatePicturePreview();
+
+    });
+
+    if (clearPicture) {
+
+        clearPicture.addEventListener("change", function () {
+
+            if (clearPicture.checked) {
+
+                pictureInput.value = "";
+
+            }
+
+            updatePicturePreview();
+
+        });
+
+    }
+
+    updatePicturePreview();
+
+})();
 
 </script>
 

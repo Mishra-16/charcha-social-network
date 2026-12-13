@@ -1,0 +1,674 @@
+/* ==========================================
+   CHARCHA V2 — PREMIUM LANDING REFINEMENT
+========================================== */
+
+/* NAVIGATION AND ALIGNMENT */
+
+.landing-body .landing-nav {
+    width: min(86%, 1440px);
+    justify-content: space-between;
+}
+
+.landing-body .landing-brand {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.landing-body .landing-auth {
+    gap: 18px;
+}
+
+.landing-body .landing-auth a {
+    min-width: 110px;
+    font-size: 15px;
+}
+
+.landing-body .landing-main {
+    align-items: flex-start;
+}
+
+.landing-body .landing-hero {
+    width: min(86%, 1440px);
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 25px;
+    padding: clamp(40px, 6vh, 85px) 0 45px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.landing-body .hero-copy h1 {
+    font-size: clamp(32px, 4.05vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
+
+.landing-body .hero-copy h1 span {
+    color: #16F4E6;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.landing-body .hero-description {
+    color: #E0EDF2;
+    font-size: clamp(15px, 1.3vw, 20px);
+    line-height: 1.65;
+}
+
+.landing-body .landing-features {
+    margin-top: 42px;
+}
+
+.landing-body .hero-button {
+    min-height: 56px;
+    padding: 15px 32px;
+}
+
+.landing-body .hero-button.btn-primary {
+    box-shadow:
+        0 0 25px rgba(0, 255, 224, .35),
+        0 8px 35px rgba(0, 0, 0, .2);
+}
+
+/* ==========================================
+   PREMIUM ARTWORK CONTAINER
+========================================== */
+
+.landing-body .premium-art {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    aspect-ratio: 1.08;
+    align-self: center;
+
+    margin: 0 auto;
+
+    perspective: 1200px;
+    isolation: isolate;
+
+    animation: entrance 1s ease both;
+}
+
+.premium-halo {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 70% 70%,
+            rgba(0, 255, 220, .24),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 30% 20%,
+            rgba(178, 104, 255, .18),
+            transparent 45%
+        );
+
+    filter: blur(28px);
+    z-index: 0;
+}
+
+/* ==========================================
+   REALISTIC 3D LIQUID GLASS CARDS
+========================================== */
+
+.cinematic-card {
+    position: absolute;
+
+    width: 65%;
+    padding: 4.7%;
+    border-radius: 27px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(97, 145, 220, .85) 0%,
+            rgba(4, 40, 62, .97) 25%,
+            rgba(5, 48, 65, .97) 65%,
+            rgba(3, 126, 130, .9) 100%
+        );
+
+    border: 2px solid #65DDF2;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    transform-style: preserve-3d;
+
+    box-shadow:
+        inset 4px 5px 18px rgba(221, 172, 255, .45),
+        inset -5px -5px 25px rgba(31, 255, 223, .30),
+        0 0 22px rgba(0, 235, 255, .24),
+        18px 28px 50px rgba(0, 10, 20, .5);
+
+    animation:
+        cinematic-float 6s ease-in-out infinite;
+}
+
+/* Physical glass thickness */
+
+.cinematic-card::before {
+    content: "";
+    position: absolute;
+
+    inset: 4px -9px -9px 4px;
+
+    border-radius: inherit;
+    border: 1px solid rgba(89, 255, 238, .45);
+
+    background: rgba(12, 151, 162, .16);
+
+    box-shadow:
+        5px 5px 20px rgba(0, 255, 220, .15);
+
+    transform: translateZ(-12px);
+
+    z-index: -1;
+}
+
+/* Reflective highlights */
+
+.cinematic-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+
+    background:
+        radial-gradient(
+            ellipse at 5% 0%,
+            rgba(239, 183, 255, .33),
+            transparent 30%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(32, 255, 224, .27),
+            transparent 40%
+        );
+
+    pointer-events: none;
+}
+
+/* Rear card */
+
+.cinematic-back {
+    left: 9%;
+    top: 7%;
+
+    --rotation: -8deg;
+    --skew: -7deg;
+
+    border-top-color: #DCB4FF;
+    border-left-color: #9AD3FF;
+
+    z-index: 2;
+    opacity: .96;
+
+    animation-delay: -1.8s;
+}
+
+/* Front card */
+
+.cinematic-front {
+    left: 25%;
+    top: 21%;
+
+    --rotation: -6deg;
+    --skew: -6deg;
+
+    z-index: 4;
+
+    border-top-color: #EAC6FF;
+    border-left-color: #D4EFFF;
+    border-right-color: #67FFED;
+    border-bottom-color: #63FFDF;
+
+    box-shadow:
+        inset 6px 7px 22px rgba(226, 167, 255, .44),
+        inset -6px -7px 30px rgba(0, 255, 219, .38),
+        0 0 12px rgba(175, 255, 248, .5),
+        0 0 40px rgba(0, 255, 225, .24),
+        20px 35px 65px rgba(0, 10, 20, .5);
+
+    animation-delay: -.5s;
+}
+
+/* ==========================================
+   CARD PROFILE DETAILS
+========================================== */
+
+.glass-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.glass-avatar {
+    flex-shrink: 0;
+    width: 17%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    border: 1.5px solid #B8F4FF;
+
+    background-image:
+        url("../images/charcha-landing-background.webp");
+
+    background-size: 250%;
+    background-position: 83% 80%;
+
+    box-shadow:
+        0 0 10px rgba(153, 243, 255, .2);
+}
+
+.sunset-avatar {
+    background-image:
+        url("../images/charcha-card-sunset.webp");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.glass-profile-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.glass-profile-lines span {
+    height: 6px;
+    border-radius: 20px;
+    background: #D3F4FF;
+}
+
+.glass-profile-lines span:nth-child(1) {
+    width: 55%;
+}
+
+.glass-profile-lines span:nth-child(2) {
+    width: 90%;
+    opacity: .45;
+}
+
+.glass-profile-lines span:nth-child(3) {
+    width: 37%;
+    height: 5px;
+    opacity: .32;
+}
+
+.glass-menu {
+    color: #C8FFF8;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   REAL LANDSCAPE PHOTOGRAPHIC ARTWORK
+========================================== */
+
+.glass-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+    border-radius: 15px;
+
+    border: 1px solid rgba(165, 239, 247, .25);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, .15);
+}
+
+.cinematic-back .glass-photo {
+    object-position: center 70%;
+}
+
+/* CARD REACTIONS */
+
+.glass-reactions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 19px 2px 0;
+    color: #E0FFF9;
+}
+
+.glass-reactions svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.glass-reactions .glass-heart {
+    fill: #FF79B8;
+    stroke: #FF79B8;
+
+    filter:
+        drop-shadow(0 0 5px #FF79B855);
+}
+
+/* ==========================================
+   LUMINOUS ORBITAL RINGS
+========================================== */
+
+.neon-orbit {
+    position: absolute;
+
+    left: 0;
+    top: 24%;
+
+    width: 104%;
+    height: 49%;
+
+    border: 5px solid #46FFED;
+    border-radius: 50%;
+
+    transform: rotate(-33deg);
+
+    box-shadow:
+        0 0 4px #FFFFFF,
+        0 0 15px #00FFE1,
+        0 0 32px #00DECF,
+        0 0 65px #00FFDD66,
+        inset 0 0 14px #00FFE155;
+
+    animation:
+        cinematic-orbit 4s ease-in-out infinite;
+}
+
+.orbit-behind {
+    z-index: 1;
+}
+
+.orbit-ahead {
+    z-index: 5;
+
+    clip-path: polygon(
+        -20% 50%,
+        120% 50%,
+        120% 150%,
+        -20% 150%
+    );
+}
+
+/* ==========================================
+   FLOATING CHAT AND HEART BUBBLES
+========================================== */
+
+.premium-bubble {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 15%;
+    aspect-ratio: 1.25;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #68D5E788,
+            #064653F5 60%,
+            #0F919C
+        );
+
+    border: 1.5px solid #88FFF4;
+
+    box-shadow:
+        inset 3px 3px 9px #D3B5FF66,
+        inset -3px -3px 15px #2CFFE955,
+        0 0 16px #16FFE044;
+
+    z-index: 6;
+
+    animation:
+        cinematic-float 5s ease-in-out infinite;
+}
+
+.premium-bubble::after {
+    content: "";
+    position: absolute;
+
+    bottom: -10%;
+    left: 24%;
+
+    width: 22%;
+    height: 27%;
+
+    background: #146D7C;
+    border-bottom: 1px solid #7AFFF0;
+    border-right: 1px solid #7AFFF0;
+
+    transform: skewY(-35deg);
+    border-radius: 0 0 5px 0;
+}
+
+.chat-bubble {
+    right: -1%;
+    top: 5%;
+
+    gap: 9%;
+
+    --rotation: -8deg;
+    --skew: -3deg;
+}
+
+.chat-bubble span {
+    width: 12%;
+    aspect-ratio: 1;
+    background: #9DFFF5;
+    border-radius: 50%;
+    box-shadow: 0 0 9px #36FFDD88;
+}
+
+.heart-bubble {
+    left: -1%;
+    top: 59%;
+
+    --rotation: 8deg;
+    --skew: 0deg;
+
+    animation-delay: -2s;
+}
+
+.heart-bubble svg {
+    width: 48%;
+    fill: #FF79B8;
+}
+
+/* SPARKLING DETAILS */
+
+.premium-spark {
+    position: absolute;
+    color: #9EFFF6;
+    font-size: 17px;
+    text-shadow: 0 0 14px #00FFE1;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.spark-a {
+    top: 3%;
+    left: 19%;
+}
+
+.spark-b {
+    top: 43%;
+    left: 1%;
+    animation-delay: 1s;
+}
+
+.spark-c {
+    right: 2%;
+    bottom: 17%;
+    animation-delay: 2s;
+}
+
+/* ==========================================
+   SMOOTH 3D ANIMATIONS
+========================================== */
+
+@keyframes cinematic-float {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(var(--rotation))
+            skewX(var(--skew));
+    }
+
+    50% {
+        transform:
+            translateY(-13px)
+            rotate(calc(var(--rotation) + 1.5deg))
+            skewX(var(--skew));
+    }
+}
+
+@keyframes cinematic-orbit {
+
+    0%, 100% {
+        opacity: .8;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   TABLET AND MOBILE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .landing-body .landing-hero {
+        grid-template-columns: minmax(0, 1fr);
+        width: 90%;
+        padding: 45px 0 25px;
+        gap: 32px;
+        text-align: center;
+    }
+
+    .landing-body .premium-art {
+        max-width: 530px;
+    }
+
+    .landing-body .hero-copy h1 {
+        font-size: clamp(34px, 6vw, 56px);
+    }
+
+    .landing-body .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .landing-body .landing-nav {
+        width: 92%;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .landing-body .landing-brand {
+        font-size: 22px;
+    }
+
+    .landing-body .landing-auth {
+        gap: 7px;
+    }
+
+    .landing-body .landing-auth a {
+        min-width: auto;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .landing-body .hero-copy h1 {
+        font-size: clamp(28px, 7.2vw, 42px);
+    }
+
+    .landing-body .hero-description {
+        font-size: 14px;
+    }
+
+    .landing-body .hero-button {
+        padding: 12px 20px;
+        min-height: 46px;
+    }
+
+    .landing-body .premium-art {
+        width: 94%;
+        max-width: 390px;
+    }
+
+    .cinematic-card {
+        border-radius: 16px;
+    }
+
+    .glass-profile {
+        margin-bottom: 12px;
+        gap: 7px;
+    }
+
+    .glass-profile-lines {
+        gap: 4px;
+    }
+
+    .glass-profile-lines span {
+        height: 4px;
+    }
+
+    .glass-photo {
+        border-radius: 9px;
+    }
+
+    .glass-reactions {
+        padding-top: 12px;
+    }
+
+    .glass-reactions svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .neon-orbit {
+        border-width: 3px;
+    }
+
+    .premium-bubble {
+        border-radius: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cinematic-card,
+    .premium-bubble {
+        animation: none !important;
+
+        transform:
+            rotate(var(--rotation))
+            skewX(var(--skew));
+    }
+
+    .neon-orbit,
+    .premium-spark {
+        animation: none !important;
+    }
+}

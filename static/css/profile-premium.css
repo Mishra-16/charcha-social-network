@@ -1,0 +1,1357 @@
+
+/* ==========================================
+   CHARCHA V2 — PREMIUM PROFILE EXPERIENCE
+========================================== */
+
+body.cinematic-profile {
+    --profile-accent: #37F1DF;
+    --profile-text: #F0FAFF;
+    --profile-muted: #B0C8D7;
+
+    --profile-glass: linear-gradient(
+        145deg,
+        rgba(23, 63, 85, .88),
+        rgba(5, 28, 44, .94)
+    );
+
+    --profile-border: rgba(135, 235, 235, .25);
+}
+
+
+/* ==========================================
+   1. PROFILE DASHBOARD LAYOUT
+========================================== */
+
+.cinematic-profile .ocean-layout {
+    grid-template-columns:
+        minmax(180px, 250px)
+        minmax(0, 1fr);
+
+    gap: clamp(20px, 3vw, 45px);
+}
+
+.cinematic-profile .ocean-navbar {
+    grid-template-columns:
+        minmax(180px, 250px)
+        minmax(0, 1fr)
+        auto;
+}
+
+.cinematic-profile .ocean-content {
+    width: 100%;
+    max-width: 940px;
+    margin-inline: auto;
+    min-width: 0;
+}
+
+.profile-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.profile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #B4E7EC;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+    margin-bottom: 20px;
+
+    transition: color .25s ease;
+}
+
+.profile-back:hover {
+    color: #37F1DF;
+}
+
+
+/* ==========================================
+   2. PREMIUM PROFILE GLASS PANEL
+========================================== */
+
+.profile-hero,
+.edit-profile-panel {
+    position: relative;
+
+    background: var(--profile-glass);
+
+    border: 1px solid var(--profile-border);
+    border-radius: 28px;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF20,
+        -4px 0 25px #B087FF18,
+        4px 0 25px #37F1DF18,
+        0 20px 45px #00131D44;
+}
+
+.profile-hero {
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   3. CINEMATIC PROFILE BANNER
+========================================== */
+
+.profile-banner {
+    position: relative;
+    height: clamp(170px, 19vw, 260px);
+
+    background-image: url("../images/charcha-profile-banner.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    border-bottom: 1px solid rgba(55, 241, 223, .28);
+}
+
+.profile-banner-brand {
+    position: absolute;
+
+    right: 22px;
+    top: 20px;
+
+    padding: 9px 15px;
+
+    color: #D5FFF9;
+    background: rgba(3, 29, 41, .55);
+
+    border: 1px solid #9FFFFF44;
+    border-radius: 30px;
+
+    backdrop-filter: blur(12px);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.profile-details {
+    position: relative;
+
+    padding: 0 clamp(20px, 3vw, 34px) 28px;
+}
+
+
+/* ==========================================
+   4. PROFILE PICTURE
+========================================== */
+
+.profile-top-row {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: -58px;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 128px;
+    height: 128px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 4px solid #B7FFF6;
+
+    background: linear-gradient(
+        145deg,
+        #246377,
+        #092B3F
+    );
+
+    color: #D5FFF9;
+
+    font-size: 44px;
+    font-weight: 750;
+
+    box-shadow:
+        0 0 25px #37F1DF55,
+        0 8px 24px #00131D77;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .profile-avatar:hover {
+        transform: scale(1.04);
+
+        box-shadow:
+            0 0 35px #37F1DF88;
+    }
+}
+
+
+/* ==========================================
+   5. PROFILE INFORMATION
+========================================== */
+
+.profile-display-name {
+    color: var(--profile-text);
+
+    font-size: clamp(25px, 3vw, 36px);
+
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    margin: 0 0 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-username {
+    color: #9AC4D1;
+
+    font-size: 15px;
+
+    margin-bottom: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-bio {
+    color: #E0F0F6;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    margin-bottom: 17px;
+}
+
+.profile-muted {
+    color: var(--profile-muted);
+}
+
+.profile-joined {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--profile-muted);
+
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.profile-joined svg {
+    width: 17px;
+    height: 17px;
+
+    fill: none;
+    stroke: #72EDE1;
+    stroke-width: 1.7;
+}
+
+
+/* ==========================================
+   6. PREMIUM PROFILE BUTTONS
+========================================== */
+
+.profile-action {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 22px;
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #82FFF2,
+        #25E0D4
+    );
+
+    border: 1px solid #90FFF4;
+    border-radius: 40px;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 18px #37F1DF33;
+
+    transition:
+        background .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+.profile-action:hover {
+    color: #032E36;
+
+    background: #A1FFF5;
+
+    box-shadow:
+        0 0 28px #37F1DF55;
+}
+
+.profile-action:active {
+    transform: scale(.97);
+}
+
+.profile-action.is-following,
+.profile-action-outline {
+    color: #B6FFF5;
+
+    background: rgba(44, 245, 223, .05);
+
+    border-color: #37F1DF88;
+
+    box-shadow: none;
+}
+
+.profile-action-outline:hover,
+.profile-action.is-following:hover {
+    color: #E7FFFC;
+
+    background: rgba(44, 245, 223, .15);
+}
+
+.profile-action:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+
+/* ==========================================
+   7. PROFILE STATISTICS
+========================================== */
+
+.profile-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid #9BDDE222;
+}
+
+.profile-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+
+    min-width: 0;
+    padding: 17px 8px;
+
+    text-decoration: none;
+
+    background: rgba(4, 30, 44, .50);
+
+    border: 1px solid #80DBE322;
+    border-radius: 17px;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.profile-stat strong {
+    color: #F0FAFF;
+
+    font-size: clamp(21px, 2.5vw, 29px);
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-stat span {
+    color: #A6C2D0;
+
+    font-size: 12px;
+}
+
+a.profile-stat:hover {
+    background: #37F1DF12;
+    border-color: #37F1DF77;
+
+    transform: translateY(-3px);
+}
+
+a.profile-stat:hover strong {
+    color: #37F1DF;
+}
+
+
+/* ==========================================
+   8. USER TWEET HISTORY
+========================================== */
+
+.profile-history-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #F0FAFF;
+
+    font-size: 24px;
+    font-weight: 750;
+
+    margin: 30px 0 20px;
+}
+
+.profile-history-heading::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        #37F1DF55,
+        transparent
+    );
+}
+
+.profile-tweet {
+    --post-text: #EFFAFF;
+    --post-muted: #B0C8D7;
+    --post-line: rgba(190, 235, 245, .16);
+    --post-heart: #FF8BC0;
+
+    color: var(--post-text);
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            #B087FF18,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #133548EB,
+            #0B293DFA,
+            #123C49EB
+        );
+
+    border: 1.5px solid #76D3E038;
+    border-radius: 23px;
+
+    padding: clamp(18px, 2.5vw, 26px);
+
+    margin-bottom: 22px;
+
+    box-shadow:
+        inset 0 1px 2px #D2F4FF1F,
+        0 10px 30px #00131D33;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        box-shadow .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+
+/* Only the hovered tweet becomes illuminated */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .profile-tweet:hover {
+        --post-text: #092637;
+        --post-muted: #34576D;
+        --post-line: rgba(10, 47, 66, .15);
+        --post-heart: #A51D60;
+
+        background:
+            radial-gradient(
+                ellipse at 0% 100%,
+                #B887FF94,
+                transparent 55%
+            ),
+            linear-gradient(
+                135deg,
+                #D0F6FC,
+                #A8C9E0 55%,
+                #BAF1F0
+            );
+
+        border-color: #D7FFFD;
+
+        box-shadow:
+            inset 0 0 15px #FFFFFFAA,
+            -4px 6px 18px #B476FF99,
+            5px 0 20px #36FFE977;
+
+        transform: translateY(-3px);
+    }
+}
+
+.profile-tweet-author {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 16px;
+}
+
+.profile-tweet-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 47px;
+    height: 47px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 1.5px solid #B7FFF6;
+
+    background: #246377;
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.profile-tweet-author strong {
+    color: var(--post-text);
+
+    display: block;
+
+    font-size: 16px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-tweet-meta {
+    color: var(--post-muted);
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-tweet-text {
+    color: var(--post-text);
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    margin-bottom: 15px;
+}
+
+.profile-tweet-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 420px;
+
+    object-fit: contain;
+
+    background: #00131D18;
+
+    border: 1px solid #B2ECF733;
+    border-radius: 16px;
+
+    margin-bottom: 16px;
+}
+
+.profile-tweet-reactions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--post-line);
+
+    color: var(--post-text);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-tweet-reactions .heart {
+    color: var(--post-heart);
+    font-size: 19px;
+}
+
+.profile-tweet-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+.profile-tweet-actions a {
+    padding: 7px 15px;
+
+    color: var(--post-text);
+
+    border: 1px solid var(--post-muted);
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.profile-tweet-actions a:hover {
+    background: #37F1DF22;
+}
+
+.profile-tweet-actions .delete-action:hover {
+    background: #FF557533;
+    border-color: #FF8B9D;
+}
+
+.profile-empty {
+    padding: 30px;
+
+    color: var(--profile-muted);
+    text-align: center;
+
+    background: var(--profile-glass);
+
+    border: 1px solid var(--profile-border);
+    border-radius: 22px;
+}
+
+
+/* ==========================================
+   9. EDIT PROFILE PAGE
+========================================== */
+
+.ocean-edit-profile {
+    max-width: 680px;
+    width: 100%;
+
+    margin-inline: auto;
+}
+
+.edit-profile-panel {
+    padding: clamp(23px, 4vw, 42px);
+}
+
+.edit-profile-eyebrow {
+    color: #83EDE1;
+
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+
+    text-align: center;
+}
+
+.edit-profile-heading {
+    color: #F0FAFF;
+
+    text-align: center;
+
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.edit-profile-subtitle {
+    color: #B0C8D7;
+
+    text-align: center;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+.edit-profile-picture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.edit-profile-avatar {
+    width: 115px;
+    height: 115px;
+}
+
+.edit-profile-field {
+    margin-bottom: 23px;
+}
+
+.edit-profile-field label {
+    color: #E4F3F8;
+
+    display: block;
+
+    font-size: 14px;
+    font-weight: 650;
+
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   10. EDIT PROFILE FORM INPUTS
+========================================== */
+
+.edit-profile-panel input[type="text"],
+.edit-profile-panel textarea,
+.edit-profile-panel input[type="file"] {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    color: #EFFAFF;
+
+    background: rgba(2, 21, 35, .60);
+
+    border: 1px solid #80DBE333;
+    border-radius: 14px;
+
+    font-size: 15px;
+
+    transition:
+        background .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.edit-profile-panel input[type="text"]:focus,
+.edit-profile-panel textarea:focus,
+.edit-profile-panel input[type="file"]:focus {
+    outline: none;
+
+    color: #F0FAFF;
+
+    background: #052633;
+
+    border-color: #37F1DF;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18;
+}
+
+.edit-profile-panel textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.edit-profile-panel input::placeholder,
+.edit-profile-panel textarea::placeholder {
+    color: #90ADBD;
+}
+
+.profile-form-help {
+    display: block;
+
+    color: #A6C2D0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin-top: 8px;
+}
+
+.profile-form-error {
+    color: #FFA8B5;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin-top: 8px;
+}
+
+.profile-error-box {
+    padding: 14px;
+
+    margin-bottom: 20px;
+
+    color: #FFD0D7;
+    background: #FF55751C;
+
+    border: 1px solid #FF8B9D55;
+    border-radius: 12px;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   11. PROFILE IMAGE UPLOAD
+========================================== */
+
+.profile-picture-field {
+    padding: 18px;
+
+    color: #B0C8D7;
+
+    background: rgba(4, 30, 44, .45);
+
+    border: 1px dashed #37F1DF66;
+    border-radius: 17px;
+
+    overflow-wrap: anywhere;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.profile-picture-field input[type="file"] {
+    padding: 8px;
+    margin-top: 10px;
+
+    cursor: pointer;
+}
+
+.profile-picture-field
+input[type="file"]::file-selector-button {
+    padding: 9px 13px;
+
+    margin-right: 10px;
+
+    color: #AFFCF2;
+    background: #37F1DF18;
+
+    border: 1px solid #37F1DF55;
+    border-radius: 8px;
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-picture-field input[type="checkbox"] {
+    accent-color: #37F1DF;
+}
+
+.profile-picture-field a {
+    color: #83EDE1;
+}
+
+
+/* ==========================================
+   12. LIVE BIO COUNTER
+========================================== */
+
+.bio-counter-row {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 8px;
+}
+
+#bio-counter {
+    padding: 5px 12px;
+
+    color: #A6C2D0;
+
+    border: 1px solid #80DBE333;
+    border-radius: 25px;
+
+    background: #052633;
+
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+#bio-counter.counter-limit {
+    color: #FFA8B5;
+
+    border-color: #FF8B9D66;
+}
+
+.edit-profile-actions {
+    display: grid;
+    gap: 12px;
+
+    margin-top: 27px;
+}
+
+.edit-profile-actions .profile-action {
+    width: 100%;
+
+    border-radius: 14px;
+
+    padding: 14px;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   13. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 991px) {
+
+    .cinematic-profile .ocean-layout {
+        grid-template-columns:
+            160px minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .cinematic-profile .ocean-navbar {
+        grid-template-columns:
+            160px minmax(0, 1fr) auto;
+    }
+
+    .profile-avatar {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile-top-row {
+        margin-top: -48px;
+    }
+}
+
+
+/* ==========================================
+   14. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    .cinematic-profile .ocean-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cinematic-profile .ocean-navbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .profile-banner {
+        height: 160px;
+    }
+
+    .profile-hero,
+    .edit-profile-panel {
+        border-radius: 22px;
+    }
+
+    .profile-avatar {
+        width: 95px;
+        height: 95px;
+
+        font-size: 34px;
+        border-width: 3px;
+    }
+
+    .profile-top-row {
+        margin-top: -40px;
+        gap: 10px;
+    }
+
+    .profile-display-name {
+        font-size: 26px;
+    }
+
+    .profile-stat {
+        padding: 14px 5px;
+    }
+
+    .profile-stats {
+        gap: 8px;
+    }
+
+    .profile-action {
+        padding: 10px 16px;
+
+        font-size: 12px;
+    }
+
+    .profile-tweet {
+        border-radius: 20px;
+    }
+
+    .profile-tweet-image {
+        max-height: 340px;
+    }
+
+    .profile-tweet-text {
+        font-size: 14px;
+    }
+
+    .edit-profile-heading {
+        font-size: 27px;
+    }
+
+    .edit-profile-panel input[type="text"],
+    .edit-profile-panel textarea {
+        font-size: 16px;
+    }
+}
+
+
+/* ==========================================
+   15. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cinematic-profile *,
+    .cinematic-profile *::before,
+    .cinematic-profile *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .profile-avatar:hover,
+    .profile-tweet:hover,
+    .profile-stat:hover {
+        transform: none;
+    }
+}
+
+.edit-profile-picture [hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   16. FOLLOWERS AND FOLLOWING EXPERIENCE
+========================================== */
+
+.connections-page {
+    width: 100%;
+    max-width: 850px;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.connections-header {
+    padding: clamp(22px, 3vw, 32px);
+    margin-bottom: 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(23, 63, 85, .90),
+        rgba(5, 28, 44, .94)
+    );
+
+    border: 1px solid #87EBEB44;
+    border-radius: 25px;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF20,
+        0 10px 30px #00131D44;
+}
+
+.connections-eyebrow {
+    color: #83EDE1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+.connections-header h1 {
+    color: #F0FAFF;
+    font-size: clamp(25px, 3vw, 35px);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+    margin-bottom: 6px;
+}
+
+.connections-header .profile-muted {
+    overflow-wrap: anywhere;
+}
+
+
+/* Followers and Following tabs */
+
+.connections-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    padding: 6px;
+    margin-top: 25px;
+
+    background: #041E2C88;
+    border: 1px solid #80DBE333;
+    border-radius: 40px;
+}
+
+.connections-tabs a {
+    color: #B0C8D7;
+    text-align: center;
+    text-decoration: none;
+
+    padding: 13px 10px;
+    font-size: 14px;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+    border-radius: 40px;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+}
+
+.connections-tabs a.active {
+    color: #A6FFF4;
+    background: #37F1DF22;
+    border-color: #37F1DF55;
+
+    box-shadow:
+        inset 0 1px 2px #A6FFF433;
+}
+
+.connections-tabs a:hover {
+    color: #E7FFFC;
+}
+
+
+/* Individual user cards */
+
+.connections-list {
+    display: grid;
+    gap: 16px;
+}
+
+.connection-card {
+    --connection-text: #EFFAFF;
+    --connection-muted: #A6C2D0;
+
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    gap: 17px;
+    padding: 20px;
+
+    text-decoration: none;
+    color: var(--connection-text);
+
+    background: linear-gradient(
+        135deg,
+        #133548EB,
+        #0B293DFA,
+        #123C49EB
+    );
+
+    border: 1px solid #76D3E038;
+    border-radius: 22px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 8px 25px #00131D33;
+
+    transition:
+        box-shadow .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+.connection-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    background: #246377;
+    border: 2px solid #B7FFF6;
+
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.connection-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.connection-info strong {
+    display: block;
+
+    color: var(--connection-text);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.connection-username {
+    display: block;
+
+    color: var(--connection-muted);
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.connection-info p {
+    color: var(--connection-text);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 7px 0 0;
+}
+
+.connection-arrow {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border: 1px solid #37F1DF55;
+    border-radius: 50%;
+
+    color: var(--connection-text);
+    background: #37F1DF12;
+
+    font-size: 20px;
+}
+
+
+/* Hover-only glass illumination */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .connection-card:hover {
+        --connection-text: #092637;
+        --connection-muted: #34576D;
+
+        color: var(--connection-text);
+
+        background: linear-gradient(
+            135deg,
+            #D0F6FC,
+            #B6C5E8,
+            #BAF1F0
+        );
+
+        border-color: #D7FFFD;
+
+        box-shadow:
+            -4px 5px 18px #B476FF77,
+            4px 0 20px #36FFE977;
+
+        transform: translateY(-3px);
+    }
+}
+
+.connections-empty {
+    padding: 30px;
+    text-align: center;
+
+    color: #B0C8D7;
+    background: #102F42DD;
+
+    border: 1px solid #80DBE333;
+    border-radius: 20px;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+
+    .connections-header {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .connection-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .connection-avatar {
+        width: 46px;
+        height: 46px;
+    }
+
+    .connection-info strong {
+        font-size: 15px;
+    }
+
+    .connection-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .connection-card,
+    .connections-tabs a {
+        transition: none !important;
+    }
+
+    .connection-card:hover {
+        transform: none;
+    }
+}

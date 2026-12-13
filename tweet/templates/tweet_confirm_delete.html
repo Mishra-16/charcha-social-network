@@ -5,309 +5,26 @@
 Delete Tweet | Charcha
 {% endblock %}
 
+
 {% block content %}
 
-<style>
+<div class="ocean-delete-page premium-delete">
 
-    /* Ocean Mist Delete Page */
-
-    .ocean-delete-page {
-        width: 100%;
-        max-width: 680px;
-        margin-inline: auto;
-    }
-
-    .delete-panel {
-        padding: 36px;
-        border-radius: 30px;
-    }
-
-
-    /* Delete Confirmation Header */
-
-    .delete-header {
-        text-align: center;
-        margin-bottom: 28px;
-    }
-
-    .delete-icon {
-        display: grid;
-        place-items: center;
-
-        width: 80px;
-        height: 80px;
-
-        margin: 0 auto 24px;
-
-        color: #AD4D59;
-
-        background: linear-gradient(
-            145deg,
-            #FFF5F5,
-            #EAC9CD
-        );
-
-        border: 1px solid white;
-        border-radius: 24px;
-
-        box-shadow:
-            0 8px 22px rgba(173, 77, 89, 0.12),
-            inset 0 1px 2px white;
-    }
-
-    .delete-eyebrow {
-        color: var(--ocean-muted);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 3px;
-        margin-bottom: 12px;
-    }
-
-    .delete-heading {
-        color: var(--ocean-dark);
-        font-size: 34px;
-        font-weight: 700;
-        letter-spacing: -1.2px;
-        margin-bottom: 12px;
-    }
-
-    .delete-description {
-        color: var(--ocean-muted);
-        font-size: 15px;
-        line-height: 1.8;
-        margin-bottom: 0;
-    }
-
-
-    /* Tweet Preview Panel */
-
-    .delete-preview {
-        padding: 22px;
-        margin-bottom: 24px;
-
-        background: rgba(244, 252, 250, 0.48);
-
-        border: 1px solid var(--glass-edge);
-        border-radius: 22px;
-
-        box-shadow:
-            0 4px 14px rgba(38, 86, 78, 0.07);
-    }
-
-    .delete-preview-label {
-        color: var(--ocean-muted);
-        font-size: 11px;
-        font-weight: 650;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        margin-bottom: 16px;
-    }
-
-
-    /* Tweet Author */
-
-    .delete-author {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 18px;
-    }
-
-    .delete-avatar {
-        width: 46px;
-        height: 46px;
-
-        flex-shrink: 0;
-        object-fit: cover;
-
-        border: 3px solid white;
-        border-radius: 50%;
-
-        background: linear-gradient(
-            145deg,
-            #F1F8F7,
-            #A7C9C3
-        );
-
-        box-shadow:
-            0 4px 12px rgba(38, 86, 78, 0.12);
-    }
-
-    .delete-default-avatar {
-        display: grid;
-        place-items: center;
-
-        color: var(--ocean-dark);
-        font-size: 20px;
-        font-weight: 700;
-    }
-
-    .delete-author-info {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .delete-author-name {
-        color: var(--ocean-dark);
-        font-size: 15px;
-        font-weight: 700;
-    }
-
-    .delete-username {
-        color: var(--ocean-muted);
-        font-size: 13px;
-    }
-
-
-    /* Tweet Content and Image */
-
-    .delete-tweet-text {
-        color: var(--ocean-dark);
-        font-size: 15px;
-        line-height: 1.8;
-
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-
-        margin-bottom: 0;
-    }
-
-    .delete-tweet-image {
-        display: block;
-        width: 100%;
-        max-height: 280px;
-        object-fit: contain;
-
-        margin-top: 16px;
-
-        background: rgba(141, 180, 175, 0.12);
-
-        border: 1px solid var(--glass-edge);
-        border-radius: 16px;
-    }
-
-
-    /* Permanent Deletion Warning */
-
-    .delete-warning {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-
-        padding: 16px;
-        margin-bottom: 26px;
-
-        color: #943D49;
-        background: rgba(185, 74, 90, 0.07);
-
-        border: 1px solid rgba(185, 74, 90, 0.18);
-        border-radius: 14px;
-
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .delete-warning svg {
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-
-    /* Delete and Cancel Buttons */
-
-    .delete-actions .btn {
-        padding: 14px 20px;
-        border-radius: 14px;
-        font-size: 14px;
-        font-weight: 650;
-    }
-
-    .delete-actions .btn-danger {
-
-        --bs-btn-color: #FFFFFF;
-        --bs-btn-bg: #AD4D59;
-        --bs-btn-border-color: #AD4D59;
-
-        --bs-btn-hover-color: #FFFFFF;
-        --bs-btn-hover-bg: #943D49;
-        --bs-btn-hover-border-color: #943D49;
-
-        --bs-btn-active-color: #FFFFFF;
-        --bs-btn-active-bg: #80343F;
-        --bs-btn-active-border-color: #80343F;
-
-        --bs-btn-focus-shadow-rgb: 173, 77, 89;
-
-        box-shadow:
-            0 5px 16px rgba(173, 77, 89, 0.18);
-    }
-
-    .delete-submit {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-    }
-
-
-    /* Responsive Layout */
-
-    @media (max-width: 576px) {
-
-        .delete-panel {
-            padding: 20px;
-            border-radius: 24px;
-        }
-
-        .delete-heading {
-            font-size: 27px;
-        }
-
-        .delete-description {
-            font-size: 14px;
-        }
-
-        .delete-icon {
-            width: 65px;
-            height: 65px;
-            border-radius: 20px;
-        }
-
-        .delete-preview {
-            padding: 16px;
-            border-radius: 18px;
-        }
-
-        .delete-tweet-image {
-            max-height: 220px;
-        }
-
-    }
-
-</style>
-
-
-<!-- Ocean Mist Delete Confirmation Page -->
-
-<div class="ocean-delete-page py-3 py-md-4">
-
-
-    <!-- Back Navigation -->
+    <!-- BACK NAVIGATION -->
 
     <a href="{% url 'tweet_list' %}"
-       class="btn btn-outline-secondary btn-sm mb-3">
+       class="profile-back">
 
         ← Back to Tweets
 
     </a>
 
 
-    <!-- Glass Confirmation Panel -->
+    <!-- DELETE CONFIRMATION PANEL -->
 
     <section class="delete-panel glass-panel">
 
-
-        <!-- Delete Confirmation Header -->
+        <!-- CONFIRMATION HEADER -->
 
         <div class="delete-header">
 
@@ -350,7 +67,9 @@ Delete Tweet | Charcha
             <p class="delete-description">
 
                 Are you sure you want to delete this tweet?
+
                 <br>
+
                 This action cannot be undone.
 
             </p>
@@ -358,26 +77,28 @@ Delete Tweet | Charcha
         </div>
 
 
-        <!-- Tweet Preview -->
+        <!-- TWEET PREVIEW -->
 
-        <div class="delete-preview">
+        <div class="delete-preview final-delete-preview">
 
             <div class="delete-preview-label">
 
-                Tweet to be deleted
+                TWEET TO BE DELETED
 
             </div>
 
 
-            <!-- Tweet Author -->
+            <!-- AUTHOR -->
 
             <div class="delete-author">
 
                 {% if tweet.user.profile.profile_picture %}
 
-                    <img src="{{ tweet.user.profile.profile_picture.url }}"
-                         class="delete-avatar"
-                         alt="Author profile picture">
+                    <img
+                        src="{{ tweet.user.profile.profile_picture.url }}"
+                        class="delete-avatar"
+                        alt="Author profile picture"
+                    >
 
                 {% else %}
 
@@ -408,30 +129,32 @@ Delete Tweet | Charcha
             </div>
 
 
-            <!-- Tweet Text -->
+            <!-- TWEET CONTENT -->
 
             <p class="delete-tweet-text">{{ tweet.text }}</p>
 
 
-            <!-- Optional Tweet Image -->
+            <!-- OPTIONAL IMAGE -->
 
             {% if tweet.photo %}
 
-                <img src="{{ tweet.photo.url }}"
-                     class="delete-tweet-image"
-                     alt="Tweet image">
+                <img
+                    src="{{ tweet.photo.url }}"
+                    class="delete-tweet-image"
+                    alt="Tweet image"
+                >
 
             {% endif %}
 
         </div>
 
 
-        <!-- Permanent Deletion Warning -->
+        <!-- PERMANENT DELETION WARNING -->
 
-        <div class="delete-warning">
+        <div class="delete-warning final-delete-warning">
 
-            <svg width="20"
-                 height="20"
+            <svg width="22"
+                 height="22"
                  viewBox="0 0 24 24"
                  fill="none"
                  stroke="currentColor"
@@ -452,23 +175,25 @@ Delete Tweet | Charcha
 
                 <strong>Permanent deletion</strong>
 
-                <br>
+                <p>
 
-                Associated likes, comments and replies
-                will also be removed.
+                    Associated likes, comments and replies
+                    will also be removed.
+
+                </p>
 
             </div>
 
         </div>
 
 
-        <!-- Existing Delete Confirmation Form -->
+        <!-- EXISTING DELETE FORM -->
 
         <form method="POST">
 
             {% csrf_token %}
 
-            <div class="d-grid d-sm-flex gap-2 delete-actions">
+            <div class="d-grid d-sm-flex gap-3 delete-actions">
 
                 <a href="{% url 'tweet_list' %}"
                    class="btn btn-outline-secondary flex-fill">

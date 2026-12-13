@@ -1,0 +1,6562 @@
+
+/* ==========================================
+   CHARCHA V2 — FINAL SHARED STYLESHEET
+========================================== */
+
+
+/* ==========================================
+   1. UNIVERSAL CINEMATIC THEME
+========================================== */
+
+body.cinematic-feed {
+
+    --ocean-dark: #F0FAFF;
+    --ocean-muted: #B0C8D7;
+    --ocean-primary: #37F1DF;
+    --ocean-mist: #438D96;
+
+    --glass-surface: rgba(10, 41, 57, .85);
+    --glass-strong: rgba(19, 55, 73, .94);
+    --glass-edge: rgba(135, 235, 235, .25);
+    --glass-border: rgba(135, 235, 235, .22);
+
+    min-height: 100vh;
+
+    color: #F0FAFF;
+    background-color: #031D29;
+}
+
+
+/* ==========================================
+   2. FINAL APPROVED BACKGROUND
+
+   Home, Create, Edit and Delete Tweet
+========================================== */
+
+/* Universal background for all internal pages */
+
+body.cinematic-feed {
+
+    background-color: #031D29;
+
+    background-image:
+        url("../images/charcha-main-background.jpg") !important;
+
+    background-size: cover !important;
+
+    background-position: center bottom !important;
+
+    background-repeat: no-repeat !important;
+
+    background-attachment: fixed !important;
+}
+
+
+/* Remove old Ocean Mist artwork */
+
+body.cinematic-feed .ocean-artwork,
+body.cinematic-feed .ocean-grain {
+
+    display: none !important;
+}
+
+body.cinematic-feed .ocean-shell {
+
+    background: transparent;
+}
+
+
+/* ==========================================
+   3. NAVBAR AVATAR
+========================================== */
+
+body.cinematic-feed .ocean-navbar .ocean-avatar {
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+    overflow: hidden;
+
+    border-radius: 50%;
+}
+
+body.cinematic-feed .ocean-avatar img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   4. TWO-COLUMN INTERNAL PAGES
+========================================== */
+
+body.cinematic-profile .ocean-layout {
+
+    grid-template-columns:
+        minmax(180px, 250px)
+        minmax(0, 1fr);
+
+    gap: clamp(20px, 3vw, 45px);
+}
+
+body.cinematic-profile .ocean-content {
+
+    width: 100%;
+    max-width: 940px;
+
+    margin-inline: auto;
+
+    min-width: 0;
+}
+
+
+/* ==========================================
+   5. SEPARATE SNOWY MOUNTAIN PROFILE COVER
+========================================== */
+
+body.cinematic-profile .profile-banner {
+
+    position: relative;
+
+    height: clamp(170px, 19vw, 260px);
+
+    background-color: #0C3045;
+
+    background-image:
+        url("../images/charcha-profile-banner.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    border-bottom:
+        1px solid rgba(55, 241, 223, .28);
+}
+
+body.cinematic-profile .profile-banner > svg {
+
+    display: none;
+}
+
+
+/* ==========================================
+   6. CREATE / EDIT / DELETE GLASS PANELS
+========================================== */
+
+body.cinematic-compose .ocean-content {
+
+    max-width: 820px;
+}
+
+body.cinematic-compose .ocean-content .card,
+body.cinematic-compose .ocean-content .glass-panel {
+
+    color: #F0FAFF;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(151, 110, 230, .10),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(55, 241, 223, .10),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(19, 55, 76, .94),
+            rgba(5, 28, 43, .96)
+        );
+
+    border: 1px solid #87EBEB55;
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF22,
+        -4px 0 25px #B087FF14,
+        4px 0 25px #37F1DF18,
+        0 20px 45px #00131D44;
+}
+
+body.cinematic-compose .ocean-content label {
+
+    color: #E7F8FF;
+
+    font-weight: 650;
+}
+
+body.cinematic-compose .ocean-content .text-muted,
+body.cinematic-compose .ocean-content .form-text {
+
+    color: #B0C8D7 !important;
+}
+
+
+/* ==========================================
+   7. PREMIUM FORM INPUTS
+========================================== */
+
+body.cinematic-compose .ocean-content textarea,
+body.cinematic-compose .ocean-content .form-control,
+body.cinematic-compose .ocean-content .form-select {
+
+    color: #EFFAFF;
+
+    background: rgba(3, 22, 36, .80);
+
+    border: 1px solid #80DBE344;
+
+    border-radius: 15px;
+
+    box-shadow: none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+body.cinematic-compose .ocean-content textarea {
+
+    min-height: 175px;
+
+    padding: 17px;
+
+    line-height: 1.7;
+
+    resize: vertical;
+}
+
+body.cinematic-compose .ocean-content
+.form-control::placeholder,
+
+body.cinematic-compose .ocean-content
+textarea::placeholder {
+
+    color: #9CB8C8;
+
+    opacity: 1;
+}
+
+body.cinematic-compose .ocean-content
+.form-control:focus,
+
+body.cinematic-compose .ocean-content
+textarea:focus {
+
+    color: #F0FAFF;
+
+    background: #082C3B;
+
+    border-color: #37F1DF;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18,
+        0 0 18px #37F1DF18;
+}
+
+
+/* ==========================================
+   8. PREMIUM IMAGE UPLOAD PANEL
+========================================== */
+
+body.cinematic-compose .ocean-content
+input[type="file"] {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px;
+
+    color: #B0C8D7;
+
+    background: #051F2D;
+
+    border: 1px solid #37F1DF44;
+
+    border-radius: 13px;
+}
+
+body.cinematic-compose .ocean-content
+input[type="file"]::file-selector-button {
+
+    color: #AFFCF2;
+
+    background: #37F1DF18;
+
+    border: 1px solid #37F1DF55;
+
+    border-radius: 8px;
+
+    padding: 9px 14px;
+
+    margin-right: 12px;
+
+    cursor: pointer;
+}
+
+body.cinematic-compose .ocean-content
+input[type="file"]::file-selector-button:hover {
+
+    color: #032E36;
+
+    background: #37F1DF;
+}
+
+body.cinematic-compose .final-upload-panel {
+
+    padding: 20px;
+
+    color: #DCEFF6;
+
+    background: rgba(4, 30, 44, .62);
+
+    border: 1px dashed #37F1DF66;
+
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 2px #37F1DF12;
+
+    transition:
+        border-color .25s ease;
+}
+
+body.cinematic-compose .final-upload-panel:hover {
+
+    border-color: #37F1DF;
+}
+
+
+/* ==========================================
+   9. PRIMARY ACTION BUTTONS
+========================================== */
+
+body.cinematic-compose .ocean-content .btn-primary,
+body.cinematic-compose .ocean-content .btn-success {
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #82FFF2,
+        #25E0D4
+    );
+
+    border: 1px solid #90FFF4;
+
+    border-radius: 13px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 0 20px #37F1DF22;
+
+    transition:
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+body.cinematic-compose .ocean-content .btn-primary:hover,
+body.cinematic-compose .ocean-content .btn-success:hover {
+
+    color: #032E36;
+
+    background: #A1FFF5;
+
+    box-shadow:
+        0 0 28px #37F1DF55;
+
+    transform: translateY(-2px);
+}
+
+body.cinematic-compose .ocean-content
+.btn-outline-secondary {
+
+    color: #C3E0EB;
+
+    background: transparent;
+
+    border-color: #89C7D455;
+
+    border-radius: 13px;
+}
+
+body.cinematic-compose .ocean-content
+.btn-outline-secondary:hover {
+
+    color: #FFFFFF;
+
+    background: #37F1DF18;
+
+    border-color: #37F1DF88;
+}
+
+
+/* ==========================================
+   10. DELETE CONFIRMATION CARDS
+========================================== */
+
+body.cinematic-compose .final-delete-preview {
+
+    padding: 20px;
+
+    color: #E9F8FF;
+
+    background: rgba(4, 26, 40, .75);
+
+    border: 1px solid #80DBE333;
+
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF12;
+}
+
+body.cinematic-compose .final-delete-warning {
+
+    padding: 16px;
+
+    color: #FFC1CB;
+
+    background: rgba(177, 41, 74, .15);
+
+    border: 1px solid #FF8B9D55;
+
+    border-radius: 13px;
+}
+
+body.cinematic-compose .final-delete-warning * {
+
+    color: inherit;
+}
+
+body.cinematic-compose .ocean-content .btn-danger {
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        110deg,
+        #B92E52,
+        #D84C68
+    );
+
+    border: 1px solid #FF8B9D66;
+
+    border-radius: 13px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 0 18px #E64B6C22;
+}
+
+body.cinematic-compose .ocean-content
+.btn-danger:hover {
+
+    background: #BD274B;
+
+    box-shadow:
+        0 0 25px #E64B6C55;
+}
+
+
+/* ==========================================
+   11. PREMIUM COMMENTS AND REPLIES
+========================================== */
+
+body.cinematic-feed .premium-tweet-card {
+
+    --comment-accent: #80F5E9;
+
+    --comment-input: #061F30;
+
+    --comment-surface:
+        rgba(5, 28, 43, .62);
+
+    --comment-item-bg:
+        rgba(25, 62, 80, .70);
+
+    --comment-outline:
+        rgba(128, 219, 227, .23);
+
+    --comment-warning: #FFD18A;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] {
+
+    flex: 1 1 100%;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    margin-top: 12px;
+
+    background: var(--comment-surface);
+
+    border: 1px solid var(--comment-outline);
+
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF12;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section > .premium-comment-summary {
+
+    color: var(--card-ink);
+
+    padding: 10px;
+
+    border-radius: 12px;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] > .premium-comment-summary {
+
+    color: var(--comment-accent);
+
+    border-bottom:
+        1px solid var(--comment-outline);
+
+    padding-bottom: 15px;
+
+    margin-bottom: 16px;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .comment-count {
+
+    color: inherit;
+}
+
+
+/* ==========================================
+   12. COMMENT INPUTS AND BUTTONS
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .form-control {
+
+    min-height: 75px;
+
+    padding: 13px 15px;
+
+    color: var(--card-ink);
+
+    background: var(--comment-input);
+
+    border: 1px solid var(--comment-outline);
+
+    border-radius: 14px;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .form-control::placeholder {
+
+    color: var(--card-muted);
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .form-control:focus {
+
+    color: var(--card-ink);
+
+    background: var(--comment-input);
+
+    border-color: var(--comment-accent);
+
+    box-shadow:
+        0 0 0 3px #37F1DF18;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-primary,
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-success {
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #82FFF2,
+        #25E0D4
+    );
+
+    border: 1px solid #90FFF4;
+
+    border-radius: 11px;
+
+    padding: 11px 18px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 0 15px #37F1DF18;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-primary:hover,
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-success:hover {
+
+    background: #A1FFF5;
+}
+
+
+/* ==========================================
+   13. FLOATING COMMENT AND REPLY CARDS
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .comment-item {
+
+    min-width: 0;
+
+    padding: 16px;
+
+    margin-bottom: 13px;
+
+    color: var(--card-ink);
+
+    background: var(--comment-item-bg);
+
+    border: 1px solid var(--comment-outline);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 15px #00131D18;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .comment-text {
+
+    color: var(--card-ink) !important;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section a:not(.btn) {
+
+    color: var(--card-ink);
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .text-muted {
+
+    color: var(--card-muted) !important;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .text-warning {
+
+    color: var(--comment-warning) !important;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-replies {
+
+    border-left:
+        2px solid var(--comment-outline) !important;
+
+    margin-left: 8px;
+
+    padding-left: 12px;
+
+    min-width: 0;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-outline-primary,
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-outline-secondary {
+
+    color: var(--card-ink);
+
+    border-color: var(--comment-outline);
+
+    background: transparent;
+
+    border-radius: 9px;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-outline-danger {
+
+    color: #FF9DB2;
+
+    border-color: #E64B6C66;
+
+    border-radius: 9px;
+}
+
+
+/* ==========================================
+   14. COMMENTS ON ILLUMINATED TWEETS
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body.cinematic-feed .premium-tweet-card:hover {
+
+        --comment-accent: #086773;
+
+        --comment-input:
+            rgba(255, 255, 255, .74);
+
+        --comment-surface:
+            rgba(240, 252, 255, .42);
+
+        --comment-item-bg:
+            rgba(255, 255, 255, .60);
+
+        --comment-outline:
+            rgba(24, 79, 99, .20);
+
+        --comment-warning: #805416;
+    }
+
+    body.cinematic-feed .premium-tweet-card:hover
+    .comment-section .btn-outline-danger {
+
+        color: #A52647;
+    }
+}
+
+
+/* ==========================================
+   15. KEYBOARD ACCESSIBILITY
+========================================== */
+
+body.cinematic-feed .ocean-content a:focus-visible,
+body.cinematic-feed .ocean-content button:focus-visible,
+body.cinematic-feed .ocean-content summary:focus-visible {
+
+    outline: 2px solid #37F1DF;
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   16. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 991px) {
+
+    body.cinematic-profile .ocean-layout {
+
+        grid-template-columns:
+            160px minmax(0, 1fr);
+
+        gap: 20px;
+    }
+}
+
+
+/* ==========================================
+   17. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    body.cinematic-profile .ocean-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    body.cinematic-profile .profile-banner {
+
+        height: 160px;
+    }
+
+    body.cinematic-feed {
+
+        background-position: center bottom;
+    }
+
+    body.cinematic-compose .ocean-content textarea {
+
+        min-height: 150px;
+
+        font-size: 16px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section[open] {
+
+        padding: 12px;
+
+        border-radius: 16px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .comment-item {
+
+        padding: 12px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-replies {
+
+        margin-left: 2px;
+
+        padding-left: 6px;
+    }
+}
+
+
+/* ==========================================
+   18. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.cinematic-feed *,
+    body.cinematic-feed *::before,
+    body.cinematic-feed *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+    body.cinematic-compose .ocean-content .btn:hover {
+
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   19. PREMIUM TWEET COMPOSER
+========================================== */
+
+body.cinematic-compose .premium-composer {
+    width: 100%;
+    max-width: 780px;
+    margin-inline: auto;
+    padding: 12px 0 24px;
+}
+
+body.cinematic-compose .premium-composer .composer-panel {
+    position: relative;
+
+    padding: clamp(22px, 3.2vw, 40px);
+
+    border: 1px solid #80E7E855;
+    border-radius: 28px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #A979FF12,
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(18, 55, 76, .92),
+            rgba(5, 28, 43, .95)
+        );
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF22,
+        -4px 0 25px #B087FF18,
+        4px 0 25px #37F1DF18,
+        0 24px 60px #00131D55;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* Illuminated upper edge */
+
+.composer-panel::before,
+.delete-panel::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 12%;
+    right: 12%;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #BDA0FF88,
+        #80FFF099,
+        transparent
+    );
+
+    box-shadow: 0 0 14px #37F1DF44;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   20. COMPOSER HEADER
+========================================== */
+
+.composer-header {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #80DBE322;
+}
+
+.composer-eyebrow {
+    color: #83EDE1;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 14px;
+}
+
+.composer-heading {
+    color: #F0FAFF;
+
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.4px;
+
+    margin-bottom: 10px;
+}
+
+.composer-description {
+    color: #B0C8D7;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   21. AUTHOR FLOATING CARD
+========================================== */
+
+.composer-author {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    padding: 15px;
+
+    margin-bottom: 26px;
+
+    background: rgba(4, 26, 40, .52);
+
+    border: 1px solid #80DBE329;
+    border-radius: 17px;
+}
+
+.composer-avatar,
+.premium-delete .delete-avatar {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    background: #164A5B;
+
+    border: 2px solid #A6FFF4;
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px #37F1DF22;
+}
+
+.composer-default-avatar,
+.premium-delete .delete-default-avatar {
+    display: grid;
+    place-items: center;
+
+    color: #E7FFFF;
+
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.composer-author-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.composer-author-name {
+    color: #F0FAFF;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.composer-author-username {
+    color: #A6C2D0;
+
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+
+/* ==========================================
+   22. PREMIUM TWEET TEXT AREA
+========================================== */
+
+.composer-text-field {
+    margin-bottom: 25px;
+}
+
+body.cinematic-compose .premium-composer textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 190px;
+
+    padding: 18px;
+
+    color: #EFFAFF;
+
+    background: rgba(3, 22, 36, .78);
+
+    border: 1px solid #80DBE344;
+    border-radius: 18px;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    resize: vertical;
+}
+
+body.cinematic-compose .premium-composer textarea:focus {
+    color: #F0FAFF;
+
+    background: #082C3B;
+
+    border-color: #37F1DF;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18,
+        0 0 20px #37F1DF12;
+}
+
+body.cinematic-compose .premium-composer textarea::placeholder {
+    color: #9CB8C8;
+}
+
+
+/* ==========================================
+   23. LIVE CHARACTER COUNTER
+========================================== */
+
+.composer-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin: 13px 0 10px;
+
+    font-size: 12px;
+}
+
+#characterCounter {
+    padding: 5px 12px;
+
+    background: #062433;
+    border: 1px solid #80DBE333;
+    border-radius: 25px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+body.cinematic-compose #characterCounter.text-warning {
+    color: #FFD18A !important;
+}
+
+body.cinematic-compose #characterCounter.text-danger,
+body.cinematic-compose #characterWarning,
+body.cinematic-compose .premium-composer .text-danger {
+    color: #FFA8B5 !important;
+}
+
+.composer-progress {
+    height: 5px;
+
+    overflow: hidden;
+
+    background: #80DBE322;
+
+    border-radius: 20px;
+}
+
+.composer-progress .progress-bar {
+    border-radius: 20px;
+
+    transition:
+        width .18s ease,
+        background-color .25s ease;
+}
+
+.composer-progress .bg-primary {
+    background: #37F1DF !important;
+}
+
+.composer-progress .bg-warning {
+    background: #FFD18A !important;
+}
+
+.composer-progress .bg-danger {
+    background: #FF758E !important;
+}
+
+
+/* ==========================================
+   24. FLOATING IMAGE UPLOAD PANEL
+========================================== */
+
+body.cinematic-compose .premium-composer .composer-upload {
+    padding: 22px;
+    margin-bottom: 25px;
+
+    background: rgba(4, 26, 40, .58);
+
+    border: 1px dashed #37F1DF66;
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF12;
+}
+
+body.cinematic-compose .premium-composer .composer-upload:hover {
+    border-color: #37F1DF;
+}
+
+.composer-upload-header {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 19px;
+}
+
+.composer-upload-icon {
+    display: grid;
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    color: #80FFF0;
+
+    background: linear-gradient(
+        145deg,
+        #37F1DF18,
+        #B087FF18
+    );
+
+    border: 1px solid #37F1DF55;
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 18px #37F1DF12;
+}
+
+.composer-upload-title {
+    color: #F0FAFF;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.composer-upload-description {
+    color: #A6C2D0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin: 5px 0 0;
+}
+
+.composer-upload a {
+    color: #80FFF0;
+    overflow-wrap: anywhere;
+}
+
+.composer-upload input[type="checkbox"] {
+    accent-color: #37F1DF;
+}
+
+
+/* ==========================================
+   25. COMPOSER ACTION BUTTONS
+========================================== */
+
+.composer-actions .btn,
+.delete-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 14px 20px;
+
+    border-radius: 14px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.composer-submit svg,
+.delete-submit svg {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   26. PREMIUM DELETE CONFIRMATION
+========================================== */
+
+body.cinematic-compose .premium-delete {
+    width: 100%;
+    max-width: 690px;
+
+    margin-inline: auto;
+
+    padding: 12px 0 24px;
+}
+
+body.cinematic-compose .premium-delete .delete-panel {
+    position: relative;
+
+    padding: clamp(24px, 3.5vw, 40px);
+
+    border: 1px solid #80DBE344;
+    border-radius: 28px;
+
+    background:
+        radial-gradient(
+            ellipse at top center,
+            rgba(211, 73, 104, .10),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(18, 49, 68, .96),
+            rgba(5, 28, 43, .96)
+        );
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF20,
+        0 24px 60px #00131D55;
+}
+
+.delete-header {
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+.premium-delete .delete-icon {
+    display: grid;
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+
+    margin: 0 auto 24px;
+
+    color: #FFA8B5;
+
+    background: linear-gradient(
+        145deg,
+        #D84C6829,
+        #7A294744
+    );
+
+    border: 1px solid #FF8B9D66;
+    border-radius: 24px;
+
+    box-shadow:
+        inset 0 1px 2px #FFB3C133,
+        0 0 25px #E64B6C22;
+}
+
+.delete-eyebrow {
+    color: #FFADB9;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 12px;
+}
+
+.delete-heading {
+    color: #F0FAFF;
+
+    font-size: clamp(26px, 3vw, 35px);
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    margin-bottom: 12px;
+}
+
+.delete-description {
+    color: #B0C8D7;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   27. DELETE TWEET PREVIEW
+========================================== */
+
+body.cinematic-compose .premium-delete .delete-preview {
+    padding: 22px;
+    margin-bottom: 22px;
+
+    background: rgba(4, 24, 38, .72);
+
+    border: 1px solid #80DBE333;
+    border-radius: 20px;
+}
+
+.delete-preview-label {
+    color: #83EDE1;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.7px;
+
+    margin-bottom: 18px;
+}
+
+.delete-author {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.delete-author-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.delete-author-name {
+    color: #F0FAFF;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.delete-username {
+    color: #A6C2D0;
+
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.delete-tweet-text {
+    color: #E7F8FF;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    margin: 0;
+}
+
+.delete-tweet-image {
+    display: block;
+
+    width: 100%;
+    max-height: 280px;
+
+    object-fit: contain;
+
+    margin-top: 16px;
+
+    background: #031D2966;
+
+    border: 1px solid #80DBE333;
+    border-radius: 15px;
+}
+
+
+/* ==========================================
+   28. PERMANENT DELETION WARNING
+========================================== */
+
+body.cinematic-compose .premium-delete .delete-warning {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 17px;
+    margin-bottom: 26px;
+
+    color: #FFC1CB;
+
+    background: rgba(177, 41, 74, .15);
+
+    border: 1px solid #FF8B9D55;
+    border-radius: 15px;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.delete-warning svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.delete-warning strong {
+    display: block;
+
+    font-weight: 750;
+
+    margin-bottom: 4px;
+}
+
+.delete-warning p {
+    margin: 0;
+}
+
+
+/* ==========================================
+   29. PREMIUM COMMENT CARDS
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .premium-comment-item {
+    padding: 16px !important;
+
+    border: 1px solid var(--comment-outline) !important;
+    border-radius: 16px !important;
+
+    color: var(--card-ink);
+
+    background: var(--comment-item-bg);
+
+    box-shadow:
+        inset 0 1px 2px #D6FCFF10,
+        0 5px 15px #00131D18;
+}
+
+.premium-comment-header {
+    align-items: center;
+
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid var(--comment-outline);
+}
+
+.premium-comment-header a {
+    font-size: 14px;
+}
+
+.premium-comment-time {
+    font-size: 11px;
+}
+
+body.cinematic-feed .premium-tweet-card
+.premium-comment-item .comment-text {
+    margin-bottom: 14px !important;
+
+    font-size: 14px;
+    line-height: 1.75;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   30. COMMENT ACTION BUTTONS
+========================================== */
+
+.premium-comment-control > summary {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border: 1px solid var(--comment-outline);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.premium-comment-control > summary::-webkit-details-marker {
+    display: none;
+}
+
+.premium-comment-control > summary::marker {
+    content: "";
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-reply-trigger {
+    color: var(--comment-accent) !important;
+
+    background: #37F1DF0D;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-edit-trigger {
+    color: var(--comment-warning) !important;
+
+    background: #FFD18A0D;
+}
+
+.premium-comment-control > summary:hover {
+    border-color: var(--comment-accent);
+
+    background: #37F1DF18;
+}
+
+.premium-comment-owner-actions {
+    align-items: flex-start;
+}
+
+.premium-comment-owner-actions > details[open] {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.premium-comment-owner-actions .btn-outline-danger {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    font-size: 12px;
+}
+
+.premium-comment-control .btn-warning {
+    color: #402D0D;
+
+    background: #FFD18A;
+
+    border: 1px solid #FFD18A;
+    border-radius: 10px;
+
+    font-weight: 650;
+}
+
+.premium-comment-control .btn-warning:hover {
+    color: #402D0D;
+
+    background: #FFE3B5;
+}
+
+
+/* ==========================================
+   31. NESTED REPLY ALIGNMENT
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-replies {
+    margin-left: 6px;
+
+    padding-left: 12px;
+
+    border-left:
+        2px solid var(--comment-outline) !important;
+
+    min-width: 0;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-replies .comment-replies {
+    margin-left: 0;
+    padding-left: 8px;
+}
+
+
+/* ==========================================
+   32. FORM VALIDATION CONTRAST
+========================================== */
+
+body.cinematic-compose .premium-composer .alert-danger {
+    color: #FFC1CB;
+
+    background: #A7264826;
+
+    border: 1px solid #FF8B9D55;
+    border-radius: 13px;
+}
+
+
+/* ==========================================
+   33. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    body.cinematic-compose .premium-composer .composer-panel,
+    body.cinematic-compose .premium-delete .delete-panel {
+        padding: 21px;
+
+        border-radius: 22px;
+    }
+
+    .composer-heading {
+        font-size: 28px;
+    }
+
+    .composer-header {
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    body.cinematic-compose .premium-composer textarea {
+        min-height: 155px;
+        font-size: 16px;
+    }
+
+    body.cinematic-compose .premium-composer .composer-upload {
+        padding: 16px;
+    }
+
+    .composer-author {
+        padding: 12px;
+    }
+
+    .premium-delete .delete-icon {
+        width: 65px;
+        height: 65px;
+
+        border-radius: 20px;
+    }
+
+    body.cinematic-compose .premium-delete .delete-preview {
+        padding: 16px;
+    }
+
+    .delete-tweet-image {
+        max-height: 220px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .premium-comment-item {
+        padding: 12px !important;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-replies,
+    body.cinematic-feed .premium-tweet-card
+    .comment-replies .comment-replies {
+        margin-left: 0;
+        padding-left: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .composer-progress .progress-bar,
+    .premium-comment-control > summary {
+        transition: none !important;
+    }
+}
+
+
+
+/* ==========================================
+   34. CHARCHA SIGNATURE COMMENT EXPERIENCE
+   ORIGINAL NAVY / TEAL / CYAN PALETTE
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] {
+
+    --card-ink: #F0FAFF;
+    --card-muted: #A6C2D0;
+
+    --comment-accent: #67F5E8;
+    --comment-warning: #FFD18A;
+    --comment-outline: rgba(112, 220, 228, .26);
+
+    flex: 1 1 100%;
+    min-width: 0;
+
+    padding: 20px;
+    margin-top: 12px;
+
+    color: #F0FAFF;
+
+    background:
+        linear-gradient(
+            145deg,
+            #10394B,
+            #081F30 55%,
+            #0B2D3D
+        ) padding-box,
+
+        linear-gradient(
+            135deg,
+            #75FFF1,
+            #268B9A,
+            #2BBFD0,
+            #60FFF0
+        ) border-box;
+
+    border: 1.5px solid transparent;
+    border-radius: 22px;
+
+    box-shadow:
+        -3px 0 16px #37F1DF33,
+        3px 0 16px #25B9DB26,
+        inset 0 0 20px #37F1DF0D,
+        0 12px 30px #00131D44;
+}
+
+
+/* ==========================================
+   35. COMMENTS HEADER
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] > summary {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 6px 0 15px;
+    margin-bottom: 18px;
+
+    color: #A6FFF4 !important;
+
+    border-bottom:
+        1px solid #80DBE333;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] > summary svg {
+
+    width: 19px;
+    height: 19px;
+
+    color: #67F5E8;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] .comment-count {
+
+    color: #A6FFF4;
+
+    background: #37F1DF14;
+
+    padding: 2px 9px;
+
+    border: 1px solid #37F1DF33;
+    border-radius: 30px;
+}
+
+
+/* ==========================================
+   36. FLOATING LIQUID GLASS COMMENT CARDS
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-thread-card {
+
+    --thread-avatar-size: 44px;
+    --thread-gap: 12px;
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: 16px !important;
+    margin-bottom: 13px;
+
+    color: #F0FAFF;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(55, 241, 223, .09),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            #15394E,
+            #0C263A 60%,
+            #123C49
+        );
+
+    border: 1px solid #70DCE44D !important;
+
+    border-radius: 17px !important;
+
+    box-shadow:
+        inset 0 1px 2px #C9FFF51A,
+        0 6px 20px #00131D22;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .neon-thread-card:hover {
+
+        border-color: #67F5E899 !important;
+
+        box-shadow:
+            inset 0 1px 2px #C9FFF51A,
+            0 0 15px #37F1DF18;
+    }
+}
+
+
+/* ==========================================
+   37. PROFILE AVATAR AND AUTHOR HEADER
+========================================== */
+
+.neon-comment-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--thread-gap, 12px);
+
+    margin-bottom: 7px;
+}
+
+body.cinematic-feed .premium-tweet-card
+.neon-comment-avatar {
+
+    display: grid;
+    place-items: center;
+
+    width: var(--thread-avatar-size, 44px);
+    height: var(--thread-avatar-size, 44px);
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    color: #E7FFFF;
+
+    background: #164A5B;
+
+    border: 1.5px solid #A6FFF4;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 12px #37F1DF33;
+
+    font-weight: 750;
+
+    text-decoration: none;
+}
+
+.neon-comment-avatar img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   38. USER DETAILS
+========================================== */
+
+.neon-comment-identity {
+
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 4px 9px;
+
+    overflow-wrap: anywhere;
+}
+
+body.cinematic-feed .premium-tweet-card
+.neon-comment-name {
+
+    color: #F0FAFF !important;
+
+    font-size: 15px;
+    font-weight: 750;
+
+    text-decoration: none;
+}
+
+body.cinematic-feed .premium-tweet-card
+.neon-comment-name:hover {
+
+    color: #67FFF0 !important;
+}
+
+.neon-comment-meta {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    color: #A6C2D0;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   39. COMMENT CONTENT
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-comment-text {
+
+    color: #E7F8FF !important;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0 0 13px;
+
+    margin-left: calc(
+        var(--thread-avatar-size) +
+        var(--thread-gap)
+    );
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   40. COMPACT COMMENT ACTIONS
+========================================== */
+
+.neon-comment-actions {
+
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-left: calc(
+        var(--thread-avatar-size) +
+        var(--thread-gap)
+    );
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-action {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 30px;
+
+    padding: 6px 12px;
+
+    color: #D5EAF4;
+
+    background: rgba(8, 39, 55, .65);
+
+    border: 1px solid #80DBE344;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.neon-action svg,
+.neon-send-btn svg,
+.thread-send-button svg {
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Cyan illuminated Reply button */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-reply-control > summary {
+
+    color: #A6FFF4 !important;
+
+    background: linear-gradient(
+        110deg,
+        #164A5B,
+        #103547
+    );
+
+    border: 1px solid #37F1DF99;
+
+    box-shadow:
+        0 0 10px #37F1DF22;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-reply-control > summary:hover {
+
+    color: #E7FFFF !important;
+
+    background: #206274;
+
+    border-color: #67FFF0;
+
+    box-shadow:
+        0 0 15px #37F1DF44;
+}
+
+
+/* Edit comment */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-edit-control > summary {
+
+    color: #C3E0EB !important;
+
+    background: #103547;
+
+    border-color: #80DBE344;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-edit-control > summary:hover {
+
+    color: #FFFFFF !important;
+
+    background: #164A5B;
+}
+
+
+/* Delete comment */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-delete-action {
+
+    color: #FF9EB7 !important;
+
+    border-color: #ED638F55;
+
+    background: #C9406C12;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-delete-action:hover {
+
+    color: #FFD1DE !important;
+
+    background: #C9406C33;
+
+    border-color: #ED638F;
+}
+
+
+/* ==========================================
+   41. CONNECTED NESTED CONVERSATION THREADS
+========================================== */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-thread-replies {
+
+    position: relative;
+
+    margin: 17px 0 0 21px;
+
+    padding-left: 18px;
+
+    border-left:
+        2px solid #37F1DF77 !important;
+
+    min-width: 0;
+}
+
+
+/* Horizontal connection line */
+
+.neon-thread-replies > .neon-thread-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 30px;
+    left: -19px;
+
+    width: 18px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        #37F1DF,
+        #438D96
+    );
+
+    pointer-events: none;
+}
+
+
+/* Illuminated connection point */
+
+.neon-thread-replies > .neon-thread-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 27px;
+    left: -23px;
+
+    width: 7px;
+    height: 7px;
+
+    background: #67FFF0;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 9px #37F1DF;
+
+    pointer-events: none;
+}
+
+
+/* Nested reply glass cards */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-thread-replies
+.neon-thread-card {
+
+    --thread-avatar-size: 36px;
+    --thread-gap: 10px;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #37F1DF12,
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            #123B50,
+            #0D293D 60%,
+            #164653
+        );
+
+    border-color: #63C7D555 !important;
+
+    margin-bottom: 10px;
+}
+
+
+/* Compact deeper replies */
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-thread-replies
+.neon-thread-replies {
+
+    margin-left: 0;
+
+    padding-left: 12px;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-thread-replies
+.neon-thread-replies
+.neon-thread-replies {
+
+    padding-left: 0;
+
+    border-left: none !important;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-thread-replies
+.neon-thread-replies
+.neon-thread-replies .neon-thread-card {
+
+    padding: 10px !important;
+}
+
+.neon-thread-replies .neon-thread-replies
+> .neon-thread-card::before,
+
+.neon-thread-replies .neon-thread-replies
+> .neon-thread-card::after {
+
+    display: none;
+}
+
+
+/* ==========================================
+   42. INLINE REPLY AND EDIT COMPOSER
+========================================== */
+
+.neon-comment-actions > details[open] {
+
+    flex: 1 1 100%;
+
+    min-width: 0;
+}
+
+.neon-reply-composer {
+
+    padding: 12px;
+
+    margin-top: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #102F42,
+        #082535
+    );
+
+    border: 1px solid #37F1DF55;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 12px #37F1DF0D;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-reply-input {
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 11px 13px;
+
+    color: #F0FAFF;
+
+    background: #061F30;
+
+    border: 1px solid #80DBE344;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+
+    resize: vertical;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-reply-input::placeholder {
+
+    color: #A6C2D0;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-reply-input:focus {
+
+    background: #082C3B;
+
+    border-color: #37F1DF;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18;
+}
+
+
+/* ==========================================
+   43. REPLY SEND AND CANCEL BUTTONS
+========================================== */
+
+.neon-composer-actions {
+
+    display: flex;
+    align-items: center;
+
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.neon-cancel-btn {
+
+    padding: 7px 14px;
+
+    color: #C3E0EB;
+
+    background: transparent;
+
+    border: 1px solid #80DBE344;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.neon-cancel-btn:hover {
+
+    background: #37F1DF12;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-send-btn,
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-primary {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #82FFF2,
+        #37F1DF,
+        #21DCD4
+    );
+
+    border: 1px solid #90FFF4;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    padding: 8px 15px;
+
+    box-shadow:
+        0 0 12px #37F1DF26;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .neon-send-btn:hover,
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .btn-primary:hover {
+
+    color: #032E36;
+
+    background: #A1FFF5;
+
+    box-shadow:
+        0 0 16px #37F1DF44;
+}
+
+
+/* ==========================================
+   44. BOTTOM COMMENT COMPOSER
+========================================== */
+
+.thread-bottom-composer {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding-top: 16px;
+    margin-top: 18px;
+
+    border-top: 1px solid #80DBE333;
+}
+
+.thread-composer-input {
+
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 6px;
+
+    padding: 5px;
+
+    background: linear-gradient(
+        110deg,
+        #12394B,
+        #092535
+    );
+
+    border: 1px solid #67F5E866;
+
+    border-radius: 30px;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.thread-composer-input:focus-within {
+
+    border-color: #67FFF0;
+
+    box-shadow:
+        0 0 14px #37F1DF26;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open]
+.thread-composer-input .form-control {
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 42px;
+
+    padding: 11px 12px;
+
+    color: #F0FAFF;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 20px;
+
+    box-shadow: none;
+
+    font-size: 14px;
+    line-height: 20px;
+
+    resize: vertical;
+
+    margin: 0;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open]
+.thread-composer-input .form-control:focus {
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open]
+.thread-composer-input .form-control::placeholder {
+
+    color: #A6C2D0;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .thread-send-button {
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 14px #37F1DF33;
+}
+
+.thread-send-button svg {
+
+    width: 21px;
+    height: 21px;
+}
+
+
+/* ==========================================
+   45. EMPTY COMMENTS AND GUEST STATE
+========================================== */
+
+.thread-empty,
+.thread-login {
+
+    padding: 14px 0;
+
+    margin: 0;
+
+    color: #A6C2D0 !important;
+
+    font-size: 13px;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section .thread-login a {
+
+    color: #80FFF0;
+
+    font-weight: 650;
+}
+
+
+/* ==========================================
+   46. KEEP COMMENTS DARK DURING TWEET HOVER
+========================================== */
+
+body.cinematic-feed .premium-tweet-card:hover
+.comment-section[open] {
+
+    --card-ink: #F0FAFF;
+    --card-muted: #A6C2D0;
+
+    --comment-accent: #67F5E8;
+
+    --comment-warning: #FFD18A;
+
+    --comment-outline:
+        rgba(112, 220, 228, .26);
+
+    color: #F0FAFF;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] .form-control {
+
+    color: #F0FAFF;
+
+    background: #061F30;
+
+    border-color: #80DBE344;
+}
+
+body.cinematic-feed .premium-tweet-card
+.comment-section[open] .form-control::placeholder {
+
+    color: #A6C2D0;
+}
+
+
+/* ==========================================
+   47. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section[open] {
+
+        padding: 12px;
+
+        border-radius: 17px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .neon-thread-card {
+
+        --thread-avatar-size: 34px;
+        --thread-gap: 9px;
+
+        padding: 12px !important;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .neon-comment-avatar {
+
+        width: var(--thread-avatar-size, 36px);
+        height: var(--thread-avatar-size, 36px);
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .neon-comment-name {
+
+        font-size: 13px;
+    }
+
+    .neon-comment-meta {
+
+        font-size: 10px;
+    }
+
+    .neon-comment-identity {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 3px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .neon-comment-text {
+
+        margin-left: 0;
+    }
+
+    .neon-comment-actions {
+
+        margin-left: 0;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .neon-thread-replies {
+
+        margin-left: 3px;
+
+        padding-left: 8px;
+    }
+
+    .neon-thread-replies > .neon-thread-card::before,
+    .neon-thread-replies > .neon-thread-card::after {
+
+        display: none;
+    }
+
+    .neon-reply-composer {
+
+        padding: 9px;
+    }
+
+    .thread-bottom-composer {
+
+        gap: 8px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .neon-action {
+
+        padding: 6px 10px;
+
+        font-size: 11px;
+    }
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section .neon-reply-input,
+
+    body.cinematic-feed .premium-tweet-card
+    .comment-section[open]
+    .thread-composer-input .form-control {
+
+        font-size: 16px;
+    }
+}
+
+
+/* ==========================================
+   48. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .neon-thread-card,
+    .neon-action,
+    .neon-send-btn,
+    .thread-composer-input {
+
+        transition: none !important;
+    }
+}
+
+
+
+/* ==========================================
+   49. CHARCHA — FINAL AURORA GLASS COMPOSER
+   CREATE AND EDIT TWEET
+========================================== */
+
+body.cinematic-compose .premium-composer {
+    width: 100%;
+    max-width: 780px;
+    padding: 8px 0 20px;
+    margin-inline: auto;
+}
+
+
+/* ==========================================
+   50. ILLUMINATED AURORA GLASS CARD
+========================================== */
+
+body.cinematic-compose
+.premium-composer .composer-panel {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: clamp(24px, 2.8vw, 38px);
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            rgba(0, 224, 201, .16),
+            transparent 45%
+        ) padding-box,
+
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(0, 255, 213, .13),
+            transparent 45%
+        ) padding-box,
+
+        linear-gradient(
+            145deg,
+            #103A49,
+            #062532 48%,
+            #082C3C
+        ) padding-box,
+
+        linear-gradient(
+            135deg,
+            #A0FFF6,
+            #35CEDE 35%,
+            #278DAE 60%,
+            #51FFE4
+        ) border-box;
+
+    border: 1.5px solid transparent;
+
+    border-radius: 28px;
+
+    box-shadow:
+        inset 0 0 24px rgba(55, 241, 223, .12),
+        inset 0 1px 2px #A6FFF466,
+        -5px 0 25px #37F1DF26,
+        5px 0 25px #18BDEB22,
+        0 16px 45px #00131D55;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* Decorative aurora glow inside the card */
+
+body.cinematic-compose
+.premium-composer .composer-panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -155px;
+    right: -90px;
+    bottom: auto;
+    left: auto;
+
+    width: 390px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 48%,
+        rgba(0, 221, 194, .04) 54%,
+        rgba(0, 255, 213, .24) 62%,
+        rgba(48, 255, 226, .80) 68%,
+        rgba(0, 211, 193, .20) 73%,
+        transparent 82%
+    );
+
+    transform: rotate(-32deg);
+
+    filter: blur(8px);
+
+    box-shadow: none;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* Subtle lower corner illumination */
+
+body.cinematic-compose
+.premium-composer .composer-panel::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100px;
+    bottom: -110px;
+
+    width: 320px;
+    height: 220px;
+
+    background: radial-gradient(
+        ellipse,
+        #00FFD52B,
+        transparent 70%
+    );
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   51. COMPACT COMPOSER HEADER
+========================================== */
+
+.premium-composer .composer-header {
+
+    padding-bottom: 17px;
+    margin-bottom: 17px;
+
+    border-bottom: 1px solid #80DBE333;
+}
+
+.premium-composer .composer-eyebrow {
+
+    color: #A6FFF4;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2.4px;
+
+    margin-bottom: 10px;
+}
+
+.premium-composer .composer-heading {
+
+    color: #F0FAFF;
+
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+
+    margin-bottom: 7px;
+}
+
+.premium-composer .composer-description {
+
+    color: #C3DCE7;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   52. CLEAN AUTHOR INFORMATION
+========================================== */
+
+.premium-composer .composer-author {
+
+    padding: 4px 0;
+    margin-bottom: 18px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+}
+
+.premium-composer .composer-avatar {
+
+    width: 46px;
+    height: 46px;
+
+    border: 1.5px solid #A6FFF4;
+
+    box-shadow:
+        0 0 13px #37F1DF33;
+}
+
+.premium-composer .composer-author-name {
+
+    color: #F0FAFF;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.premium-composer .composer-author-username {
+
+    color: #B0C8D7;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   53. PREMIUM TRANSLUCENT TEXT AREA
+========================================== */
+
+.premium-composer .composer-text-field {
+
+    margin-bottom: 18px;
+}
+
+body.cinematic-compose
+.premium-composer textarea {
+
+    display: block;
+
+    width: 100%;
+    min-height: 140px;
+
+    padding: 15px;
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        135deg,
+        rgba(4, 27, 40, .84),
+        rgba(10, 52, 65, .58)
+    );
+
+    border: 1px solid #80DBE366;
+
+    border-radius: 14px;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    resize: vertical;
+
+    box-shadow:
+        inset 0 2px 10px #00131D22;
+}
+
+body.cinematic-compose
+.premium-composer textarea::placeholder {
+
+    color: #A6C2D0;
+}
+
+body.cinematic-compose
+.premium-composer textarea:focus {
+
+    color: #F0FAFF;
+
+    background: #082F3D;
+
+    border-color: #67FFF0;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18,
+        0 0 17px #37F1DF22;
+}
+
+
+/* ==========================================
+   54. LIVE CHARACTER COUNTER
+========================================== */
+
+.premium-composer .composer-counter {
+
+    margin: 10px 0 8px;
+
+    font-size: 12px;
+}
+
+.premium-composer #characterCounter {
+
+    color: #D5FFF9 !important;
+
+    background: linear-gradient(
+        135deg,
+        #164A5B,
+        #082C3B
+    );
+
+    border: 1px solid #80DBE344;
+
+    border-radius: 30px;
+
+    padding: 4px 12px;
+}
+
+body.cinematic-compose
+.premium-composer #characterCounter.text-warning {
+
+    color: #FFD18A !important;
+}
+
+body.cinematic-compose
+.premium-composer #characterCounter.text-danger {
+
+    color: #FFA8B5 !important;
+}
+
+.premium-composer .composer-progress {
+
+    height: 4px;
+
+    background: #80DBE329;
+
+    border-radius: 30px;
+}
+
+.premium-composer .composer-progress .bg-primary {
+
+    background: linear-gradient(
+        90deg,
+        #00F5D4,
+        #2FCBF5
+    ) !important;
+
+    box-shadow: 0 0 8px #37F1DF66;
+}
+
+
+/* ==========================================
+   55. FLOATING GLASS UPLOAD PANEL
+========================================== */
+
+body.cinematic-compose
+.premium-composer .composer-upload {
+
+    padding: 16px;
+    margin-bottom: 20px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #37F1DF15,
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            #103B49,
+            #082735 65%,
+            #0B3846
+        );
+
+    border: 1px solid #67F5E877;
+
+    border-radius: 16px;
+
+    box-shadow:
+        inset 0 1px 10px #37F1DF12,
+        0 6px 20px #00131D22;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+body.cinematic-compose
+.premium-composer .composer-upload:hover {
+
+    border-color: #67FFF0;
+
+    box-shadow:
+        inset 0 1px 10px #37F1DF18,
+        0 0 15px #37F1DF22;
+}
+
+.premium-composer .composer-upload-header {
+
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.premium-composer .composer-upload-icon {
+
+    width: 40px;
+    height: 40px;
+
+    color: #C8FFF7;
+
+    background: linear-gradient(
+        145deg,
+        #246477,
+        #103547
+    );
+
+    border: 1px solid #67F5E877;
+
+    border-radius: 11px;
+
+    box-shadow:
+        inset 0 1px 5px #37F1DF22,
+        0 0 10px #37F1DF18;
+}
+
+.premium-composer .composer-upload-title {
+
+    color: #F0FAFF;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.premium-composer .composer-upload-description {
+
+    color: #B0C8D7;
+
+    font-size: 11px;
+
+    margin-top: 3px;
+}
+
+
+/* File selection input */
+
+body.cinematic-compose
+.premium-composer input[type="file"] {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 6px;
+
+    color: #DCEFF6;
+
+    background: #062532;
+
+    border: 1px solid #80DBE355;
+
+    border-radius: 11px;
+}
+
+body.cinematic-compose
+.premium-composer
+input[type="file"]::file-selector-button {
+
+    padding: 9px 13px;
+
+    color: #E7FFFF;
+
+    background: linear-gradient(
+        135deg,
+        #087F85,
+        #104354
+    );
+
+    border: 1px solid #37F1DF99;
+
+    border-radius: 8px;
+
+    box-shadow:
+        inset 0 0 9px #37F1DF22;
+
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+body.cinematic-compose
+.premium-composer
+input[type="file"]::file-selector-button:hover {
+
+    color: #032E36;
+
+    background: #67FFF0;
+
+    box-shadow:
+        0 0 12px #37F1DF44;
+}
+
+
+/* ==========================================
+   56. AURORA GLOW ACTION BUTTONS
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-composer .composer-submit {
+
+    color: #FFFFFF;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #53FFE58C,
+            transparent 55%
+        ),
+
+        linear-gradient(
+            110deg,
+            #008D85,
+            #076479 60%,
+            #0877A1
+        );
+
+    border: 1.5px solid #79FFF2;
+
+    border-radius: 13px;
+
+    min-height: 46px;
+
+    padding: 12px 20px;
+
+    font-size: 14px;
+    font-weight: 750;
+
+    text-shadow: 0 1px 3px #00131D66;
+
+    box-shadow:
+        inset 0 0 14px #37F1DF55,
+        inset 0 1px 2px #A6FFF488,
+        0 0 17px #37F1DF33;
+
+    transition:
+        transform .22s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer .composer-submit:hover {
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #67FFF0,
+        #37F1DF,
+        #56D7F5
+    );
+
+    text-shadow: none;
+
+    box-shadow:
+        inset 0 0 12px #FFFFFF44,
+        0 0 25px #37F1DF66;
+
+    transform: translateY(-2px);
+}
+
+body.cinematic-compose
+.premium-composer .composer-submit:active {
+
+    transform: scale(.98);
+}
+
+
+/* Cancel button */
+
+body.cinematic-compose
+.ocean-content .premium-composer .btn-outline-secondary {
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        135deg,
+        #16404C,
+        #082733
+    );
+
+    border: 1px solid #67F5E888;
+
+    border-radius: 13px;
+
+    min-height: 46px;
+
+    padding: 12px 20px;
+
+    box-shadow:
+        inset 0 0 10px #37F1DF12;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer .btn-outline-secondary:hover {
+
+    color: #FFFFFF;
+
+    background: #164A5B;
+
+    border-color: #67FFF0;
+
+    box-shadow:
+        0 0 14px #37F1DF22;
+}
+
+
+/* ==========================================
+   57. RESPONSIVE AURORA COMPOSER
+========================================== */
+
+@media (max-width: 650px) {
+
+    body.cinematic-compose
+    .premium-composer .composer-panel {
+
+        padding: 20px;
+
+        border-radius: 22px;
+    }
+
+    .premium-composer .composer-heading {
+
+        font-size: 27px;
+    }
+
+    body.cinematic-compose
+    .premium-composer textarea {
+
+        min-height: 125px;
+
+        font-size: 16px;
+    }
+
+    body.cinematic-compose
+    .premium-composer .composer-upload {
+
+        padding: 12px;
+    }
+
+    .premium-composer .composer-avatar {
+
+        width: 38px;
+        height: 38px;
+    }
+
+    body.cinematic-compose
+    .premium-composer .composer-panel::before {
+
+        width: 280px;
+        height: 230px;
+
+        top: -130px;
+        right: -100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.cinematic-compose
+    .premium-composer .composer-submit {
+
+        transition: none !important;
+    }
+
+    body.cinematic-compose
+    .premium-composer .composer-submit:hover {
+
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   58. CHARCHA AURORA GLASS BRAND LOGO
+========================================== */
+
+body.cinematic-feed
+.ocean-navbar .aurora-brand-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    overflow: visible;
+}
+
+body.cinematic-feed
+.ocean-navbar .aurora-logo {
+
+    display: block;
+
+    width: 44px;
+    height: 44px;
+
+    overflow: visible;
+
+    filter:
+        drop-shadow(0 0 4px #37F1DF77)
+        drop-shadow(0 0 10px #37F1DF33);
+
+    transition:
+        transform .25s ease,
+        filter .25s ease;
+}
+
+
+/* Subtle logo hover animation */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body.cinematic-feed
+    .ocean-brand:hover .aurora-logo {
+
+        transform: translateY(-2px) scale(1.05);
+
+        filter:
+            drop-shadow(0 0 6px #37F1DFAA)
+            drop-shadow(0 0 14px #37F1DF55);
+    }
+}
+
+
+/* MOBILE LOGO */
+
+@media (max-width: 650px) {
+
+    body.cinematic-feed
+    .ocean-navbar .aurora-brand-icon {
+
+        width: 38px;
+        height: 38px;
+    }
+
+    body.cinematic-feed
+    .ocean-navbar .aurora-logo {
+
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.cinematic-feed
+    .ocean-navbar .aurora-logo {
+
+        transition: none !important;
+    }
+
+    body.cinematic-feed
+    .ocean-brand:hover .aurora-logo {
+
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   59. REFERENCE-MATCHED AURORA LIQUID GLASS
+   CREATE AND EDIT TWEET — FINAL REFINEMENT
+========================================== */
+
+
+/* Balanced card dimensions */
+
+body.cinematic-compose .ocean-content {
+    max-width: 940px;
+}
+
+body.cinematic-compose .premium-composer {
+    width: 100%;
+    max-width: 900px;
+    margin-inline: auto;
+    padding: 8px 0 24px;
+}
+
+
+/* ==========================================
+   60. PREMIUM LIQUID GLASS MAIN CARD
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-composer .composer-panel {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: clamp(24px, 3vw, 40px);
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(0, 255, 220, .22),
+            transparent 35%
+        ) padding-box,
+
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(0, 255, 213, .20),
+            transparent 30%
+        ) padding-box,
+
+        radial-gradient(
+            ellipse at 100% 50%,
+            rgba(21, 163, 220, .10),
+            transparent 40%
+        ) padding-box,
+
+        linear-gradient(
+            145deg,
+            rgba(13, 62, 75, .90),
+            rgba(4, 29, 43, .95) 45%,
+            rgba(6, 39, 53, .94)
+        ) padding-box,
+
+        linear-gradient(
+            135deg,
+            #C0FFF9,
+            #45E8EA 25%,
+            #38A5C8 55%,
+            #74FFF0 85%,
+            #BDFFF4
+        ) border-box;
+
+    border: 1.8px solid transparent;
+    border-radius: 32px;
+
+    box-shadow:
+
+        inset 0 0 28px rgba(55, 241, 223, .18),
+        inset 0 1px 5px #B9FFF677,
+
+        -5px -2px 20px #37F1DF33,
+        5px 0 22px #2ACBF533,
+        0 5px 30px #00FFD544,
+
+        0 22px 60px #00131D55;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* ==========================================
+   61. FLOWING AURORA LIGHT STREAK
+   Replaces the previous circular glow
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.composer-panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: auto;
+
+    width: 48%;
+    height: 185px;
+
+    border-radius: 0;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 190'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0' stop-color='%2300FFD5' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%2300FFD5' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%2390FFF2'/%3E%3C/linearGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='12'/%3E%3C/filter%3E%3Cfilter id='s'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M35 167 C130 110 235 140 310 67 C365 16 378 -25 440 -35 C414 30 391 95 323 122 C210 164 145 127 35 167Z' fill='url(%23g)' filter='url(%23b)'/%3E%3Cpath d='M90 153 C215 108 310 135 391 -10' stroke='url(%23g)' stroke-width='7' fill='none' filter='url(%23s)'/%3E%3C/svg%3E");
+
+    background-size: 100% 100%;
+    background-position: top right;
+    background-repeat: no-repeat;
+
+    opacity: .95;
+
+    transform: none;
+    filter: none;
+    box-shadow: none;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* Bottom-left glass illumination */
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.composer-panel::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -65px;
+    bottom: -75px;
+
+    width: 330px;
+    height: 220px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(0, 255, 213, .30),
+        rgba(0, 255, 213, .08) 40%,
+        transparent 72%
+    );
+
+    filter: blur(18px);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   62. PREMIUM TYPOGRAPHY AND HEADER
+========================================== */
+
+.premium-composer .composer-header {
+
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid #80DBE344;
+}
+
+.premium-composer .composer-eyebrow {
+
+    color: #D5FFF9;
+
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.premium-composer .composer-heading {
+
+    color: #F4FCFF;
+
+    font-size: clamp(30px, 3.4vw, 44px);
+    font-weight: 800;
+
+    letter-spacing: -1.6px;
+    line-height: 1.15;
+
+    margin-bottom: 10px;
+}
+
+.premium-composer .composer-description {
+
+    color: #D2E7F0;
+
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   63. AUTHOR PROFILE
+========================================== */
+
+.premium-composer .composer-author {
+
+    gap: 15px;
+
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.premium-composer .composer-avatar {
+
+    width: 54px;
+    height: 54px;
+
+    border: 2px solid #B5FFF5;
+
+    box-shadow:
+        0 0 14px #37F1DF33;
+}
+
+.premium-composer .composer-author-name {
+
+    font-size: 19px;
+    font-weight: 750;
+
+    color: #F4FCFF;
+}
+
+.premium-composer .composer-author-username {
+
+    font-size: 15px;
+
+    color: #C3DCE7;
+}
+
+body.cinematic-compose
+.premium-composer .form-label {
+
+    color: #F0FAFF;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    margin-bottom: 9px;
+}
+
+
+/* ==========================================
+   64. TRANSLUCENT GLASS TEXT AREA
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-composer textarea {
+
+    width: 100%;
+    min-height: 165px;
+
+    padding: 16px 18px;
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        145deg,
+        rgba(8, 38, 53, .83),
+        rgba(17, 71, 83, .43)
+    );
+
+    border: 1.5px solid #99E3EA99;
+    border-radius: 16px;
+
+    font-size: 17px;
+    line-height: 1.65;
+
+    box-shadow:
+        inset 0 1px 8px #B9FFF50D,
+        0 0 10px #37F1DF0D;
+
+    resize: vertical;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer textarea:focus {
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        145deg,
+        #082C3B,
+        #104552
+    );
+
+    border-color: #A6FFF4;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18,
+        0 0 18px #37F1DF22;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+textarea::placeholder {
+
+    color: #B0C8D7;
+}
+
+
+/* ==========================================
+   65. PREMIUM CHARACTER COUNTER
+========================================== */
+
+.premium-composer .composer-counter {
+
+    font-size: 14px;
+
+    margin: 13px 0 10px;
+}
+
+body.cinematic-compose
+.premium-composer #remainingCharacters {
+
+    color: #D2E7F0 !important;
+}
+
+.premium-composer #characterCounter {
+
+    padding: 5px 14px;
+
+    background: linear-gradient(
+        135deg,
+        #1A5360,
+        #092C3B
+    );
+
+    border: 1px solid #80DBE366;
+
+    box-shadow:
+        inset 0 1px 5px #37F1DF22;
+}
+
+.premium-composer .composer-progress {
+
+    height: 5px;
+
+    background: #80DBE333;
+
+    border-radius: 30px;
+}
+
+
+/* ==========================================
+   66. ILLUMINATED FLOATING UPLOAD CARD
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.composer-upload {
+
+    padding: 20px;
+    margin-bottom: 23px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 0% 0%,
+            #37F1DF33,
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            #37F1DF26,
+            transparent 40%
+        ),
+
+        linear-gradient(
+            145deg,
+            #144957,
+            #092735 50%,
+            #103E4B
+        );
+
+    border: 1.5px solid #80E5E799;
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 0 20px #37F1DF22,
+        inset 0 1px 4px #B9FFF544,
+        0 0 18px #37F1DF18,
+        0 8px 20px #00131D22;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.composer-upload:hover {
+
+    border-color: #A6FFF4;
+
+    box-shadow:
+        inset 0 0 24px #37F1DF2B,
+        0 0 20px #37F1DF33;
+}
+
+.premium-composer .composer-upload-header {
+
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.premium-composer .composer-upload-icon {
+
+    width: 46px;
+    height: 46px;
+
+    color: #E7FFFF;
+
+    background: linear-gradient(
+        145deg,
+        #32707E,
+        #103B49
+    );
+
+    border: 1px solid #B5FFF588;
+
+    border-radius: 13px;
+
+    box-shadow:
+        inset 0 0 12px #37F1DF33,
+        0 0 10px #37F1DF22;
+}
+
+.premium-composer .composer-upload-title {
+
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.premium-composer .composer-upload-description {
+
+    color: #C3DCE7;
+
+    font-size: 14px;
+
+    margin-top: 2px;
+}
+
+
+/* ==========================================
+   67. PREMIUM FILE SELECTOR
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-composer
+input[type="file"] {
+
+    padding: 5px;
+
+    min-height: 48px;
+
+    color: #E7F8FF;
+
+    background: #062532;
+
+    border: 1px solid #80DBE366;
+    border-radius: 12px;
+
+    font-size: 15px;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+input[type="file"]::file-selector-button {
+
+    padding: 10px 18px;
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        135deg,
+        #178B8A,
+        #0C4555
+    );
+
+    border: 1px solid #67FFF0;
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 0 12px #37F1DF55,
+        0 0 10px #37F1DF22;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+input[type="file"]::file-selector-button:hover {
+
+    color: #032E36;
+    background: #A6FFF4;
+}
+
+
+/* ==========================================
+   68. SIGNATURE AURORA ACTION BUTTONS
+========================================== */
+
+.premium-composer .composer-actions {
+
+    gap: 18px !important;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.composer-submit {
+
+    flex: 1.6 1 0 !important;
+
+    min-height: 54px;
+    padding: 13px 22px;
+
+    color: #FFFFFF;
+
+    background:
+
+        radial-gradient(
+            ellipse at 0% 0%,
+            #67FFF0CC,
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 100%,
+            #24D6F599,
+            transparent 55%
+        ),
+
+        linear-gradient(
+            110deg,
+            #00C7AD,
+            #007F83 45%,
+            #0878A4
+        );
+
+    border: 1.5px solid #A0FFF6;
+    border-radius: 14px;
+
+    font-size: 18px;
+    font-weight: 750;
+
+    text-shadow:
+        0 1px 4px #00131D88;
+
+    box-shadow:
+
+        inset 0 0 18px #37F1DF77,
+        inset 0 1px 4px #D5FFF9AA,
+
+        0 0 15px #37F1DF55,
+        0 5px 20px #00BFA533;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.composer-submit:hover {
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #8CFFF0,
+        #37F1DF,
+        #56D7F5
+    );
+
+    text-shadow: none;
+
+    box-shadow:
+        inset 0 0 16px #FFFFFF55,
+        0 0 25px #37F1DF77;
+
+    transform: translateY(-2px);
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.btn-outline-secondary {
+
+    flex: 1 1 0 !important;
+
+    min-height: 54px;
+
+    padding: 13px 22px;
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        135deg,
+        #164A58,
+        #082733
+    );
+
+    border: 1.5px solid #A6FFF4AA;
+    border-radius: 14px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    box-shadow:
+        inset 0 0 13px #37F1DF22,
+        0 0 10px #37F1DF12;
+}
+
+body.cinematic-compose
+.ocean-content .premium-composer
+.btn-outline-secondary:hover {
+
+    color: #FFFFFF;
+
+    background: #164A5B;
+
+    border-color: #A6FFF4;
+
+    box-shadow:
+        0 0 18px #37F1DF33;
+}
+
+
+/* ==========================================
+   69. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 991px) {
+
+    body.cinematic-compose
+    .ocean-content .premium-composer
+    .composer-panel {
+
+        padding: 28px;
+
+        border-radius: 26px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    body.cinematic-compose
+    .ocean-content .premium-composer
+    .composer-panel {
+
+        padding: 19px;
+
+        border-radius: 22px;
+    }
+
+    .premium-composer .composer-heading {
+
+        font-size: 28px;
+
+        letter-spacing: -.8px;
+    }
+
+    .premium-composer .composer-description {
+
+        font-size: 14px;
+    }
+
+    .premium-composer .composer-avatar {
+
+        width: 42px;
+        height: 42px;
+    }
+
+    .premium-composer .composer-author-name {
+
+        font-size: 16px;
+    }
+
+    .premium-composer .composer-author-username {
+
+        font-size: 12px;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-composer textarea {
+
+        min-height: 130px;
+
+        font-size: 16px;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-composer
+    .composer-upload {
+
+        padding: 14px;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-composer
+    .composer-panel::before {
+
+        width: 58%;
+        height: 130px;
+    }
+
+    .premium-composer .composer-actions {
+
+        gap: 10px !important;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-composer
+    .composer-actions .btn {
+
+        font-size: 14px;
+
+        min-height: 46px;
+    }
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .premium-composer * {
+
+        transition: none !important;
+    }
+
+    body.cinematic-compose
+    .premium-composer .composer-submit:hover {
+
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   70. LIQUID GLASS FILE SELECTOR
+   FINAL REFERENCE STYLE
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-composer
+input[type="file"] {
+
+    display: block;
+
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+
+    padding: 3px;
+
+    color: #E7F8FF;
+
+    background: rgba(4, 30, 43, .85);
+
+    border: 1px solid #80DBE355;
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    line-height: normal;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* Premium floating Choose File button */
+
+body.cinematic-compose
+.ocean-content .premium-composer
+input[type="file"]::file-selector-button {
+
+    height: 38px;
+
+    padding: 0 17px;
+    margin: 0 12px 0 0;
+
+    color: #F0FAFF;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #37F1DF55,
+            transparent 70%
+        ),
+        linear-gradient(
+            135deg,
+            #167C80,
+            #0B4353
+        );
+
+    border: 1px solid #67F5E899;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        inset 0 0 9px #37F1DF44,
+        inset 0 1px 2px #A6FFF455,
+        0 0 7px #37F1DF26;
+
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        box-shadow .25s ease,
+        color .25s ease;
+}
+
+
+/* Premium hover effect */
+
+body.cinematic-compose
+.ocean-content .premium-composer
+input[type="file"]::file-selector-button:hover {
+
+    color: #E7FFFF;
+
+    background: linear-gradient(
+        135deg,
+        #16B9AC,
+        #087788
+    );
+
+    border-color: #A6FFF4;
+
+    box-shadow:
+        inset 0 0 12px #37F1DF66,
+        0 0 10px #37F1DF44;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+
+    body.cinematic-compose
+    .ocean-content .premium-composer
+    input[type="file"] {
+
+        font-size: 12px;
+        height: 44px;
+        min-height: 44px;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-composer
+    input[type="file"]::file-selector-button {
+
+        height: 36px;
+
+        padding: 0 12px;
+        margin-right: 8px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* ==========================================
+   71. CHARCHA — PREMIUM BOLD DELETE CARD
+========================================== */
+
+body.cinematic-compose .premium-delete {
+
+    width: 100%;
+    max-width: 740px;
+
+    margin-inline: auto;
+
+    padding: 8px 0 24px;
+}
+
+body.cinematic-compose
+.ocean-content .premium-delete .delete-panel {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: clamp(24px, 3vw, 38px);
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            rgba(255, 49, 91, .19),
+            transparent 38%
+        ) padding-box,
+
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(55, 241, 223, .15),
+            transparent 40%
+        ) padding-box,
+
+        linear-gradient(
+            145deg,
+            #193342,
+            #081F30 50%,
+            #0D3946
+        ) padding-box,
+
+        linear-gradient(
+            135deg,
+            #FF9BAE,
+            #E85D8066 25%,
+            #438D96 50%,
+            #67FFF0 85%,
+            #B5FFF5
+        ) border-box;
+
+    border: 1.5px solid transparent;
+
+    border-radius: 30px;
+
+    box-shadow:
+        inset 0 0 25px #37F1DF15,
+        inset 0 1px 4px #FFADB944,
+        -5px -3px 24px #FF416933,
+        5px 4px 24px #37F1DF33,
+        0 22px 50px #00131D55;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* ==========================================
+   72. FLOWING RED AURORA ILLUMINATION
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.delete-panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+
+    width: 48%;
+    height: 175px;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 190'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='100%25' y1='100%25' x2='0%25' y2='0%25'%3E%3Cstop offset='0' stop-color='%23FF4169' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%23FF4169' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23FFADB9'/%3E%3C/linearGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='12'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M405 167 C310 110 205 140 130 67 C75 16 62 -25 0 -35 C26 30 49 95 117 122 C230 164 295 127 405 167Z' fill='url(%23g)' filter='url(%23b)'/%3E%3C/svg%3E");
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    opacity: .8;
+
+    border-radius: 0;
+
+    transform: none;
+    filter: none;
+    box-shadow: none;
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* Bottom-right cyan illumination */
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.delete-panel::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -80px;
+    right: -65px;
+
+    width: 280px;
+    height: 200px;
+
+    background: radial-gradient(
+        ellipse,
+        #37F1DF44,
+        transparent 72%
+    );
+
+    filter: blur(15px);
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   73. PREMIUM DELETE HEADER
+========================================== */
+
+.premium-delete .delete-header {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+}
+
+body.cinematic-compose
+.premium-delete .delete-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 68px;
+    height: 68px;
+
+    margin: 0 auto 18px;
+
+    color: #FFD2DB;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #FF9BAE55,
+            transparent 70%
+        ),
+
+        linear-gradient(
+            145deg,
+            #A92F50,
+            #4E233B
+        );
+
+    border: 1px solid #FF9BAEAA;
+
+    border-radius: 19px;
+
+    box-shadow:
+        inset 0 0 14px #FF9BAE44,
+        inset 0 1px 3px #FFD2DB66,
+        0 0 22px #FF416944;
+}
+
+.premium-delete .delete-eyebrow {
+
+    color: #FFADB9;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 10px;
+}
+
+.premium-delete .delete-heading {
+
+    color: #F4FCFF;
+
+    font-size: clamp(28px, 3vw, 38px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.2px;
+
+    margin-bottom: 10px;
+}
+
+.premium-delete .delete-description {
+
+    color: #C3DCE7;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   74. FLOATING TWEET PREVIEW CARD
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.delete-preview {
+
+    padding: 20px;
+
+    margin-bottom: 18px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #FF6B8A12,
+            transparent 60%
+        ),
+
+        linear-gradient(
+            135deg,
+            #173744,
+            #092535 60%,
+            #103847
+        );
+
+    border: 1px solid #80DBE355;
+
+    border-radius: 17px;
+
+    box-shadow:
+        inset 0 1px 5px #C9FFF51A,
+        0 6px 18px #00131D22;
+}
+
+.premium-delete .delete-preview-label {
+
+    color: #A6FFF4;
+
+    font-size: 11px;
+
+    letter-spacing: 1.8px;
+
+    margin-bottom: 16px;
+}
+
+.premium-delete .delete-author {
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+}
+
+.premium-delete .delete-avatar {
+
+    width: 48px;
+    height: 48px;
+
+    border: 1.5px solid #B5FFF5;
+}
+
+.premium-delete .delete-author-name {
+
+    color: #F0FAFF;
+
+    font-size: 16px;
+
+    font-weight: 750;
+}
+
+.premium-delete .delete-username {
+
+    color: #A6C2D0;
+
+    font-size: 13px;
+}
+
+.premium-delete .delete-tweet-text {
+
+    color: #E7F8FF;
+
+    font-size: 16px;
+
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   75. PREMIUM RED WARNING PANEL
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.delete-warning {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px 18px;
+
+    margin-bottom: 22px;
+
+    color: #FFC1CB;
+
+    background: linear-gradient(
+        110deg,
+        rgba(174, 38, 69, .26),
+        rgba(83, 28, 48, .28)
+    );
+
+    border: 1px solid #FF8B9D77;
+
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 0 12px #FF416912,
+        0 0 12px #FF41690D;
+}
+
+.premium-delete .delete-warning strong {
+
+    color: #FFADB9;
+
+    font-size: 15px;
+
+    font-weight: 750;
+}
+
+.premium-delete .delete-warning p {
+
+    color: #FFD2DB;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin: 3px 0 0;
+}
+
+
+/* ==========================================
+   76. PREMIUM DELETE ACTION BUTTON
+========================================== */
+
+.premium-delete .delete-actions {
+
+    gap: 16px !important;
+}
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.delete-submit {
+
+    flex: 1.25 1 0 !important;
+
+    min-height: 50px;
+
+    padding: 12px 20px;
+
+    color: #FFFFFF;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #FFADB999,
+            transparent 60%
+        ),
+
+        linear-gradient(
+            110deg,
+            #DB315B,
+            #B91F48 55%,
+            #E83D68
+        );
+
+    border: 1.5px solid #FF9BAE;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+
+    font-weight: 750;
+
+    text-shadow: 0 1px 3px #75152D88;
+
+    box-shadow:
+        inset 0 0 15px #FF9BAE55,
+        inset 0 1px 3px #FFD2DB88,
+        0 0 17px #FF416944;
+
+    transition:
+        background .25s ease,
+        box-shadow .25s ease,
+        transform .22s ease;
+}
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.delete-submit:hover {
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        110deg,
+        #F04D72,
+        #C82D52,
+        #EE426E
+    );
+
+    box-shadow:
+        inset 0 0 14px #FFADB977,
+        0 0 24px #FF416977;
+
+    transform: translateY(-2px);
+}
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.delete-submit:active {
+
+    transform: scale(.98);
+}
+
+
+/* ==========================================
+   77. LIQUID GLASS CANCEL BUTTON
+========================================== */
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.btn-outline-secondary {
+
+    flex: 1 1 0 !important;
+
+    min-height: 50px;
+
+    padding: 12px 20px;
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        135deg,
+        #164A58,
+        #082733
+    );
+
+    border: 1.5px solid #A6FFF499;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    box-shadow:
+        inset 0 0 12px #37F1DF22;
+
+    transition:
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+body.cinematic-compose
+.ocean-content .premium-delete
+.btn-outline-secondary:hover {
+
+    color: #FFFFFF;
+
+    background: #164A5B;
+
+    border-color: #A6FFF4;
+
+    box-shadow:
+        0 0 16px #37F1DF33;
+}
+
+
+/* ==========================================
+   78. RESPONSIVENESS AND ACCESSIBILITY
+========================================== */
+
+@media (max-width: 650px) {
+
+    body.cinematic-compose
+    .ocean-content .premium-delete
+    .delete-panel {
+
+        padding: 20px;
+
+        border-radius: 22px;
+    }
+
+    body.cinematic-compose
+    .premium-delete .delete-icon {
+
+        width: 56px;
+        height: 56px;
+    }
+
+    .premium-delete .delete-heading {
+
+        font-size: 27px;
+    }
+
+    .premium-delete .delete-description {
+
+        font-size: 13px;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-delete
+    .delete-preview {
+
+        padding: 15px;
+    }
+
+    .premium-delete .delete-tweet-text {
+
+        font-size: 14px;
+    }
+
+    .premium-delete .delete-actions {
+
+        gap: 10px !important;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-delete
+    .delete-actions .btn {
+
+        min-height: 46px;
+
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .premium-delete * {
+
+        transition: none !important;
+    }
+
+    body.cinematic-compose
+    .ocean-content .premium-delete
+    .delete-submit:hover,
+
+    body.cinematic-compose
+    .ocean-content .premium-delete
+    .delete-submit:active {
+
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   79. CHARCHA — SPLIT HIGHLIGHT EDIT PROFILE
+========================================== */
+
+body.cinematic-profile
+.ocean-content .split-profile-editor {
+
+    width: 100%;
+    max-width: 960px;
+
+    margin-inline: auto;
+    padding: 8px 0 24px;
+}
+
+
+/* Main two-column glass card */
+
+.split-profile-editor .split-profile-card {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, .85fr)
+        minmax(0, 1.35fr);
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #103B49,
+            #061F30 55%,
+            #0D3443
+        ) padding-box,
+
+        linear-gradient(
+            135deg,
+            #A6FFF4,
+            #398BA6 45%,
+            #67FFF0
+        ) border-box;
+
+    border: 1.5px solid transparent;
+    border-radius: 28px;
+
+    box-shadow:
+        inset 0 0 24px #37F1DF12,
+        0 0 24px #37F1DF33,
+        0 20px 50px #00131D55;
+}
+
+
+/* ==========================================
+   80. CINEMATIC LEFT PROFILE PANEL
+========================================== */
+
+.split-profile-visual {
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 490px;
+
+    padding: 30px 20px;
+
+    background-image:
+
+        linear-gradient(
+            to bottom,
+            rgba(4, 29, 43, .05) 0%,
+            rgba(4, 29, 43, .06) 32%,
+            rgba(4, 29, 43, .65) 65%,
+            #062532 100%
+        ),
+
+        url("../images/charcha-main-background.jpg");
+
+    background-size:
+        100% 100%,
+        auto 100%;
+
+    background-position:
+        center,
+        58% bottom;
+
+    background-repeat: no-repeat;
+
+    border-right: 1px solid #80DBE344;
+}
+
+.split-profile-brand {
+
+    position: absolute;
+
+    top: 22px;
+    left: 22px;
+
+    padding: 7px 12px;
+
+    color: #D5FFF9;
+
+    background: #06253288;
+
+    border: 1px solid #67F5E855;
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.split-profile-identity {
+
+    width: 100%;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   81. PROFILE AVATAR AND IDENTITY
+========================================== */
+
+.split-profile-identity .split-profile-avatar {
+
+    display: block;
+
+    width: 100px;
+    height: 100px;
+
+    margin: 0 auto 18px;
+
+    object-fit: cover;
+
+    background: #164A5B;
+
+    border: 3px solid #A6FFF4;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 18px #37F1DF55,
+        0 0 30px #37F1DF22;
+}
+
+.split-profile-identity .split-default-avatar {
+
+    display: grid;
+    place-items: center;
+
+    color: #E7FFFF;
+
+    font-size: 35px;
+    font-weight: 750;
+}
+
+.split-profile-identity
+.split-profile-avatar[hidden] {
+
+    display: none !important;
+}
+
+.split-profile-identity h1 {
+
+    color: #F0FAFF;
+
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    margin: 0 0 9px;
+}
+
+.split-profile-identity p {
+
+    color: #B0C8D7;
+
+    font-size: 15px;
+
+    margin-bottom: 16px;
+}
+
+.split-profile-tagline {
+
+    color: #A6FFF4;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+}
+
+
+/* ==========================================
+   82. RIGHT PROFILE FORM PANEL
+========================================== */
+
+.split-profile-form-panel {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: clamp(24px, 3vw, 38px);
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            #37F1DF19,
+            transparent 55%
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(16, 59, 73, .72),
+            rgba(5, 28, 43, .96)
+        );
+}
+
+.split-profile-field {
+
+    min-width: 0;
+
+    margin-bottom: 20px;
+}
+
+.split-profile-field > label {
+
+    display: block;
+
+    color: #F0FAFF;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-bottom: 9px;
+}
+
+.split-form-help {
+
+    display: block;
+
+    color: #A6C2D0;
+
+    font-size: 12px;
+
+    margin-top: 8px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   83. TRANSLUCENT PROFILE INPUTS
+========================================== */
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="text"],
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+textarea {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 15px;
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        135deg,
+        #082735,
+        #103B49
+    );
+
+    border: 1px solid #80DBE366;
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    box-shadow:
+        inset 0 1px 6px #00131D22;
+
+    box-sizing: border-box;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+textarea {
+
+    height: 96px;
+    min-height: 80px;
+
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="text"]:focus,
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+textarea:focus {
+
+    color: #FFFFFF;
+
+    background: #0B3444;
+
+    border-color: #67FFF0;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18,
+        0 0 14px #37F1DF18;
+}
+
+
+/* ==========================================
+   84. LIVE BIO CHARACTER COUNTER
+========================================== */
+
+.split-bio-counter {
+
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 8px;
+}
+
+.split-profile-editor #bio-counter {
+
+    display: inline-block;
+
+    padding: 4px 11px;
+
+    color: #C3DCE7;
+
+    background: #092C3B;
+
+    border: 1px solid #80DBE344;
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.split-profile-editor
+#bio-counter.counter-limit {
+
+    color: #FFADB9 !important;
+
+    border-color: #FF8B9D66;
+}
+
+
+/* ==========================================
+   85. PROFILE PICTURE UPLOAD PANEL
+========================================== */
+
+.split-picture-field {
+
+    padding: 16px;
+
+    color: #B0C8D7;
+
+    background: linear-gradient(
+        145deg,
+        #14495788,
+        #082735
+    );
+
+    border: 1px solid #67F5E855;
+    border-radius: 15px;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 1px 8px #37F1DF12;
+}
+
+.split-picture-field a {
+
+    color: #A6FFF4;
+
+    text-decoration: underline;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Current picture removal checkbox */
+
+.split-picture-field
+input[type="checkbox"] {
+
+    accent-color: #37F1DF;
+
+    width: 15px;
+    height: 15px;
+
+    vertical-align: middle;
+
+    margin: 0 5px;
+}
+
+.split-picture-field
+label[for$="-clear_id"] {
+
+    display: inline;
+
+    color: #C3DCE7;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   86. PREMIUM ROUNDED FILE SELECTOR
+========================================== */
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="file"] {
+
+    display: block;
+
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+
+    padding: 3px;
+    margin-top: 10px;
+
+    color: #E7F8FF;
+
+    background: #062532;
+
+    border: 1px solid #80DBE355;
+    border-radius: 12px;
+
+    font-size: 13px;
+    line-height: normal;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="file"]::file-selector-button {
+
+    height: 38px;
+
+    margin: 0 10px 0 0;
+    padding: 0 15px;
+
+    color: #F0FAFF;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #37F1DF55,
+            transparent 70%
+        ),
+
+        linear-gradient(
+            135deg,
+            #167C80,
+            #0B4353
+        );
+
+    border: 1px solid #67F5E899;
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        inset 0 0 9px #37F1DF44,
+        0 0 7px #37F1DF26;
+
+    cursor: pointer;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="file"]::file-selector-button:hover {
+
+    background: linear-gradient(
+        135deg,
+        #16B9AC,
+        #087788
+    );
+
+    border-color: #A6FFF4;
+}
+
+
+/* ==========================================
+   87. PREMIUM SAVE AND CANCEL BUTTONS
+========================================== */
+
+.split-profile-actions {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(0, 1fr);
+
+    gap: 12px;
+
+    margin-top: 24px;
+}
+
+.split-save-button,
+.split-cancel-button {
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 9px;
+
+    min-height: 49px;
+
+    padding: 12px 14px;
+
+    color: #FFFFFF;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        box-shadow .25s ease,
+        transform .22s ease;
+}
+
+.split-save-button {
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #67FFF0AA,
+            transparent 65%
+        ),
+
+        linear-gradient(
+            110deg,
+            #009E90,
+            #087F85,
+            #0878A4
+        );
+
+    border: 1.5px solid #A6FFF4;
+
+    box-shadow:
+        inset 0 0 14px #37F1DF66,
+        0 0 16px #37F1DF33;
+}
+
+.split-save-button svg {
+
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+}
+
+.split-save-button:hover {
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #82FFF2,
+        #37F1DF,
+        #56D7F5
+    );
+
+    box-shadow:
+        0 0 22px #37F1DF55;
+}
+
+.split-cancel-button {
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        145deg,
+        #164A58,
+        #082733
+    );
+
+    border: 1.5px solid #80DBE388;
+
+    box-shadow:
+        inset 0 0 10px #37F1DF12;
+}
+
+.split-cancel-button:hover {
+
+    color: #FFFFFF;
+
+    background: #164A5B;
+
+    border-color: #A6FFF4;
+}
+
+.split-save-button:active,
+.split-cancel-button:active {
+
+    transform: scale(.98);
+}
+
+.split-save-button:focus-visible,
+.split-cancel-button:focus-visible {
+
+    outline: 2px solid #A6FFF4;
+
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   88. VALIDATION ERRORS
+========================================== */
+
+.split-form-error {
+
+    padding: 10px 12px;
+
+    margin-top: 9px;
+    margin-bottom: 8px;
+
+    color: #FFC1CB;
+
+    background: #A7264826;
+
+    border: 1px solid #FF8B9D55;
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   89. TABLET AND MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 991px) {
+
+    .split-profile-editor .split-profile-card {
+
+        grid-template-columns:
+            minmax(0, .8fr)
+            minmax(0, 1.3fr);
+    }
+
+    .split-profile-form-panel {
+
+        padding: 23px;
+    }
+
+    .split-profile-actions {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .split-profile-editor .split-profile-card {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        border-radius: 22px;
+    }
+
+    .split-profile-visual {
+
+        min-height: 260px;
+
+        padding: 45px 18px 22px;
+
+        background-size: 100% 100%, cover;
+
+        background-position: center, center bottom;
+
+        border-right: none;
+
+        border-bottom: 1px solid #80DBE344;
+    }
+
+    .split-profile-identity .split-profile-avatar {
+
+        width: 78px;
+        height: 78px;
+
+        margin-bottom: 12px;
+    }
+
+    .split-profile-identity h1 {
+
+        font-size: 27px;
+    }
+
+    .split-profile-form-panel {
+
+        padding: 20px;
+    }
+
+    .split-profile-actions {
+
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr);
+
+        gap: 9px;
+    }
+
+    .split-save-button,
+    .split-cancel-button {
+
+        font-size: 13px;
+    }
+
+    body.cinematic-profile
+    .ocean-content .split-profile-editor
+    input[type="text"],
+
+    body.cinematic-profile
+    .ocean-content .split-profile-editor
+    textarea {
+
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .split-profile-actions {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .split-save-button,
+    .split-cancel-button {
+
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* ==========================================
+   90. FINAL SPLIT HIGHLIGHT PROFILE DESIGN
+========================================== */
+
+body.cinematic-profile
+.ocean-content .split-profile-editor {
+
+    width: 100%;
+    max-width: 920px;
+
+    margin-inline: auto;
+    padding: 8px 0 24px;
+}
+
+
+/* ==========================================
+   91. PREMIUM ILLUMINATED GLASS CARD
+========================================== */
+
+.split-profile-editor .split-profile-card {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 35fr)
+        minmax(0, 65fr);
+
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #103B50,
+            #061E30 50%,
+            #0B3546
+        ) padding-box,
+
+        linear-gradient(
+            135deg,
+            #99D5FF,
+            #38A9D4 30%,
+            #67FFF0 65%,
+            #A6FFF4
+        ) border-box;
+
+    border: 1.5px solid transparent;
+    border-radius: 28px;
+
+    box-shadow:
+        inset 0 0 24px #37F1DF18,
+        inset 0 1px 4px #A6FFF455,
+        -4px 0 24px #319CDE33,
+        5px 0 24px #37F1DF44,
+        0 18px 45px #00131D55;
+}
+
+
+/* ==========================================
+   92. PROMINENT MOUNTAIN ARTWORK
+   REMOVE THE PREVIOUS DARK EMPTY AREA
+========================================== */
+
+.split-profile-editor .split-profile-visual {
+
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+    min-height: 440px;
+
+    padding: 30px 18px 45px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #123B60,
+        #082B40 55%,
+        #061F30 85%
+    );
+
+    border-right: 1px solid #80DBE344;
+}
+
+
+/* Mountain artwork positioned in upper panel */
+
+.split-profile-editor
+.split-profile-visual::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    height: 72%;
+
+    background-image:
+
+        linear-gradient(
+            to bottom,
+            rgba(39, 86, 162, .12) 0%,
+            transparent 30%,
+            transparent 65%,
+            rgba(6, 31, 48, .45) 85%,
+            #061F30 100%
+        ),
+
+        url("../images/charcha-main-background.jpg");
+
+    background-size:
+        100% 100%,
+        auto 185%;
+
+    background-position:
+        center,
+        58% bottom;
+
+    background-repeat: no-repeat;
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* Upper cinematic sky illumination */
+
+.split-profile-editor
+.split-profile-visual::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 48%;
+
+    background:
+
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(61, 145, 255, .24),
+            transparent 65%
+        ),
+
+        radial-gradient(
+            ellipse at 85% 20%,
+            rgba(55, 241, 223, .15),
+            transparent 65%
+        );
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* Remove unnecessary badge */
+
+.split-profile-editor .split-profile-brand {
+
+    display: none;
+}
+
+
+/* ==========================================
+   93. PROFILE IDENTITY POSITIONING
+========================================== */
+
+.split-profile-editor .split-profile-identity {
+
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+}
+
+
+/* Illuminated circular profile picture */
+
+.split-profile-identity .split-profile-avatar {
+
+    width: 94px;
+    height: 94px;
+
+    margin: 0 auto 15px;
+
+    object-fit: cover;
+
+    border: 2.5px solid #D5FFF9;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px #67F5E866,
+        0 0 22px #37F1DF44,
+        0 8px 22px #00131D66;
+}
+
+.split-profile-identity
+.split-profile-avatar[hidden] {
+
+    display: none !important;
+}
+
+
+/* Profile heading */
+
+.split-profile-editor
+.split-profile-identity h1 {
+
+    color: #F4FCFF;
+
+    font-size: clamp(25px, 2.6vw, 34px);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin: 0 0 9px;
+
+    text-shadow:
+        0 3px 12px #00131D88;
+}
+
+.split-profile-editor
+.split-profile-identity p {
+
+    color: #C3DCE7;
+
+    font-size: 15px;
+
+    margin: 0;
+}
+
+
+/* Remove unnecessary tagline */
+
+.split-profile-editor .split-profile-tagline {
+
+    display: none;
+}
+
+
+/* ==========================================
+   94. COMPACT RIGHT FORM PANEL
+========================================== */
+
+.split-profile-editor .split-profile-form-panel {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: clamp(24px, 2.8vw, 36px);
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            #37F1DF15,
+            transparent 55%
+        ),
+
+        linear-gradient(
+            145deg,
+            #10384B,
+            #071F30 55%,
+            #0C3443
+        );
+}
+
+.split-profile-editor .split-profile-field {
+
+    margin-bottom: 16px;
+}
+
+.split-profile-editor
+.split-profile-field > label {
+
+    color: #F0FAFF;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.split-profile-editor .split-form-help {
+
+    color: #A6C2D0;
+
+    font-size: 11px;
+
+    margin-top: 6px;
+}
+
+
+/* ==========================================
+   95. PREMIUM GLASS FORM INPUTS
+========================================== */
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="text"],
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+textarea {
+
+    padding: 12px 15px;
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        135deg,
+        rgba(8, 39, 53, .86),
+        rgba(20, 73, 87, .40)
+    );
+
+    border: 1px solid #80DBE377;
+    border-radius: 11px;
+
+    font-size: 15px;
+
+    box-shadow:
+        inset 0 1px 8px #B9FFF50D;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+textarea {
+
+    height: 85px;
+    min-height: 75px;
+
+    resize: vertical;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="text"]:focus,
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+textarea:focus {
+
+    background: #0D3848;
+
+    border-color: #A6FFF4;
+
+    box-shadow:
+        0 0 0 3px #37F1DF18,
+        0 0 14px #37F1DF22;
+}
+
+
+/* ==========================================
+   96. COMPACT PROFILE PICTURE PANEL
+========================================== */
+
+.split-profile-editor .split-picture-field {
+
+    padding: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #16465466,
+        #082735
+    );
+
+    border: 1px solid #80DBE344;
+    border-radius: 13px;
+
+    box-shadow:
+        inset 0 0 12px #37F1DF0D;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="file"] {
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 3px;
+
+    background: #062532;
+
+    border: 1px solid #80DBE366;
+    border-radius: 11px;
+
+    box-shadow: none;
+
+    box-sizing: border-box;
+}
+
+body.cinematic-profile
+.ocean-content .split-profile-editor
+input[type="file"]::file-selector-button {
+
+    height: 36px;
+
+    padding: 0 16px;
+    margin: 0 10px 0 0;
+
+    color: #F0FAFF;
+
+    background: linear-gradient(
+        135deg,
+        #188D90,
+        #0B4353
+    );
+
+    border: 1px solid #67F5E899;
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    box-shadow:
+        inset 0 0 10px #37F1DF55,
+        0 0 7px #37F1DF22;
+}
+
+
+/* ==========================================
+   97. PREMIUM ILLUMINATED ACTION BUTTONS
+========================================== */
+
+.split-profile-editor .split-profile-actions {
+
+    grid-template-columns:
+        minmax(0, 1.9fr)
+        minmax(0, 1fr);
+
+    gap: 14px;
+
+    margin-top: 20px;
+}
+
+.split-profile-editor .split-save-button {
+
+    min-height: 50px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #67FFF0AA,
+            transparent 60%
+        ),
+
+        radial-gradient(
+            ellipse at bottom right,
+            #24D6F577,
+            transparent 60%
+        ),
+
+        linear-gradient(
+            110deg,
+            #00BFA5,
+            #087F85 50%,
+            #0878A4
+        );
+
+    border: 1.5px solid #A6FFF4;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    box-shadow:
+        inset 0 0 18px #37F1DF66,
+        inset 0 1px 4px #D5FFF988,
+        0 0 18px #37F1DF44;
+
+    text-shadow:
+        0 1px 3px #00131D66;
+}
+
+.split-profile-editor .split-save-button:hover {
+
+    color: #032E36;
+
+    background: linear-gradient(
+        110deg,
+        #82FFF2,
+        #37F1DF,
+        #56D7F5
+    );
+
+    text-shadow: none;
+
+    box-shadow:
+        0 0 24px #37F1DF66;
+}
+
+.split-profile-editor .split-cancel-button {
+
+    min-height: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #164A58,
+        #082733
+    );
+
+    border: 1px solid #A6FFF4AA;
+
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 0 10px #37F1DF22;
+}
+
+
+/* ==========================================
+   98. RESPONSIVE SPLIT HIGHLIGHT
+========================================== */
+
+@media (max-width: 991px) {
+
+    .split-profile-editor .split-profile-card {
+
+        grid-template-columns:
+            minmax(0, 35fr)
+            minmax(0, 65fr);
+    }
+
+    .split-profile-editor .split-profile-form-panel {
+
+        padding: 22px;
+    }
+
+    .split-profile-editor .split-profile-actions {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .split-profile-editor .split-profile-card {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        border-radius: 22px;
+    }
+
+    .split-profile-editor .split-profile-visual {
+
+        min-height: 300px;
+
+        padding: 30px 18px 22px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #80DBE344;
+    }
+
+    .split-profile-editor
+    .split-profile-visual::before {
+
+        height: 85%;
+
+        background-size:
+            100% 100%,
+            cover;
+
+        background-position:
+            center,
+            center bottom;
+    }
+
+    .split-profile-identity .split-profile-avatar {
+
+        width: 76px;
+        height: 76px;
+    }
+
+    .split-profile-editor
+    .split-profile-identity h1 {
+
+        font-size: 27px;
+    }
+
+    .split-profile-editor .split-profile-form-panel {
+
+        padding: 20px;
+    }
+
+    .split-profile-editor .split-profile-actions {
+
+        grid-template-columns:
+            minmax(0, 1.6fr)
+            minmax(0, 1fr);
+
+        gap: 10px;
+    }
+
+    .split-profile-editor .split-save-button,
+    .split-profile-editor .split-cancel-button {
+
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .split-profile-editor .split-profile-actions {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   99. EDIT PROFILE — BANNER VISIBILITY FIX
+========================================== */
+
+body.cinematic-profile
+.split-profile-editor .split-profile-visual {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: #061F30;
+
+    min-height: 440px;
+}
+
+
+/* Visible snowy mountain artwork */
+
+body.cinematic-profile
+.split-profile-editor
+.split-profile-visual::before {
+
+    content: "";
+
+    display: block !important;
+
+    position: absolute;
+    inset: 0 0 auto 0;
+
+    width: 100%;
+    height: 76%;
+
+    background-image:
+
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            transparent 55%,
+            rgba(6, 31, 48, .15) 70%,
+            #061F30 100%
+        ),
+
+        url("../images/charcha-profile-banner.png");
+
+    background-size: 100% 100%, cover;
+
+    background-position: center, center;
+
+    background-repeat: no-repeat;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    filter: none;
+    transform: none;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* Disable conflicting decorative layer */
+
+body.cinematic-profile
+.split-profile-editor
+.split-profile-visual::after {
+
+    display: none !important;
+}
+
+
+/* Keep avatar and text above the artwork */
+
+body.cinematic-profile
+.split-profile-editor
+.split-profile-identity {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    text-align: center;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 760px) {
+
+    body.cinematic-profile
+    .split-profile-editor
+    .split-profile-visual {
+
+        min-height: 300px;
+    }
+
+    body.cinematic-profile
+    .split-profile-editor
+    .split-profile-visual::before {
+
+        height: 85%;
+
+        background-position: center, center;
+    }
+}

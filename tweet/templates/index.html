@@ -1,11 +1,410 @@
-{% extends "layout.html" %}
 
-{% block title %}
-TWEET
-{% endblock %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-{% block content %}
+    <title>Charcha — A Space for Real Conversations</title>
 
-<h1 class = "text-center mt-4">Welcome to Mishra's Django Project</h1>
+    <meta name="theme-color" content="#041C26">
 
-{% endblock %}
+    <link rel="stylesheet"
+      href="{% static 'css/landing.css' %}">
+
+    <link rel="stylesheet"
+      href="{% static 'css/landing-premium.css' %}">
+</head>
+
+<body class="landing-body">
+
+    <!-- CINEMATIC BACKGROUND ARTWORK -->
+
+    <div class="scene" aria-hidden="true">
+
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="stars"></div>
+
+        <svg class="mountain-art"
+             viewBox="0 0 1440 650"
+             preserveAspectRatio="xMidYMax slice">
+
+            <defs>
+                <linearGradient id="mountainBack"
+                                x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#176775"/>
+                    <stop offset="100%" stop-color="#062630"/>
+                </linearGradient>
+
+                <linearGradient id="mountainFront"
+                                x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#125762"/>
+                    <stop offset="100%" stop-color="#02151E"/>
+                </linearGradient>
+
+                <linearGradient id="water"
+                                x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#20CFC3"
+                          stop-opacity=".7"/>
+                    <stop offset="100%" stop-color="#07343E"
+                          stop-opacity=".2"/>
+                </linearGradient>
+            </defs>
+
+            <path d="M0 380 L100 310 L185 345
+                     L320 235 L405 310 L530 210
+                     L650 320 L790 240 L880 300
+                     L1010 135 L1110 220 L1210 110
+                     L1440 275 V650 H0Z"
+                  fill="url(#mountainBack)"/>
+
+            <path d="M0 465 L160 355 L245 405
+                     L385 300 L510 430 L650 340
+                     L790 445 L920 325 L1040 380
+                     L1200 245 L1440 390 V650 H0Z"
+                  fill="url(#mountainFront)"/>
+
+            <path d="M720 415 Q1000 450 930 480
+                     Q790 520 1120 550
+                     L1440 650 H480
+                     Q860 580 760 540
+                     Q670 500 850 465Z"
+                  fill="url(#water)"/>
+
+            <path d="M0 530 L170 430 L320 510
+                     L460 455 L620 575 L790 650 H0Z"
+                  fill="#041C26"/>
+
+            <path d="M1440 405 L1300 350
+                     L1160 460 L1090 550
+                     L950 650 H1440Z"
+                  fill="#041C26"/>
+
+            <g fill="none" stroke="#63F5E5"
+               stroke-width="1" opacity=".25">
+
+                <path d="M800 455 Q1060 480 850 510"/>
+                <path d="M765 540 Q1050 565 790 590"/>
+                <path d="M700 608 Q1050 630 1200 645"/>
+
+            </g>
+
+        </svg>
+
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header class="landing-header">
+
+        <nav class="landing-nav"
+             aria-label="Main navigation">
+
+            <a href="{% url 'landing' %}"
+               class="landing-brand">
+
+                <svg viewBox="0 0 48 48"
+                     aria-hidden="true">
+
+                    <path d="M24 4C12 4 3 12 3 23
+                             C3 30 7 36 13 39
+                             L9 46L23 41
+                             C36 42 45 34 45 23
+                             C45 12 36 4 24 4Z"
+                          fill="currentColor"/>
+
+                    <g fill="#04222C">
+                        <circle cx="15" cy="23" r="2"/>
+                        <circle cx="24" cy="23" r="2"/>
+                        <circle cx="33" cy="23" r="2"/>
+                    </g>
+
+                </svg>
+
+                <span>charcha.</span>
+
+            </a>
+
+            <div class="landing-nav-links">
+
+                <a href="{% url 'landing' %}"
+                   class="nav-active">Home</a>
+
+                <a href="#about">About</a>
+
+            </div>
+
+            <div class="landing-auth">
+
+                <a href="{% url 'login' %}"
+                class="btn-outline">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}"
+                class="btn-primary">
+                    Register
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN HERO -->
+
+    <main class="landing-main">
+
+        <section class="landing-hero">
+
+            <div class="hero-copy">
+
+                <div class="hero-eyebrow">
+
+                    <span class="pulse-dot"></span>
+
+                    A SOCIAL SPACE FOR REAL CONVERSATIONS
+
+                </div>
+
+                <h1>
+                    Share Ideas.<br>
+                    Discover People.<br>
+                    Build <span>Conversations.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A modern space to express your thoughts,
+                    follow what matters and connect with
+                    a like-minded community.
+                </p>
+
+                <div class="landing-actions">
+
+                    <a href="{% url 'tweet_list' %}"
+                       class="btn-primary hero-button">
+                        Explore Tweets
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    {% if not user.is_authenticated %}
+
+                        <a href="{% url 'register' %}"
+                           class="btn-outline hero-button">
+                            Join Charcha
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- PLATFORM FEATURES -->
+
+                <div class="landing-features" id="about">
+
+                    <div class="landing-feature">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 11.5a8.5 8.5 0 0 1-8.5
+                                         8.5H4l2-5a8.5 8.5 0 1 1
+                                         15-3.5Z"/>
+                            </svg>
+
+                        </div>
+
+                        <strong>Express Freely</strong>
+
+                        <small>Share your thoughts.</small>
+
+                    </div>
+
+                    <div class="landing-feature">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="7" r="3"/>
+                                <path d="M3 21v-3a6 6 0 0 1 12 0v3
+                                         M16 4a3 3 0 0 1 0 6
+                                         M18 13a5 5 0 0 1 3 5v3"/>
+                            </svg>
+
+                        </div>
+
+                        <strong>Follow Interests</strong>
+
+                        <small>Discover new people.</small>
+
+                    </div>
+
+                    <div class="landing-feature">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M13 2L3 14h8l-1 8
+                                         11-13h-8l1-7Z"/>
+                            </svg>
+
+                        </div>
+
+                        <strong>Stay Connected</strong>
+
+                        <small>Keep conversations alive.</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+<!-- PREMIUM FLOATING GLASS ARTWORK -->
+
+<div class="hero-art premium-art" aria-hidden="true">
+
+    <div class="premium-halo"></div>
+
+    <div class="neon-orbit orbit-behind"></div>
+
+    <!-- REAR GLASS CARD -->
+
+    <div class="cinematic-card cinematic-back">
+
+        <div class="glass-profile">
+
+            <div class="glass-avatar"></div>
+
+            <div class="glass-profile-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="glass-menu">•••</div>
+
+        </div>
+
+        <img
+            class="glass-photo"
+            src="{% static 'images/charcha-landing-background.webp' %}"
+            alt=""
+        >
+
+    </div>
+
+    <!-- FRONT GLASS CARD -->
+
+    <div class="cinematic-card cinematic-front">
+
+        <div class="glass-profile">
+
+            <div class="glass-avatar sunset-avatar"></div>
+
+            <div class="glass-profile-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="glass-menu">•••</div>
+
+        </div>
+
+        <img
+            class="glass-photo"
+            src="{% static 'images/charcha-card-sunset.webp' %}"
+            alt=""
+        >
+
+        <div class="glass-reactions">
+
+            <svg class="glass-heart"
+                 viewBox="0 0 24 24">
+                <path d="M12 21
+                         C10 19 3 14 3 8
+                         C3 2 10 1 12 7
+                         C14 1 21 2 21 8
+                         C21 14 14 19 12 21Z"/>
+            </svg>
+
+            <svg viewBox="0 0 24 24">
+                <path d="M21 11a9 9 0 0 1-9 9
+                         9 9 0 0 1-4-.9L3 21
+                         l1.9-5A9 9 0 1 1 21 11Z"/>
+            </svg>
+
+            <svg viewBox="0 0 24 24">
+                <path d="M12 16V3M7 8l5-5 5 5
+                         M4 13v7h16v-7"/>
+            </svg>
+
+            <svg viewBox="0 0 24 24">
+                <path d="M6 3h12v18
+                         l-6-4-6 4Z"/>
+            </svg>
+
+        </div>
+
+    </div>
+
+    <!-- FRONT ORBIT -->
+
+    <div class="neon-orbit orbit-ahead"></div>
+
+    <!-- FLOATING CHAT BUBBLE -->
+
+    <div class="premium-bubble chat-bubble">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <!-- FLOATING HEART BUBBLE -->
+
+    <div class="premium-bubble heart-bubble">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21
+                     C10 19 2 14 2 8
+                     C2 2 9 1 12 7
+                     C15 1 22 2 22 8
+                     C22 14 14 19 12 21Z"/>
+        </svg>
+
+    </div>
+
+    <div class="premium-spark spark-a">✦</div>
+    <div class="premium-spark spark-b">✦</div>
+    <div class="premium-spark spark-c">✦</div>
+
+</div>
+
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="landing-footer">
+
+        <span>CHARCHA / VERSION 2.0</span>
+
+        <span>
+            Designed &amp; Developed by
+            <strong>Gaurav Mishra</strong>
+        </span>
+
+    </footer>
+
+</body>
+</html>

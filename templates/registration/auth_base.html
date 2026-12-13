@@ -1,0 +1,389 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#031D29">
+
+    <title>{% block title %}Charcha{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/auth-premium.css' %}">
+
+</head>
+
+<body class="cinematic-auth{% if form.errors %} auth-validation-error{% endif %}">
+
+    <!-- NAVIGATION -->
+
+    <header class="auth-header">
+
+        <a href="{% url 'landing' %}"
+           class="auth-brand">
+
+            <svg viewBox="0 0 48 48"
+                 aria-hidden="true">
+
+                <path d="M24 4C12 4 3 12 3 23
+                         C3 30 7 36 13 39
+                         L9 46L23 41
+                         C36 42 45 34 45 23
+                         C45 12 36 4 24 4Z"
+                      fill="currentColor"/>
+
+                <g fill="#04222C">
+                    <circle cx="15" cy="23" r="2"/>
+                    <circle cx="24" cy="23" r="2"/>
+                    <circle cx="33" cy="23" r="2"/>
+                </g>
+
+            </svg>
+
+            <span>charcha.</span>
+
+        </a>
+
+        <a href="{% url 'tweet_list' %}"
+           class="auth-explore">
+
+            Explore Tweets
+
+            <span aria-hidden="true">→</span>
+
+        </a>
+
+    </header>
+
+
+    <!-- AUTHENTICATION LAYOUT -->
+
+    <main class="auth-layout">
+
+        <!-- LEFT INTRODUCTION -->
+
+        <section class="auth-intro">
+
+            <div class="auth-eyebrow">
+
+                <span class="auth-pulse"></span>
+
+                A SPACE FOR EVERY VOICE
+
+            </div>
+
+            <h1 class="auth-heading">
+
+                {% block hero_heading %}
+                {% endblock %}
+
+            </h1>
+
+            <p class="auth-description">
+
+                {% block hero_description %}
+                {% endblock %}
+
+            </p>
+
+            <div class="auth-art" aria-hidden="true">
+
+                <div class="auth-art-glow"></div>
+
+                <div class="auth-orbit"></div>
+
+                <div class="auth-chat-card">
+
+                    <svg viewBox="0 0 48 48">
+
+                        <path d="M24 5C12 5 4 13 4 24
+                                 C4 31 8 37 14 40
+                                 L10 46L24 42
+                                 C36 42 44 34 44 24
+                                 C44 13 36 5 24 5Z"/>
+
+                        <circle cx="15" cy="24" r="2"/>
+                        <circle cx="24" cy="24" r="2"/>
+                        <circle cx="33" cy="24" r="2"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="auth-heart-card">♥</div>
+
+                <span class="auth-spark spark-one">✦</span>
+                <span class="auth-spark spark-two">✦</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT GLASS FORM PANEL -->
+
+        <section class="auth-panel">
+
+            <div class="auth-panel-eyebrow">
+                CHARCHA / ACCOUNT
+            </div>
+
+            <h2>
+
+                {% block form_heading %}
+                {% endblock %}
+
+            </h2>
+
+            <p class="auth-subtitle">
+
+                {% block form_description %}
+                {% endblock %}
+
+            </p>
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+
+                {% block redirect_field %}
+                {% endblock %}
+
+                {% for hidden in form.hidden_fields %}
+                    {{ hidden }}
+
+                    {% for error in hidden.errors %}
+                        <div class="auth-error" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+
+                <!-- GENERAL FORM ERRORS -->
+
+                {% for error in form.non_field_errors %}
+
+                    <div class="auth-error" role="alert">
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- DJANGO FORM FIELDS -->
+
+                {% for field in form.visible_fields %}
+
+                    <div class="auth-field">
+
+                        <label for="{{ field.id_for_label }}">
+
+                            {{ field.label }}
+
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+
+                            <div class="auth-help"
+                                 id="{{ field.auto_id }}_helptext">
+
+                                {{ field.help_text }}
+
+                            </div>
+
+                        {% endif %}
+
+                        {% for error in field.errors %}
+
+                            <div class="auth-field-error"
+                                 role="alert">
+
+                                {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit"
+                        class="auth-submit">
+
+                    {% block submit_text %}
+                    {% endblock %}
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- SWITCH LOGIN / REGISTRATION -->
+
+            <div class="auth-switch">
+
+                {% block auth_switch %}
+                {% endblock %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="auth-footer">
+
+        <span>CHARCHA / VERSION 2.0</span>
+
+        <span>
+
+            Designed &amp; Developed by
+
+            <strong>Gaurav Mishra</strong>
+
+        </span>
+
+    </footer>
+
+
+    <!-- PASSWORD VISIBILITY TOGGLE -->
+
+    <script>
+
+        document.querySelectorAll(
+            '.auth-form input[type="password"]'
+        ).forEach(input => {
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "password-wrapper";
+
+            input.parentNode.insertBefore(wrapper, input);
+            wrapper.appendChild(input);
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "password-toggle";
+            button.textContent = "Show";
+
+            const label = input.labels?.[0]?.textContent.trim()
+                || "password";
+
+            button.setAttribute(
+                "aria-label",
+                "Show " + label
+            );
+
+            if (input.id) {
+                button.setAttribute("aria-controls", input.id);
+            }
+
+            button.addEventListener("click", () => {
+
+                const isHidden = input.type === "password";
+
+                input.type = isHidden ? "text" : "password";
+
+                button.textContent = isHidden ? "Hide" : "Show";
+
+                button.setAttribute(
+                    "aria-label",
+                    (isHidden ? "Hide " : "Show ") + label
+                );
+
+            });
+
+            wrapper.appendChild(button);
+
+        });
+
+    </script>
+
+
+<!-- REAL-TIME PASSWORD VALIDATION -->
+
+<script>
+
+    const password1 = document.querySelector(
+        'input[name="password1"]'
+    );
+
+    const password2 = document.querySelector(
+        'input[name="password2"]'
+    );
+
+    if (password1 && password2) {
+
+        password1.setAttribute(
+            "autocomplete", "new-password"
+        );
+
+        password2.setAttribute(
+            "autocomplete", "new-password"
+        );
+
+        function validatePasswords() {
+
+            if (password2.value &&
+                password1.value !== password2.value) {
+
+                password2.setCustomValidity(
+                    "Passwords do not match."
+                );
+
+            } else {
+
+                password2.setCustomValidity("");
+
+            }
+        }
+
+        password1.addEventListener(
+            "input", validatePasswords
+        );
+
+        password2.addEventListener(
+            "input", validatePasswords
+        );
+
+        password2.form.addEventListener(
+            "submit", function(event) {
+
+                validatePasswords();
+
+                if (!password2.checkValidity()) {
+
+                    event.preventDefault();
+
+                    password2.reportValidity();
+
+                }
+
+            }
+        );
+
+    }
+
+</script>
+
+</body>
+
+</html>
