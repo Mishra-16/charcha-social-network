@@ -9,8 +9,8 @@ microblogging application built with Django. It enables users
 to share ideas, interact with content, build connections,
 and participate in meaningful conversations.
 
-The application features a custom Ocean Mist liquid-glass
-interface, optimized database queries, secure authentication,
+The application features a premium glass-inspired interface,
+optimized database queries, secure authentication,
 and a production-oriented architecture.
 
 ## Project Highlights
@@ -64,14 +64,15 @@ and a production-oriented architecture.
 - Followers, following, and tweet statistics.
 - User-specific tweet history.
 
-### UI/UX — Ocean Mist
+### UI/UX — Premium Glass Design
 
-A custom responsive interface inspired by liquid-glass design.
+A modern, responsive interface focused on usability,
+visual consistency, and user experience.
 
-- Translucent glass surfaces.
-- Abstract ocean-wave background artwork.
-- Muted teal and frosted-white color palette.
-- Smooth hover and button animations.
+- Premium dark navy and teal visual theme.
+- Glass-inspired interface components.
+- Cinematic background artwork.
+- Smooth hover effects and button animations.
 - Responsive navigation and dashboard.
 - Reduced-motion accessibility support.
 - Mobile, tablet, laptop, and desktop layouts.
@@ -177,10 +178,19 @@ The application passed 107 automated tests covering:
 Additional manual functionality and responsive UI testing
 were performed.
 
+### Automated Test Results
+
+- Total tests: 107
+- Passed: 107
+- Failed: 0
+- Execution time: 22.818 seconds
+- Last verified: December 14, 2026
+- Environment: Local development
+
 ### Run Automated Tests
 
 ```bash
-python manage.py test tweet
+python manage.py test
 ```
 
 ### Run Django System Check
@@ -344,7 +354,6 @@ configuration on the selected hosting platform.
 - Password reset through email.
 - Bookmarks and saved tweets.
 - Retweets and reposts.
-- Cloud-based media storage.
 - Continuous integration and deployment.
 - Production load testing.
 
